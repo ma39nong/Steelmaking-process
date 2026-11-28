@@ -1,0 +1,31 @@
+{
+  "branch": "problem-3-tsm",
+  "base_commit": "52e648ef31b489725344ce7b9d29aff28004569b",
+  "heats": 10,
+  "frames": 13589,
+  "raw_xlsb_reparsed": true,
+  "raw_files_modified": false,
+  "q1_q2_sources_modified": false,
+  "q1_release_payload_files_verified": 31,
+  "q2_release_fields_verified": 570,
+  "numeric_and_artifact_checks": 57,
+  "tests_passed": 26,
+  "figure_groups": 6,
+  "figure_formats": [
+    "PNG",
+    "SVG",
+    "PDF"
+  ],
+  "all_svg_marks_vector": true,
+  "pdf_fonts": "embedded Times New Roman",
+  "full_local_pipeline_passed": true,
+  "final_changes_after_full_run": "presentation font/seam cleanup and CSV/SVG whitespace normalization only; values unchanged; tests and artifact validation repeated",
+  "prediction_training_performed": false,
+  "push_performed": false,
+  "phase2_started": false,
+  "limitations": [
+    "R01/R04/R06/R09 full texts unavailable; public abstract/snippets/code scopes documented",
+    "Existing Chinese translation and 2026-specific complete submission rules not found locally",
+    "Causal spectral anomaly processing, predictive value and model combination await later phases"
+  ]
+}

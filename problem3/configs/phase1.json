@@ -1,0 +1,22 @@
+{
+  "base_ref": "origin/main",
+  "q1_commit": "399c4ed",
+  "q2_commit": "80649ff",
+  "q1_release": "problem1-final-data-v1",
+  "q2_release": "problem2-final-data",
+  "sample_interval_s": 0.5,
+  "lag_min_s": -120,
+  "lag_max_s": 120,
+  "lag_step_s": 1,
+  "common_wavelength_nm": [341, 1023, 2],
+  "bands_nm": [[341,450],[450,550],[550,650],[650,750],[750,850],[850,950],[950,1023]],
+  "min_overlap": 200,
+  "detrend": "linear per complete heat, descriptive offline only",
+  "peak_min_abs_r": 0.35,
+  "peak_max_width_s": 30,
+  "peak_competitor_separation_s": 15,
+  "peak_min_gap": 0.02,
+  "stability_blocks": 3,
+  "random_seed": 3001,
+  "purpose": "exploration only; no prediction model fitting; no fold-external parameter selection"
+}

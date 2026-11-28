@@ -1,0 +1,332 @@
+{
+  "base_commit": "52e648ef31b489725344ce7b9d29aff28004569b",
+  "q1_commit": "399c4edf2ec317f23835b1e0fffc679498ff2a75",
+  "q2_commit": "80649ffb55693c70f8e39e10a9258edc9f6db235",
+  "q1_release_manifest_sha256": "359b2937f23497b674e1ee3eda581e2dce7745ced2998f878ea6cf44e7c77bc5",
+  "q1_release_zip_sha256": "ad9d74c7e9a5be182fe2de7b998eb5762cce5585cef10bf39a38e08b4acdaa55",
+  "q1_payload_files_verified": 31,
+  "q2_release_zip_sha256": "c1c444c56ea5827d5ea91465e86b7b98818883d6487e839f67c23524fe68c8a1",
+  "q1_data_source_commit": "3366db522887b2ca0f5f461ea6bd52ed71def1ba",
+  "q1_packaging_base_commit": "36c2f86a3778104425f3b99413f4b13ae3dd24fc",
+  "records": [
+    {
+      "heat_id": "6B03205",
+      "raw_path": "Data/Attachment 1. Heat No. 6B03205.xlsb",
+      "raw_sha256": "8c73aaefadb9c8d8c3f83b193d9b4583dcfdfb239446c69b7eacd4120820783c",
+      "manifest_source_file": "Data/Attachment 1. Heat No. 6B03205.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "465d091f0b80250ef8416b99785567f45605ae9deecdd01b35eb74d5cc68fee6",
+      "q2_sha256": "e3ae760723c9cc1c073814e3f5c9e75b9f88c114baece271b31dd9ef812c9364",
+      "q2_release_member_sha256": "8a384286b31ede0f0f66a89888d7aec8286e142de75e57d14851701e8288ea12",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1479.0,
+      "n": 1479,
+      "channels": 2047,
+      "wavelength_min": 340.535,
+      "wavelength_max": 1027.963,
+      "duration": 739.0,
+      "process_headers": [
+        "累积耗氧量",
+        "CO2浓度",
+        "CO浓度"
+      ]
+    },
+    {
+      "heat_id": "6B03206",
+      "raw_path": "Data/Attachment 2. Heat No. 6B03206.xlsb",
+      "raw_sha256": "6a0558bcf4d02316e805fd566d441a21ff14f8c151d09dffc5a786608cf84c46",
+      "manifest_source_file": "Data/Attachment 2. Heat No. 6B03206.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "a8fc6259597a9d9b2a78dc5597390810b1015c8bafe245fb7d8bf1856a174329",
+      "q2_sha256": "6601d29f2905697fed63d143136b389d96075d61801f0d28b0c985d2ca9f7c05",
+      "q2_release_member_sha256": "2ff0d4d4183c0cd54f0221b63f1885a3f6976285aeab4791f193feb271a2df37",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1311.0,
+      "n": 1311,
+      "channels": 2047,
+      "wavelength_min": 340.535,
+      "wavelength_max": 1027.963,
+      "duration": 655.0,
+      "process_headers": [
+        "YQXH",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6B03270",
+      "raw_path": "Data/Attachment 3. Heat No. 6B03270.xlsb",
+      "raw_sha256": "f8e48e3dfa90b6b4031746781913e85cfe07c7ad5c69c049f027163a141b9a54",
+      "manifest_source_file": "Data/Attachment 3. Heat No. 6B03270.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "43278a30d1105869bc75d9ae7639448d89c296104d1b7d67a56b38679d5b345f",
+      "q2_sha256": "0bea859aa9c1cd3621de9dc2b28d0c2e60e3b7e1a24d10e1e887b595ef8fbd90",
+      "q2_release_member_sha256": "203370c7adc0c94a1d6811289b905aef3931259636f0e9ff97cee84ebd443739",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1413.0,
+      "n": 1413,
+      "channels": 2047,
+      "wavelength_min": 340.535,
+      "wavelength_max": 1027.963,
+      "duration": 706.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6B03271",
+      "raw_path": "Data/Attachment 4. Heat No. 6B03271.xlsb",
+      "raw_sha256": "ecf62c1c46a0ef94a6151d86f66e7c44b2a6005337c7d84735debcffed7a619a",
+      "manifest_source_file": "Data/Attachment 4. Heat No. 6B03271.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "32e13ad2a46ad5406b69ba0de18ea7c5b46d5d58a7d7fe83c1b840e1e5b2797d",
+      "q2_sha256": "e53fb47c4f416d87c9a980b168757b1277d4dd2851e42fd249b44d0456b232ee",
+      "q2_release_member_sha256": "03961bff1f9247fdc8439d90f81b9452523bb5273ed20219574ce6720a68c594",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1420.0,
+      "n": 1420,
+      "channels": 2047,
+      "wavelength_min": 340.535,
+      "wavelength_max": 1027.963,
+      "duration": 709.5,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02057",
+      "raw_path": "Data/Attachment 5. Heat No. 6C02057.xlsb",
+      "raw_sha256": "f8b4e18a408a61bf1fed4303f9554ae1d4aec0a643da076cc1ddffe89a1a5d59",
+      "manifest_source_file": "Data/Attachment 5. Heat No. 6C02057.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "06ba828ff770e9965df575108b40e11e87885a36e48e8b4f789f3915f37c40b7",
+      "q2_sha256": "1a47b5472a24ed0de7010d6b913c8096979b014e20c2a70e164ed1133731fdba",
+      "q2_release_member_sha256": "38b1ca41ad226ee619ed7831a66290d874584501322e0fd216e956be8409b11e",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 775.0,
+      "n": 775,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 387.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02058",
+      "raw_path": "Data/Attachment 6. Heat No. 6C02058.xlsb",
+      "raw_sha256": "06da7f31ab390489a3efecd0b9047c4851ebfee12a09e86a284ba59fb178940e",
+      "manifest_source_file": "Data/Attachment 6. Heat No. 6C02058.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "59504be04fea704a8862531396a782c06ad1819b2e6d0f51b168b73413f2fb38",
+      "q2_sha256": "0b129b93a6edf6680fcdfeaf3b2a915c282a1b4d2c2509f41ffd2a80e24965de",
+      "q2_release_member_sha256": "7cb32f63618e30602fd08d8147de0da5138cb62042dfd372d49dc880582a84a5",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1343.0,
+      "n": 1343,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 671.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02059",
+      "raw_path": "Data/Attachment 7. Heat No. 6C02059.xlsb",
+      "raw_sha256": "c86b2a668c62e3089249e4e1b9ffd284351919c2a244c11ef86ed89ed5febba5",
+      "manifest_source_file": "Data/Attachment 7. Heat No. 6C02059.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "a1c23f8f875d6e826192a5a7bfd5da17ad9b1f70104c85cf76dd258026f667b3",
+      "q2_sha256": "fb6bf38615e055b2a6f474b26f3dd2800d7c3a8a285c3fa050b7be93c1efcdcc",
+      "q2_release_member_sha256": "807bbbbe876896eefca4166c782ffb27ead0273370d156a5b3ad73e4b8762da0",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1555.0,
+      "n": 1555,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 777.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02060",
+      "raw_path": "Data/Attachment 8. Heat No. 6C02060.xlsb",
+      "raw_sha256": "f135704ec92aa9418ae3d8c03b7c31ef4af27976b35fabf8430c5a8cdbfd0072",
+      "manifest_source_file": "Data/Attachment 8. Heat No. 6C02060.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "b216961614fec76ca19f24aba5bfed10856c5ae41434e050e153ebfe7d3b9cd4",
+      "q2_sha256": "be63b3e730ddd526211131fb6eec00295530b8b182e5955c10d0c321b9a3def1",
+      "q2_release_member_sha256": "9d137c5415eb06fe5dc1781ab7cd8cc71a91c4b890ef2b0e1b9d94231e5ecadc",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1373.0,
+      "n": 1373,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 686.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02107",
+      "raw_path": "Data/Attachment 9. Heat No. 6C02107.xlsb",
+      "raw_sha256": "30e817ac542c4ca852730c9c39ea72eea39199c7750acdb24fd5d8e9305cfb56",
+      "manifest_source_file": "Data/Attachment 9. Heat No. 6C02107.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "d3679cab01b84248cc3736abd348d2956a0df5cdb3148072396add6aac3787ca",
+      "q2_sha256": "b1d701c3526cedef5374c492d1ef117fbec46637131146e1210358751fccc3a3",
+      "q2_release_member_sha256": "7bd58ca8c5c54d0661a85c48a56e3836f6d40d6990bcd02a3adb39d0d270230d",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1459.0,
+      "n": 1459,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 729.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    },
+    {
+      "heat_id": "6C02108",
+      "raw_path": "Data/Attachment 10. Heat No. 6C02108.xlsb",
+      "raw_sha256": "06d915ba1c186da76b60a110bddf51b9a52944f623ad9e55eef02bc40cd4d90e",
+      "manifest_source_file": "Data/Attachment 10. Heat No. 6C02108.xlsb",
+      "filename_alias_only": false,
+      "q1_sha256": "e605363af3e4ddc43fedf6271a816df75b12ccb0213d70de6e0afb8d02104de9",
+      "q2_sha256": "25a007fa414d8140c60a47d3297e349136e8bb9c2cb53ad60c1f7b28f3953977",
+      "q2_release_member_sha256": "8ab3250bdb4109328885dddd74f4c868fe13ac224bba7794dc040a280691b9d8",
+      "q2_fields": 57,
+      "raw_checks": {
+        "raw_sequence": true,
+        "raw_wavelength": true,
+        "raw_spectra": true,
+        "raw_oxygen": true,
+        "raw_co2": true,
+        "raw_co": true
+      },
+      "sequence_start": 1.0,
+      "sequence_end": 1461.0,
+      "n": 1461,
+      "channels": 2047,
+      "wavelength_min": 339.39,
+      "wavelength_max": 1023.303,
+      "duration": 730.0,
+      "process_headers": [
+        "Cumulative oxygen consumption",
+        "CO₂ concentration",
+        "CO concentration"
+      ]
+    }
+  ],
+  "issues": [],
+  "q2_comparison_atol": 1e-10,
+  "q2_metadata_tolerance": {
+    "rtol": 1e-07,
+    "atol": 1e-08,
+    "source": "frozen Q2 delay_audit.compare_tree"
+  },
+  "q2_metadata_max_abs_diff": 1.572187002807368e-08,
+  "q2_release_max_abs_diff": 6.366462912410498e-12
+}

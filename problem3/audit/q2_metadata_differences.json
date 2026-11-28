@@ -1,0 +1,65 @@
+[
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/fixed/c_s",
+    "local": 24.771890667235898,
+    "release": 24.771890667235944,
+    "max_abs_diff": 4.618527782440651e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/fixed/rmse_s",
+    "local": 13.484757617434973,
+    "release": 13.484757617434944,
+    "max_abs_diff": 2.842170943040401e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/unconstrained_inverse_sqrt/b_s_sqrt_m3",
+    "local": -219.9671169807071,
+    "release": -219.96711698070715,
+    "max_abs_diff": 5.684341886080802e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/constrained_inverse_sqrt/a_s",
+    "local": 24.771890671079422,
+    "release": 24.771890655357552,
+    "max_abs_diff": 1.572187002807368e-08
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/constrained_inverse_sqrt/b_s_sqrt_m3",
+    "local": 6.310887241768094e-29,
+    "release": 5.5835170132702804e-14,
+    "max_abs_diff": 5.583517013270274e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/constrained_inverse_sqrt/rmse_s",
+    "local": 13.484757617434973,
+    "release": 13.484757617434948,
+    "max_abs_diff": 2.4868995751603507e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/monotone_flow_fit/rmse_s",
+    "local": 13.484757617434973,
+    "release": 13.484757617434944,
+    "max_abs_diff": 2.842170943040401e-14
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/prediction_min_s",
+    "local": 24.771890671079422,
+    "release": 24.771890655357566,
+    "max_abs_diff": 1.5721855817218966e-08
+  },
+  {
+    "heat_id": "6C02057",
+    "path": "/models/co2/prediction_max_s",
+    "local": 24.771890671079422,
+    "release": 24.771890655357574,
+    "max_abs_diff": 1.572184871179161e-08
+  }
+]

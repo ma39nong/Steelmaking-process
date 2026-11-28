@@ -1,0 +1,268 @@
+{
+  "papers": [
+    {
+      "id": "R01",
+      "url": "https://journals.sagepub.com/doi/10.1177/03019233241273473",
+      "path": "/home/user/.cache/apmcm-b/problem3/R01.html",
+      "sha256": "4f4ec2c175413b3a5f688584a64fbd3d030dfac035bcb1405c1859de76ee1603",
+      "reading_scope": "publisher abstract; fulltext unavailable",
+      "fetched_fulltext": false,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://journals.sagepub.com/doi/10.1177/03019233241273473"
+    },
+    {
+      "id": "R02",
+      "url": "https://www.mdpi.com/2076-3417/16/6/3059",
+      "path": "/home/user/.cache/apmcm-b/problem3/R02.pdf",
+      "sha256": "d4680edef9809d7874ca5aac9bbfbf7bad0513c10e20a2ed99f56982aa384584",
+      "reading_scope": "fulltext PDF, methods/experiments/conclusions",
+      "fetched_fulltext": true,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://mdpi-res.com/d_attachment/applsci/applsci-16-03059/article_deploy/applsci-16-03059.pdf"
+    },
+    {
+      "id": "R03",
+      "url": "https://link.springer.com/article/10.1007/s44196-024-00713-3",
+      "path": "/home/user/.cache/apmcm-b/problem3/R03.html",
+      "sha256": "cd7de74bb2eabc86e6896794f5001a7402ece41f5f683c3ceb6468d92c5ba3fc",
+      "reading_scope": "publisher full HTML, sections 2-4 and validation",
+      "fetched_fulltext": true,
+      "initial_http_status": 200,
+      "trained_or_reproduced": false,
+      "primary_url": "https://link.springer.com/article/10.1007/s44196-024-00713-3"
+    },
+    {
+      "id": "R04",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0959152419304913",
+      "path": "/home/user/.cache/apmcm-b/problem3/R04.html",
+      "sha256": "2a5b0e902e158b2894c88530e50de66bc50055213538c4216fe5a71e58097ad5",
+      "reading_scope": "publisher abstract/section snippets + official source; fulltext unavailable",
+      "fetched_fulltext": false,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://www.sciencedirect.com/science/article/pii/S0959152419304913"
+    },
+    {
+      "id": "R05",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1474034626000297",
+      "path": "/home/user/.cache/apmcm-b/problem3/R05.pdf",
+      "sha256": "8c272fd5991d7c496c574a4a767184db049f1ce47cde47a95ec7d42d6dd9d530",
+      "reading_scope": "author corrected PDF, sections 2-4 + official source",
+      "fetched_fulltext": true,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://dirge1.github.io/shishun_chen.github.io/papers/Chen2026_AEI_TDPCM.pdf"
+    },
+    {
+      "id": "R06",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0003267025001606",
+      "path": "/home/user/.cache/apmcm-b/problem3/R06.html",
+      "sha256": "69ab7b2e8c705a4ba49f10cfffcee17c5c6a61317659d1cf3ef2a1771cfc3ad7",
+      "reading_scope": "publisher abstract/snippets + official source; fulltext unavailable",
+      "fetched_fulltext": false,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://www.sciencedirect.com/science/article/pii/S0003267025001606"
+    },
+    {
+      "id": "R07",
+      "url": "https://arxiv.org/pdf/1803.01271",
+      "path": "/home/user/.cache/apmcm-b/problem3/R07.pdf",
+      "sha256": "f7e5df08b234f1c395ff4f7b3597b28f170fc9d70af388be5b645bfc4456f42b",
+      "reading_scope": "full PDF, sections 3-5 and appendix + official source",
+      "fetched_fulltext": true,
+      "initial_http_status": 200,
+      "trained_or_reproduced": false,
+      "primary_url": "https://arxiv.org/pdf/1803.01271"
+    },
+    {
+      "id": "R08",
+      "url": "https://proceedings.mlr.press/v238/ni24a/ni24a.pdf",
+      "path": "/home/user/.cache/apmcm-b/problem3/R08.pdf",
+      "sha256": "cc50072bad3d27a40a5341d5bcfa49948fcad27549a02f62742dec7794d54e45",
+      "reading_scope": "full PMLR PDF, sections 3-5 + official source",
+      "fetched_fulltext": true,
+      "initial_http_status": 200,
+      "trained_or_reproduced": false,
+      "primary_url": "https://proceedings.mlr.press/v238/ni24a/ni24a.pdf"
+    },
+    {
+      "id": "R09",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0009250915002109",
+      "path": "/home/user/.cache/apmcm-b/problem3/R09.html",
+      "sha256": "90bc0726432ff7a42f0f141a2242d2e2b49721dace2b0a322a5c2410eac69c34",
+      "reading_scope": "publisher abstract/section snippets; fulltext unavailable",
+      "fetched_fulltext": false,
+      "initial_http_status": 403,
+      "trained_or_reproduced": false,
+      "primary_url": "https://www.sciencedirect.com/science/article/pii/S0009250915002109"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "yaole0720/VTR-based-Soft-Sensor",
+      "commit": "fea2e7531cad3fa2517e5196c41970a6b6c48506",
+      "path": "/home/user/.cache/apmcm-b/problem3/repos/VTR-based-Soft-Sensor",
+      "licenses": [],
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "sha256": "85f36c229e78ad675e1e799b7d59f15577ab6a4773d4be7dee2ecfb243d38081"
+        },
+        {
+          "path": "Numerical examples/IDE_VTD/fitness.m",
+          "sha256": "024e04436ff35b4447c6ec9546a40209e9bed6a22ec3b632eae7847ed0dc972e"
+        },
+        {
+          "path": "Numerical examples/IDE_VTD/IDE.m",
+          "sha256": "6626ccff23ffe00fa28984440951e6f044ab5cecfa0f9ab8b7846f5aba4f35d8"
+        },
+        {
+          "path": "Numerical examples/IDE-VBGMR/fitness2.m",
+          "sha256": "469c0f456ec87562844f1016cc8507c801d73472a37152fe3eb1533050a42c53"
+        },
+        {
+          "path": "Numerical examples/IDE-VBGMR/Main.m",
+          "sha256": "b0890f49d4bbcece387f2bd3acfa35852c27fa7d2ec2c6f89f16b591f36c4340"
+        }
+      ],
+      "license_result": "No LICENSE found; read-only reference, no source copied",
+      "execution": "static reading only; no model training or performance reproduction",
+      "github_url": "https://github.com/yaole0720/VTR-based-Soft-Sensor"
+    },
+    {
+      "repo": "dirge1/TDPCM",
+      "commit": "a7564efb1677b25f15139ecda6346dd6cc363385",
+      "path": "/home/user/.cache/apmcm-b/problem3/repos/TDPCM",
+      "licenses": [],
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "sha256": "bc7a932a0713ecd01fa1aa1763e7f0c24feff31c1f903292c3fb872a36d24002"
+        },
+        {
+          "path": "1. case_de/1. causal inference/3. TDPCM (Fig.6 b)/main_PCM_E4.m",
+          "sha256": "28bcdaa4827c4b4be97e5f090813a4a8301710b92fad97cb221f58bedf04d637"
+        },
+        {
+          "path": "1. case_de/1. causal inference/3. TDPCM (Fig.6 b)/CCM.m",
+          "sha256": "897e86aa6e4acbb3edf12e1078ab7ac230c961030409896556e2623d1584df73"
+        },
+        {
+          "path": "1. case_de/2. soft sensor modelling/test_PCM.m",
+          "sha256": "ba5cf73917f051d13d04a5b682a890f398811db015b41fc8a2fee4b201475652"
+        }
+      ],
+      "license_result": "No LICENSE found; read-only reference, no source copied",
+      "execution": "static reading only; no model training or performance reproduction",
+      "github_url": "https://github.com/dirge1/TDPCM"
+    },
+    {
+      "repo": "PClabUC/model_preprocessing_comparison_spectral_analysis",
+      "commit": "8570e0729e946a7aa31f7138cac1125892f949de",
+      "path": "/home/user/.cache/apmcm-b/problem3/repos/model_preprocessing_comparison_spectral_analysis",
+      "licenses": [
+        "LICENSE"
+      ],
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "sha256": "529abdd0f49483fc21c75f88f1219e6d304e0a18a7efdae73964089d3842d406"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "f4e5d1f3a8e3307c59dd0c8620a45c7b9fae4ed7053f14efb11932ec22198c77"
+        },
+        {
+          "path": "requirements.yml",
+          "sha256": "a9029d26dba1b0a336814af644eac0cdf722b4ce3a4e0aa5f017a3ecdc2caa61"
+        },
+        {
+          "path": "lasso_wavelet_code/iplsForwardModel.m",
+          "sha256": "8665f7829e554ac579fd83b6ef07527190a75d0b4d61f24b3b56da218dda0399"
+        },
+        {
+          "path": "lasso_wavelet_code/kSelectPLS_MCCV.m",
+          "sha256": "1963652df606187ba64da1537565831c2149697d91b2321d2e7c5bfb6f66c771"
+        },
+        {
+          "path": "lasso_wavelet_code/plsModel.m",
+          "sha256": "b05471f021e9dc505c4bd19f2a2dd07ece53a942b709e0c60c23323fd32cc033"
+        },
+        {
+          "path": "cnn_script.ipynb",
+          "sha256": "5c2ed0aab1127c0fa2238d0a34edede096523a040a2d321082de78da2d629a84"
+        }
+      ],
+      "license_result": "MIT",
+      "execution": "static reading only; no model training or performance reproduction",
+      "github_url": "https://github.com/PClabUC/model_preprocessing_comparison_spectral_analysis"
+    },
+    {
+      "repo": "locuslab/TCN",
+      "commit": "2f8c2b817050206397458dfd1f5a25ce8a32fe65",
+      "path": "/home/user/.cache/apmcm-b/problem3/repos/TCN",
+      "licenses": [
+        "LICENSE"
+      ],
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "sha256": "346b345ff451b0e3069c17e6c59718cfd5195b48974c0bf518ae3b9fd1cc1f77"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "7b9a89cb975f5891f02be043c0ca5c9b9d6c43ced216c2d508f0f7e4380a6cbd"
+        },
+        {
+          "path": "TCN/tcn.py",
+          "sha256": "f93c67de970f4c9e1a96a7d2bed1df89c521faf6ca94e36455267605b1ad585f"
+        }
+      ],
+      "license_result": "MIT",
+      "execution": "static reading only; no model training or performance reproduction",
+      "github_url": "https://github.com/locuslab/TCN"
+    },
+    {
+      "repo": "RogerNi/MoLE",
+      "commit": "a4f9fa8a6640598e953464f39f021a641cd9146c",
+      "path": "/home/user/.cache/apmcm-b/problem3/repos/MoLE",
+      "licenses": [],
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "sha256": "c0b05194fcd097e4f97e1150e1f4a00430e3b4f193345ffd304c335c75a1bd27"
+        },
+        {
+          "path": "requirements.txt",
+          "sha256": "0e195b42b85f3cd57460da08b249b5dbb8b2736e6e1ba3e6131fdd9b0e1a1778"
+        },
+        {
+          "path": "models/MoLE_RLinear.py",
+          "sha256": "30b53843411461af40112c078a8a4b2eaa2a313de15ae8087cf2f05f6e3971e0"
+        },
+        {
+          "path": "models/MoLE_DLinear.py",
+          "sha256": "fe5dad01208b0f775923cde1beb5edd1fd80032fd6fb06a0b316300fb6f93c90"
+        },
+        {
+          "path": "models/MoLE_RMLP.py",
+          "sha256": "67e0649d0b6a82a4cbef4e3c231406729feecc4c603bcab756b23fec1ce17021"
+        },
+        {
+          "path": "utils/headdropout.py",
+          "sha256": "ff00049e2a30b24d4f47e9b7378f071991919cc3e3e70debbd0ac1841ace6240"
+        },
+        {
+          "path": "layers/Invertible.py",
+          "sha256": "2309ffd0151daa2f6c3b2f103184d6be2a5ebaa702e21ad69ba1dcf6161d6c2a"
+        }
+      ],
+      "license_result": "No LICENSE found; read-only reference, no source copied",
+      "execution": "static reading only; no model training or performance reproduction",
+      "github_url": "https://github.com/RogerNi/MoLE"
+    }
+  ]
+}
