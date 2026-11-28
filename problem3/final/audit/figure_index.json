@@ -1,0 +1,123 @@
+[
+  {
+    "name": "01_predictor_comparison",
+    "caption": "Zero-lead, ten-heat errors. Blue: each held-out heat; red diamond: equal-heat mean. Policies select using inner heats. All candidate results remain in Phase3 tables.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/plot_predictors.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nGBOBEO+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     31  0\n"
+  },
+  {
+    "name": "02_lead_and_increment",
+    "caption": "Matched source times and target-time baselines at 0/15/30 s. Bottom: mean per-heat gain over process-only policy with descriptive 95% heat-bootstrap intervals. Lead is not a physical transport delay.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/comparison_macro.csv",
+      "/home/user/APMCM-B/problem3/final/tables/paired_comparisons.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTZYKUN+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     25  0\n"
+  },
+  {
+    "name": "03_transfer_spectral",
+    "caption": "Fixed single-source spectral models, zero lead. Diagonal omitted because fitted values are not transfer validation. Heat index is mapped in heat_index.csv. Top 2% may saturate the common gas-specific color scale. Complete numeric matrices include every lead and failure.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/plot_transfer_zero.csv",
+      "/home/user/APMCM-B/problem3/final/tables/heat_index.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBVYVKO+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     27  0\n"
+  },
+  {
+    "name": "03_transfer_fusion",
+    "caption": "Fixed single-source fusion models, zero lead. Diagonal omitted because fitted values are not transfer validation. Heat index is mapped in heat_index.csv. Top 2% may saturate the common gas-specific color scale. Complete numeric matrices include every lead and failure.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/plot_transfer_zero.csv",
+      "/home/user/APMCM-B/problem3/final/tables/heat_index.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBVYVKO+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     27  0\n"
+  },
+  {
+    "name": "04_all_heat_curves_1",
+    "caption": "Zero-lead packet replay for all ten heats (page 1). Gray region: final 60 s beyond the primary common-source support; it is retained in extended-domain evaluation. Initial 59-frame warmup has no prediction.",
+    "data": [
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03205_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03206_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03270_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03271_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02057_curves.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDEKIWQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+  },
+  {
+    "name": "04_all_heat_curves_2",
+    "caption": "Zero-lead packet replay for all ten heats (page 2). Gray region: final 60 s beyond the primary common-source support; it is retained in extended-domain evaluation. Initial 59-frame warmup has no prediction.",
+    "data": [
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02058_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02059_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02060_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02107_curves.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02108_curves.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTLSTAQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+  },
+  {
+    "name": "05_heat_stability",
+    "caption": "Ten held-out heats receive equal weight. Pure optical failures remain visible. IDs map to heat_index.csv.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/plot_perheat_co.csv",
+      "/home/user/APMCM-B/problem3/final/tables/plot_perheat_co2.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBIPTYI+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     23  0\n"
+  },
+  {
+    "name": "06_ablation_robustness",
+    "caption": "Matched seed42 input ablations and fixed-checkpoint synthetic stresses, zero lead. No final model re-selection. Stress amplitudes are registered diagnostics, not calibrated fault rates. Full per-heat values and all leads accompany the figure.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/ablation_macro.csv",
+      "/home/user/APMCM-B/problem3/final/tables/robustness_macro.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFUDMJT+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     23  0\n"
+  },
+  {
+    "name": "07_replay_latency",
+    "caption": "Local accelerated replay. Each packet predicts pure/final/time/process tasks at all three leads; kernel warmup and checkpoint loading are reported separately. GPU synchronization is inside the timer. This measures software latency, not sensor or plant integration.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/replay_latency.csv",
+      "/home/user/APMCM-B/problem3/final/tables/realtime_summary.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nERCIGC+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+  },
+  {
+    "name": "08_actual_deployment_architecture",
+    "caption": "Actual full-ten future-use fit selected by training OOF scores: main XGBoost fusion, separate optical GRU/FFT-MLP references and saved ten-source expert collections. Expert collections are available controls; they are not claimed as the selected deployment winner. This full-ten fit is separate from strict nested generalization results.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/deployment_training_selection.csv",
+      "/home/user/APMCM-B/problem3/final/models/full10_plan.json"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBXOPEY+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+  },
+  {
+    "name": "09_ensemble_comparison",
+    "caption": "All ten heat-level gains against C0 with matched input conditions. Red diamond is equal-heat mean. Fixed strategies are descriptive comparisons; selected uses inner-fold choice. Failed equal and group combinations remain visible.",
+    "data": [
+      "/home/user/APMCM-B/problem3/final/tables/plot_ensemble_gains.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBAUADU+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     47  0\n"
+  },
+  {
+    "name": "10_causal_expert_weights",
+    "caption": "Causal hybrid T1 candidate, fusion input, CO at zero lead, every held-out heat. Current distance and train-only reliability determine weights. This diagnostic candidate was not chosen by the formal inner selector; smooth routing is not evidence of improved prediction. The held-out source has zero weight.",
+    "data": [
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03205_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03206_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03270_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6B03271_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02057_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02058_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02059_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02060_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02107_routing.csv",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/final_plot_data/6C02108_routing.csv",
+      "/home/user/APMCM-B/problem3/final/tables/heat_index.csv"
+    ],
+    "pdf_font_info": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nHQSLCZ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+  }
+]

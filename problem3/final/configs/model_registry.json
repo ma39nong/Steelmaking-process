@@ -1,0 +1,429 @@
+{
+  "cpu": {
+    "T_a001": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.001
+    },
+    "T_a1": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "T_a10": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 10.0
+    },
+    "B_a1": {
+      "algorithm": "ridge",
+      "feature": "brightness",
+      "alpha": 0.1
+    },
+    "raw_a001": {
+      "algorithm": "ridge",
+      "feature": "raw",
+      "alpha": 0.001
+    },
+    "raw_a1": {
+      "algorithm": "ridge",
+      "feature": "raw",
+      "alpha": 0.1
+    },
+    "raw_a10": {
+      "algorithm": "ridge",
+      "feature": "raw",
+      "alpha": 10.0
+    },
+    "shape_a1": {
+      "algorithm": "ridge",
+      "feature": "shape",
+      "alpha": 0.1
+    },
+    "shape_a10": {
+      "algorithm": "ridge",
+      "feature": "shape",
+      "alpha": 10.0
+    },
+    "logshape_a1": {
+      "algorithm": "ridge",
+      "feature": "logshape",
+      "alpha": 0.1
+    },
+    "logshape_a10": {
+      "algorithm": "ridge",
+      "feature": "logshape",
+      "alpha": 10.0
+    },
+    "joint_a1": {
+      "algorithm": "ridge",
+      "feature": "shape_bright",
+      "alpha": 0.1
+    },
+    "joint_a10": {
+      "algorithm": "ridge",
+      "feature": "shape_bright",
+      "alpha": 10.0
+    },
+    "hist5_a1": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "hist5_a10": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 10.0
+    },
+    "O_a1": {
+      "algorithm": "ridge",
+      "feature": "oxygen",
+      "alpha": 0.1
+    },
+    "TO_a1": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "P_a001": {
+      "algorithm": "ridge",
+      "feature": "process",
+      "alpha": 0.001
+    },
+    "P_a1": {
+      "algorithm": "ridge",
+      "feature": "process",
+      "alpha": 0.1
+    },
+    "P_a10": {
+      "algorithm": "ridge",
+      "feature": "process",
+      "alpha": 10.0
+    },
+    "F_a1": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "F_a10": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 10.0
+    },
+    "TR_0": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "time",
+      "alpha": 0.1,
+      "shrink": 0.0
+    },
+    "TR_05": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "time",
+      "alpha": 0.1,
+      "shrink": 0.5
+    },
+    "TR_1": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "time",
+      "alpha": 0.1,
+      "shrink": 1.0
+    },
+    "PR_0": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "process",
+      "alpha": 0.1,
+      "shrink": 0.0
+    },
+    "PR_05": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "process",
+      "alpha": 0.1,
+      "shrink": 0.5
+    },
+    "PR_1": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "process",
+      "alpha": 0.1,
+      "shrink": 1.0
+    },
+    "L_S": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "L_P": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "L_F": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "L_R": {
+      "algorithm": "residual",
+      "feature": "hist5",
+      "base": "process",
+      "res_algorithm": "lgbm",
+      "alpha": 0.1,
+      "shrink": 0.5
+    },
+    "PLS4": {
+      "algorithm": "pls",
+      "feature": "shape_bright",
+      "dim": 4,
+      "alpha": 0.0
+    },
+    "PCA16_Ridge": {
+      "algorithm": "ridge",
+      "feature": "shape_bright",
+      "pca": 16,
+      "alpha": 0.1
+    },
+    "FFT_Ridge": {
+      "algorithm": "ridge",
+      "feature": "fft",
+      "alpha": 0.1
+    },
+    "FFT_LGBM": {
+      "algorithm": "lgbm",
+      "feature": "fft"
+    },
+    "Wavelet_Ridge": {
+      "algorithm": "ridge",
+      "feature": "wavelet",
+      "alpha": 0.1
+    },
+    "ET_S": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "ET_P": {
+      "algorithm": "extra",
+      "feature": "process"
+    },
+    "ET_F": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "XGB_S": {
+      "algorithm": "xgb",
+      "feature": "shape_bright"
+    },
+    "XGB_F": {
+      "algorithm": "xgb",
+      "feature": "fusion"
+    },
+    "Cat_S": {
+      "algorithm": "cat",
+      "feature": "shape_bright"
+    },
+    "Cat_F": {
+      "algorithm": "cat",
+      "feature": "fusion"
+    },
+    "SVR_S": {
+      "algorithm": "svr",
+      "feature": "shape_bright"
+    },
+    "SVR_P": {
+      "algorithm": "svr",
+      "feature": "process"
+    },
+    "SVR_F": {
+      "algorithm": "svr",
+      "feature": "fusion"
+    },
+    "TJ_joint_0.001": {
+      "algorithm": "ridge",
+      "feature": "time_joint_v1",
+      "alpha": 0.001
+    },
+    "TJ_joint_0.1": {
+      "algorithm": "ridge",
+      "feature": "time_joint_v1",
+      "alpha": 0.1
+    },
+    "TJ_joint_10.0": {
+      "algorithm": "ridge",
+      "feature": "time_joint_v1",
+      "alpha": 10.0
+    },
+    "TJ_hist5_0.001": {
+      "algorithm": "ridge",
+      "feature": "time_hist5_v1",
+      "alpha": 0.001
+    },
+    "TJ_hist5_0.1": {
+      "algorithm": "ridge",
+      "feature": "time_hist5_v1",
+      "alpha": 0.1
+    },
+    "TJ_hist5_10.0": {
+      "algorithm": "ridge",
+      "feature": "time_hist5_v1",
+      "alpha": 10.0
+    }
+  },
+  "neural": {
+    "MLP": {
+      "kind": "mlp",
+      "feature": "shape_bright",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "TCN5": {
+      "kind": "tcn",
+      "feature": "shape_bright",
+      "history": 5,
+      "hidden": 32,
+      "blocks": 2,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "GRU20": {
+      "kind": "gru",
+      "feature": "shape_bright",
+      "history": 20,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "CNN": {
+      "kind": "cnn",
+      "feature": "full",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "CNN_TCN20": {
+      "kind": "cnn_tcn",
+      "feature": "full",
+      "history": 20,
+      "hidden": 32,
+      "blocks": 3,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "TCN20": {
+      "kind": "tcn",
+      "feature": "shape_bright",
+      "history": 20,
+      "hidden": 32,
+      "blocks": 3,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "History_MLP": {
+      "kind": "mlp",
+      "feature": "hist20",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "Fusion_TCN20": {
+      "kind": "tcn",
+      "feature": "shape_bright",
+      "history": 20,
+      "hidden": 32,
+      "blocks": 3,
+      "fusion": true,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "Process_MLP": {
+      "kind": "mlp",
+      "feature": "process",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "FFT_MLP": {
+      "kind": "mlp",
+      "feature": "fft",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "Poly_MLP": {
+      "kind": "mlp",
+      "feature": "poly",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "MLP_independent": {
+      "kind": "independent",
+      "feature": "shape_bright",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    }
+  },
+  "inherited_phase2": [
+    "F0",
+    "F1_prior",
+    "F2",
+    "F3_single",
+    "F3_joint",
+    "H5",
+    "H20",
+    "H60"
+  ],
+  "declined": {
+    "VTR": "no robust feature-specific time relation sufficient for joint shift optimization",
+    "TDPCM": "no stable incremental evidence for another controlled delay selector",
+    "ABCA": "simple TCN/CNN-TCN already failed to establish optical gain; not justified by training evidence",
+    "neural_MoE": "simple causal distance/group ensembles did not establish gain",
+    "iPLS": "wavelet/PCA/PLS and finite fixed bands already tested; no training evidence to justify more selectors",
+    "physical_lines": "instrument wavelength spacing and attribution not sufficient to claim trustworthy elemental lines; physical bands retained"
+  }
+}
