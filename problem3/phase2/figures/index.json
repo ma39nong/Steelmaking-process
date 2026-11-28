@@ -1,0 +1,44 @@
+[
+  {
+    "id": "P201_feature_comparison",
+    "source": "outer_metrics.csv; B at zero lead; dots=ten heats, diamond=macro mean, whisker=heat bootstrap 95% interval",
+    "width_inches": 7.2,
+    "height_inches": 3.5,
+    "fonts_embedded": true
+  },
+  {
+    "id": "P202_feature_lead",
+    "source": "outer_metrics.csv; all fixed single-frame families across nine leads; common source times; target-matched time baselines",
+    "width_inches": 7.2,
+    "height_inches": 6.0,
+    "fonts_embedded": true
+  },
+  {
+    "id": "P203_history",
+    "source": "outer_metrics.csv C; low-dimensional family selected within each training fold; no outer winner search",
+    "width_inches": 7.2,
+    "height_inches": 5.9,
+    "fonts_embedded": true
+  },
+  {
+    "id": "P204_heat_stability",
+    "source": "outer_metrics.csv D raw targets; per-heat train-selected tasks, baseline always target-matched",
+    "width_inches": 7.2,
+    "height_inches": 3.6,
+    "fonts_embedded": true
+  },
+  {
+    "id": "P205_prediction_curves",
+    "source": "per-heat prediction NPZ + fingerprint-locked external gas observations at target indices; median and worst pure-spectrum NRMSE cases chosen only for display; no favorable-only selection",
+    "width_inches": 7.2,
+    "height_inches": 5.5,
+    "fonts_embedded": true
+  },
+  {
+    "id": "P206_pls_contribution",
+    "source": "pls_contributions.npz; zero-lead coefficients of ten independently fitted training folds; median/IQR; not causal elemental identification",
+    "width_inches": 7.2,
+    "height_inches": 3.1,
+    "fonts_embedded": true
+  }
+]

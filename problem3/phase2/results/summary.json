@@ -1,0 +1,730 @@
+{
+  "co": {
+    "zero_horizon_features": [
+      {
+        "family": "T",
+        "rmse": 8.507061539601978,
+        "nrmse": 0.4634604570170717,
+        "gain_percent": 0.0,
+        "rapid_rmse": 8.476106984140477
+      },
+      {
+        "family": "F1_prior",
+        "rmse": 14.952113116343895,
+        "nrmse": 0.8162635010211885,
+        "gain_percent": -105.87164824650922,
+        "rapid_rmse": 14.167062382101175
+      },
+      {
+        "family": "F1_equal",
+        "rmse": 15.249656528517946,
+        "nrmse": 0.832320188463979,
+        "gain_percent": -109.69101727515708,
+        "rapid_rmse": 14.354021901026405
+      },
+      {
+        "family": "F0",
+        "rmse": 15.366558166522434,
+        "nrmse": 0.8400391426587532,
+        "gain_percent": -109.0427610140284,
+        "rapid_rmse": 14.493620082753853
+      },
+      {
+        "family": "F2",
+        "rmse": 16.691148168785947,
+        "nrmse": 0.9113940342351986,
+        "gain_percent": -124.44336584991592,
+        "rapid_rmse": 14.887957392217828
+      },
+      {
+        "family": "F3_joint",
+        "rmse": 17.21260636194219,
+        "nrmse": 0.9395938367503509,
+        "gain_percent": -133.79627361128752,
+        "rapid_rmse": 15.355992782227428
+      },
+      {
+        "family": "F3_single",
+        "rmse": 17.676890000013213,
+        "nrmse": 0.9645330653219822,
+        "gain_percent": -137.5449498711318,
+        "rapid_rmse": 15.825917733220521
+      }
+    ],
+    "selected_policy_counts": [
+      {
+        "family": "F1_prior",
+        "horizon_s": 30,
+        "history": 60,
+        "heats": 3
+      },
+      {
+        "family": "F1_prior",
+        "horizon_s": 60,
+        "history": 5,
+        "heats": 3
+      },
+      {
+        "family": "F1_prior",
+        "horizon_s": 60,
+        "history": 10,
+        "heats": 2
+      },
+      {
+        "family": "F1_prior",
+        "horizon_s": 60,
+        "history": 60,
+        "heats": 2
+      }
+    ],
+    "diagnostic_raw_evaluation": [
+      {
+        "family": "causal",
+        "rmse": 13.737684262320759,
+        "nrmse": 0.8299167773607874,
+        "gain_percent": -74.95934377463496,
+        "rapid_rmse": 11.816363297667463
+      },
+      {
+        "family": "clean_train",
+        "rmse": 13.734997164891752,
+        "nrmse": 0.8297614401558352,
+        "gain_percent": -74.8977365461737,
+        "rapid_rmse": 11.8150697286477
+      },
+      {
+        "family": "offline",
+        "rmse": 13.725301867165069,
+        "nrmse": 0.8291895032584298,
+        "gain_percent": -74.75370518055729,
+        "rapid_rmse": 11.821845051110541
+      },
+      {
+        "family": "selected",
+        "rmse": 13.735093266841236,
+        "nrmse": 0.8297670965526704,
+        "gain_percent": -74.8993054039763,
+        "rapid_rmse": 11.815208798334206
+      },
+      {
+        "family": "time_plus",
+        "rmse": 11.051666430091212,
+        "nrmse": 0.6639603835328441,
+        "gain_percent": -51.947238177730256,
+        "rapid_rmse": 10.028693323293663
+      }
+    ],
+    "history": [
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 5,
+        "mean_gain_over_single_percent": 11.711404782436563,
+        "median_gain_over_single_percent": 11.898280796258913,
+        "positive_heats": 10,
+        "ci_low": 8.971113270777087,
+        "ci_high": 14.533911543826031
+      },
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 10,
+        "mean_gain_over_single_percent": 12.767245599962996,
+        "median_gain_over_single_percent": 12.087794459486407,
+        "positive_heats": 10,
+        "ci_low": 9.14972305611111,
+        "ci_high": 16.220057461658705
+      },
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 20,
+        "mean_gain_over_single_percent": 12.842288109151847,
+        "median_gain_over_single_percent": 15.052707325256632,
+        "positive_heats": 9,
+        "ci_low": 7.882288846871459,
+        "ci_high": 17.730013144345367
+      },
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 40,
+        "mean_gain_over_single_percent": 12.627986049353833,
+        "median_gain_over_single_percent": 17.80010785157105,
+        "positive_heats": 8,
+        "ci_low": 4.092838750127221,
+        "ci_high": 19.678774046494066
+      },
+      {
+        "gas": "co",
+        "horizon_s": 0,
+        "history": 60,
+        "mean_gain_over_single_percent": 15.50243367934498,
+        "median_gain_over_single_percent": 18.85235997133331,
+        "positive_heats": 9,
+        "ci_low": 5.948488377266595,
+        "ci_high": 24.869418649429328
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 5,
+        "mean_gain_over_single_percent": 12.206735371641066,
+        "median_gain_over_single_percent": 13.169119733166163,
+        "positive_heats": 10,
+        "ci_low": 9.377898748600149,
+        "ci_high": 14.934345227018627
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 10,
+        "mean_gain_over_single_percent": 12.537423596224766,
+        "median_gain_over_single_percent": 13.735597667492765,
+        "positive_heats": 10,
+        "ci_low": 9.1503001460979,
+        "ci_high": 15.541427800626929
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 20,
+        "mean_gain_over_single_percent": 12.243821113172904,
+        "median_gain_over_single_percent": 16.981749591322593,
+        "positive_heats": 9,
+        "ci_low": 6.194056350657583,
+        "ci_high": 17.973369673148632
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 40,
+        "mean_gain_over_single_percent": 14.95506044382588,
+        "median_gain_over_single_percent": 20.75531687885743,
+        "positive_heats": 8,
+        "ci_low": 6.00953908489593,
+        "ci_high": 22.979871366159863
+      },
+      {
+        "gas": "co",
+        "horizon_s": 15,
+        "history": 60,
+        "mean_gain_over_single_percent": 15.887393719714357,
+        "median_gain_over_single_percent": 21.719756072937038,
+        "positive_heats": 9,
+        "ci_low": 6.938719750162368,
+        "ci_high": 24.625163171779562
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 5,
+        "mean_gain_over_single_percent": 12.483411265404527,
+        "median_gain_over_single_percent": 12.296183280161932,
+        "positive_heats": 10,
+        "ci_low": 9.348211759226686,
+        "ci_high": 16.01448871312124
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 10,
+        "mean_gain_over_single_percent": 12.878487929781784,
+        "median_gain_over_single_percent": 12.763864718358365,
+        "positive_heats": 10,
+        "ci_low": 9.188995061813204,
+        "ci_high": 16.95093693390227
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 20,
+        "mean_gain_over_single_percent": 14.787154779116133,
+        "median_gain_over_single_percent": 15.352145195064315,
+        "positive_heats": 9,
+        "ci_low": 7.837480767928068,
+        "ci_high": 22.072151252103193
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 40,
+        "mean_gain_over_single_percent": 14.84637747061789,
+        "median_gain_over_single_percent": 12.405535974281051,
+        "positive_heats": 7,
+        "ci_low": 5.883899765461561,
+        "ci_high": 23.63980135840574
+      },
+      {
+        "gas": "co",
+        "horizon_s": 30,
+        "history": 60,
+        "mean_gain_over_single_percent": 14.661076081859907,
+        "median_gain_over_single_percent": 12.806573822549133,
+        "positive_heats": 7,
+        "ci_low": 5.376398711883336,
+        "ci_high": 24.817511864050825
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 5,
+        "mean_gain_over_single_percent": 11.39024103359303,
+        "median_gain_over_single_percent": 10.165713026411687,
+        "positive_heats": 10,
+        "ci_low": 7.7126657901021805,
+        "ci_high": 15.557672658943764
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 10,
+        "mean_gain_over_single_percent": 12.061704880638914,
+        "median_gain_over_single_percent": 10.090001149980608,
+        "positive_heats": 9,
+        "ci_low": 7.326590144022901,
+        "ci_high": 17.47715650384567
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 20,
+        "mean_gain_over_single_percent": 13.90115022383642,
+        "median_gain_over_single_percent": 14.822994910157721,
+        "positive_heats": 8,
+        "ci_low": 5.754593399967158,
+        "ci_high": 21.562679978013293
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 40,
+        "mean_gain_over_single_percent": 10.528275338446587,
+        "median_gain_over_single_percent": 15.122471523319131,
+        "positive_heats": 8,
+        "ci_low": -2.682720600820113,
+        "ci_high": 21.287877560406002
+      },
+      {
+        "gas": "co",
+        "horizon_s": 60,
+        "history": 60,
+        "mean_gain_over_single_percent": 9.92006329865033,
+        "median_gain_over_single_percent": 12.417972546259659,
+        "positive_heats": 7,
+        "ci_low": -1.524818788391563,
+        "ci_high": 19.894647283365657
+      }
+    ]
+  },
+  "co2": {
+    "zero_horizon_features": [
+      {
+        "family": "T",
+        "rmse": 3.81583304910765,
+        "nrmse": 0.7743423805783939,
+        "gain_percent": 0.0,
+        "rapid_rmse": 3.922807437748927
+      },
+      {
+        "family": "F0",
+        "rmse": 4.649114500645284,
+        "nrmse": 0.946509343069342,
+        "gain_percent": -26.405289446993994,
+        "rapid_rmse": 5.135446948386589
+      },
+      {
+        "family": "F3_joint",
+        "rmse": 4.68402881608975,
+        "nrmse": 0.9535142602739274,
+        "gain_percent": -27.63480407036851,
+        "rapid_rmse": 5.1302497161148315
+      },
+      {
+        "family": "F2",
+        "rmse": 4.6911705723808925,
+        "nrmse": 0.9550506191116854,
+        "gain_percent": -27.824080193880604,
+        "rapid_rmse": 5.178381949807968
+      },
+      {
+        "family": "F3_single",
+        "rmse": 4.722598755872542,
+        "nrmse": 0.9615098157769435,
+        "gain_percent": -28.376219359584884,
+        "rapid_rmse": 5.224092261976676
+      },
+      {
+        "family": "F1_equal",
+        "rmse": 5.161313196854858,
+        "nrmse": 1.0507534551028175,
+        "gain_percent": -40.892866035952025,
+        "rapid_rmse": 5.5932095289281625
+      },
+      {
+        "family": "F1_prior",
+        "rmse": 5.187032213868001,
+        "nrmse": 1.0559609138321213,
+        "gain_percent": -41.587845218929786,
+        "rapid_rmse": 5.606902481409505
+      }
+    ],
+    "selected_policy_counts": [
+      {
+        "family": "F1_prior",
+        "horizon_s": 30,
+        "history": 60,
+        "heats": 1
+      },
+      {
+        "family": "F2",
+        "horizon_s": 30,
+        "history": 20,
+        "heats": 1
+      },
+      {
+        "family": "F2",
+        "horizon_s": 30,
+        "history": 60,
+        "heats": 5
+      },
+      {
+        "family": "F3_joint",
+        "horizon_s": 15,
+        "history": 60,
+        "heats": 1
+      },
+      {
+        "family": "F3_joint",
+        "horizon_s": 30,
+        "history": 1,
+        "heats": 1
+      },
+      {
+        "family": "F3_joint",
+        "horizon_s": 30,
+        "history": 60,
+        "heats": 1
+      }
+    ],
+    "diagnostic_raw_evaluation": [
+      {
+        "family": "causal",
+        "rmse": 3.880553608465469,
+        "nrmse": 0.9199401540287878,
+        "gain_percent": -8.431448011644878,
+        "rapid_rmse": 4.136914256841267
+      },
+      {
+        "family": "clean_train",
+        "rmse": 3.880551561517229,
+        "nrmse": 0.9199428679375256,
+        "gain_percent": -8.435330238847298,
+        "rapid_rmse": 4.136767766799568
+      },
+      {
+        "family": "offline",
+        "rmse": 3.880207860543352,
+        "nrmse": 0.9198606201627623,
+        "gain_percent": -8.447562209016436,
+        "rapid_rmse": 4.1362750426923975
+      },
+      {
+        "family": "selected",
+        "rmse": 3.8805321655612928,
+        "nrmse": 0.9199382691506643,
+        "gain_percent": -8.43489323378584,
+        "rapid_rmse": 4.136751743478273
+      },
+      {
+        "family": "time_plus",
+        "rmse": 3.8995456758516824,
+        "nrmse": 0.9233876778025969,
+        "gain_percent": -7.729227858115813,
+        "rapid_rmse": 4.194447178831758
+      }
+    ],
+    "history": [
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 5,
+        "mean_gain_over_single_percent": 1.6039287570908711,
+        "median_gain_over_single_percent": 3.6427784265689156,
+        "positive_heats": 8,
+        "ci_low": -2.947286859331935,
+        "ci_high": 4.565660310025073
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 10,
+        "mean_gain_over_single_percent": 0.7942510566655537,
+        "median_gain_over_single_percent": 3.9468690407872096,
+        "positive_heats": 7,
+        "ci_low": -6.38008104481191,
+        "ci_high": 5.995711338235667
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 20,
+        "mean_gain_over_single_percent": 2.4075476326647145,
+        "median_gain_over_single_percent": 5.401383503850582,
+        "positive_heats": 8,
+        "ci_low": -7.256946380995567,
+        "ci_high": 9.361420644362738
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 40,
+        "mean_gain_over_single_percent": 6.375945571385346,
+        "median_gain_over_single_percent": 7.607267114964511,
+        "positive_heats": 8,
+        "ci_low": -5.401206931134099,
+        "ci_high": 15.706406381420212
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 0,
+        "history": 60,
+        "mean_gain_over_single_percent": 8.137907291356823,
+        "median_gain_over_single_percent": 8.343434527921445,
+        "positive_heats": 8,
+        "ci_low": -3.658540876655442,
+        "ci_high": 19.294731043804696
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 5,
+        "mean_gain_over_single_percent": 1.9544378088566483,
+        "median_gain_over_single_percent": 3.135503211191404,
+        "positive_heats": 8,
+        "ci_low": -1.2455211217109525,
+        "ci_high": 4.645408881226665
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 10,
+        "mean_gain_over_single_percent": 2.9022839556414857,
+        "median_gain_over_single_percent": 4.230852991146522,
+        "positive_heats": 8,
+        "ci_low": -2.425010604251683,
+        "ci_high": 7.327644276214637
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 20,
+        "mean_gain_over_single_percent": 4.581421120213959,
+        "median_gain_over_single_percent": 5.031987998181448,
+        "positive_heats": 8,
+        "ci_low": -2.63270169970019,
+        "ci_high": 10.226455634389776
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 40,
+        "mean_gain_over_single_percent": 5.977989053766213,
+        "median_gain_over_single_percent": 6.275440338681265,
+        "positive_heats": 7,
+        "ci_low": -2.193593149784707,
+        "ci_high": 13.494070664055004
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 15,
+        "history": 60,
+        "mean_gain_over_single_percent": 7.567292994374104,
+        "median_gain_over_single_percent": 7.498040973646208,
+        "positive_heats": 7,
+        "ci_low": -1.7092041746811033,
+        "ci_high": 16.44115095552019
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 5,
+        "mean_gain_over_single_percent": 2.410566518358376,
+        "median_gain_over_single_percent": 2.9484011866475535,
+        "positive_heats": 9,
+        "ci_low": -0.9150650514130325,
+        "ci_high": 5.029935910279345
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 10,
+        "mean_gain_over_single_percent": 2.68658589683538,
+        "median_gain_over_single_percent": 2.276279892381261,
+        "positive_heats": 8,
+        "ci_low": -1.199079102537773,
+        "ci_high": 6.2226074533597275
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 20,
+        "mean_gain_over_single_percent": 6.339563535817541,
+        "median_gain_over_single_percent": 4.896729910545944,
+        "positive_heats": 8,
+        "ci_low": 2.1162642683177544,
+        "ci_high": 10.61589929893376
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 40,
+        "mean_gain_over_single_percent": 7.537467531539778,
+        "median_gain_over_single_percent": 4.609199916642403,
+        "positive_heats": 8,
+        "ci_low": 2.0878019417523146,
+        "ci_high": 13.8673448610518
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 30,
+        "history": 60,
+        "mean_gain_over_single_percent": 8.670331777461424,
+        "median_gain_over_single_percent": 5.088582628549004,
+        "positive_heats": 9,
+        "ci_low": 2.097630203860818,
+        "ci_high": 15.793713324516652
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 1,
+        "mean_gain_over_single_percent": 0.0,
+        "median_gain_over_single_percent": 0.0,
+        "positive_heats": 0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 5,
+        "mean_gain_over_single_percent": 1.404639934156089,
+        "median_gain_over_single_percent": 2.272696791475437,
+        "positive_heats": 6,
+        "ci_low": -5.492505404914704,
+        "ci_high": 6.897752678032619
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 10,
+        "mean_gain_over_single_percent": 2.369356144434529,
+        "median_gain_over_single_percent": 2.2014028806897845,
+        "positive_heats": 6,
+        "ci_low": -3.861772451898068,
+        "ci_high": 7.875171961790472
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 20,
+        "mean_gain_over_single_percent": 3.0254142928007943,
+        "median_gain_over_single_percent": 2.378883710487545,
+        "positive_heats": 7,
+        "ci_low": -2.9167222162116944,
+        "ci_high": 8.767555124745694
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 40,
+        "mean_gain_over_single_percent": 0.5229750604601622,
+        "median_gain_over_single_percent": 2.233770315111511,
+        "positive_heats": 7,
+        "ci_low": -10.483162367228719,
+        "ci_high": 9.281435406784858
+      },
+      {
+        "gas": "co2",
+        "horizon_s": 60,
+        "history": 60,
+        "mean_gain_over_single_percent": -0.3064195102114291,
+        "median_gain_over_single_percent": 1.0154081036989115,
+        "positive_heats": 5,
+        "ci_low": -11.173875981426091,
+        "ci_high": 8.810623791998967
+      }
+    ]
+  }
+}

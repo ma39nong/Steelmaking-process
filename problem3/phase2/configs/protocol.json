@@ -1,0 +1,33 @@
+{
+  "base_commit": "89cf4672703c5f3a0c18cca0ae108f749e8c1b05",
+  "sampling_s": 0.5,
+  "common_grid_nm": [340.535, 1023.303, 2047],
+  "prior_band_edges_nm": [340.535,450,550,650,750,850,950,1023.303],
+  "equal_bands": 7,
+  "horizons_s": [0,5,10,15,20,25,30,40,60],
+  "history_frames": [1,5,10,20,40,60],
+  "history_horizons_s": [0,15,30,60],
+  "pca_dims": [4,8,16],
+  "pls_dims": [2,4,8],
+  "ridge_lambda": [0.001,0.1,10.0],
+  "pls_ridge_lambda": [0.0,0.001,0.1,10.0],
+  "time_degrees": [1,2,3],
+  "causal": {"history": 5,"score_threshold": 8.0,"floor_counts": 250.0,"spatial_kernel": 9},
+  "stages": {
+    "A": "zero-lead single-frame inner LOHO; choose dimensions/penalty separately per gas/family",
+    "B": "all nine leads; dimensions retained from A, penalties selected within inner heats at each lead",
+    "C": "best low-dimensional family from A per outer fold/gas; dimensions fixed; six histories and four leads; penalty selected inside inner LOHO",
+    "D": "select lead/history by mean inner RMSE / matched time-baseline RMSE, not absolute RMSE; compare raw, causal, offline, clean-label and time-plus-spectrum under fixed raw-selected settings"
+  },
+  "support": "source indices 59 through n-121 inclusive for EVERY model/lead/history; no cross-heat windows",
+  "loss": "each training heat has equal total weight; weighted MSE plus lambda times squared standardized coefficient norm",
+  "selection": "A/B/C: mean inner NRMSE; D: mean matched-baseline error ratio; stable ties prefer shorter lead/history and smaller dimension",
+  "rapid_threshold": "90th percentile absolute target derivative from training heats only, per gas and lead",
+  "normalization": "input mean/variance and target mean/variance from training heats only, heat-equal moments",
+  "nonnegative_output": true,
+  "q2_prior": "median algorithm-accepted observed delays in training heats only; >=3 windows; nearest candidate lead; absent stays null",
+  "bootstrap_seed": 3201,
+  "bootstrap_heats": 2000,
+  "implementation": "Ridge / PCA / SIMPLS score regression via heat-wise sufficient statistics; no truncation in F0",
+  "scope": "light prediction probes only; no TCN, Transformer, VTR optimization or expert ensembles"
+}

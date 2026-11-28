@@ -1,0 +1,258 @@
+{
+  "outer_test": "6B03271",
+  "training_heats": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "A": {
+    "F0_co": {
+      "dim": 0,
+      "alpha": 0.001,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.8780049395675298
+    },
+    "F0_co2": {
+      "dim": 0,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9397112441009957
+    },
+    "F1_equal_co": {
+      "dim": 0,
+      "alpha": 0.001,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.86954953463401
+    },
+    "F1_equal_co2": {
+      "dim": 0,
+      "alpha": 10.0,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9777988803280437
+    },
+    "F1_prior_co": {
+      "dim": 0,
+      "alpha": 0.001,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.8556906867797154
+    },
+    "F1_prior_co2": {
+      "dim": 0,
+      "alpha": 10.0,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9780329122059478
+    },
+    "F2_co": {
+      "dim": 8,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9250503115611127
+    },
+    "F2_co2": {
+      "dim": 16,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9503793724048268
+    },
+    "F3_single_co": {
+      "dim": 4,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9320433517482272
+    },
+    "F3_single_co2": {
+      "dim": 8,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9536530971934396
+    },
+    "F3_joint_co": {
+      "dim": 8,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9344622157923984
+    },
+    "F3_joint_co2": {
+      "dim": 8,
+      "alpha": 0.1,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.9500220574100534
+    }
+  },
+  "time": {
+    "0_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.4669812839636271
+    },
+    "0_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 0,
+      "history": 1,
+      "inner_score": 0.7987805881690616
+    },
+    "5_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 5,
+      "history": 1,
+      "inner_score": 0.4762911644599541
+    },
+    "5_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 5,
+      "history": 1,
+      "inner_score": 0.8218768089417835
+    },
+    "10_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 10,
+      "history": 1,
+      "inner_score": 0.4857737555984197
+    },
+    "10_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 10,
+      "history": 1,
+      "inner_score": 0.8425799869083561
+    },
+    "15_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 15,
+      "history": 1,
+      "inner_score": 0.495180572272876
+    },
+    "15_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 15,
+      "history": 1,
+      "inner_score": 0.8600640366942077
+    },
+    "20_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 20,
+      "history": 1,
+      "inner_score": 0.5044583080498009
+    },
+    "20_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 20,
+      "history": 1,
+      "inner_score": 0.8734262574166904
+    },
+    "25_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 25,
+      "history": 1,
+      "inner_score": 0.5138944747011822
+    },
+    "25_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 25,
+      "history": 1,
+      "inner_score": 0.8831154676975733
+    },
+    "30_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 30,
+      "history": 1,
+      "inner_score": 0.5236253974981022
+    },
+    "30_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 30,
+      "history": 1,
+      "inner_score": 0.8895850362493092
+    },
+    "40_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 40,
+      "history": 1,
+      "inner_score": 0.5442589534509742
+    },
+    "40_co2": {
+      "dim": 3,
+      "alpha": 0.001,
+      "horizon_s": 40,
+      "history": 1,
+      "inner_score": 0.895466393731643
+    },
+    "60_co": {
+      "dim": 2,
+      "alpha": 0.001,
+      "horizon_s": 60,
+      "history": 1,
+      "inner_score": 0.59885575550578
+    },
+    "60_co2": {
+      "dim": 1,
+      "alpha": 0.001,
+      "horizon_s": 60,
+      "history": 1,
+      "inner_score": 0.8615655937227861
+    }
+  },
+  "policy": {
+    "co": {
+      "family": "F1_prior",
+      "dim": 0,
+      "alpha": 0.001,
+      "horizon_s": 60,
+      "history": 10,
+      "inner_score": 1.6893366111976607
+    },
+    "co2": {
+      "family": "F3_joint",
+      "dim": 8,
+      "alpha": 0.1,
+      "horizon_s": 15,
+      "history": 60,
+      "inner_score": 0.9869514639657334
+    }
+  },
+  "q2_reference": {
+    "co": {
+      "training_windows": 13,
+      "median_observed_s": 27.5,
+      "proposed_horizon_s": 25
+    },
+    "co2": {
+      "training_windows": 8,
+      "median_observed_s": 11.75,
+      "proposed_horizon_s": 10
+    }
+  }
+}
