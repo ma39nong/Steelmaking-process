@@ -1,0 +1,8 @@
+{
+  "reason": "Keep the pure-spectral temporal category distinct from process-capable FusionTCN. This is an input-label/aggregation correction, not new training or hyperparameter search; global/spectral/process/fusion/best selections unchanged.",
+  "groups": {
+    "temporal": "Pure spectral history MLP/GRU/TCN/CNN-TCN only",
+    "temporal_fusion": "FusionTCN with process branch"
+  },
+  "no_models_retrained": true
+}

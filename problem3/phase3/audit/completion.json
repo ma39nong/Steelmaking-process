@@ -1,0 +1,34 @@
+{
+  "complete": true,
+  "outer_heats": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "fixed_cpu_candidates": 47,
+  "inherited_legacy_controls": 8,
+  "inherited_time_joint_controls": 6,
+  "neural_candidates": [
+    "MLP",
+    "MLP_independent",
+    "FFT_MLP",
+    "Poly_MLP",
+    "History_MLP",
+    "CNN",
+    "TCN5",
+    "TCN20",
+    "GRU20",
+    "CNN_TCN20",
+    "Fusion_TCN20",
+    "Process_MLP"
+  ],
+  "selection": "inner NRMSE only; seeded means when training-eligible",
+  "metric_rows": 5580
+}

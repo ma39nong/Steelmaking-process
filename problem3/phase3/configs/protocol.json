@@ -1,0 +1,14 @@
+{
+ "horizons_s":[0,15,30],"support":"same 11799 source times as Phase2/2B",
+ "nested":"ten outer LOHO, all nine inner validation heats; no screening on outer outcomes",
+ "neural_fixed_defaults":{"batch":512,"lr":0.001,"weight_decay":0.0001,"max_epochs":80,"patience":10,"gradient_clip":1.0,"precision":"bf16","seed":42},
+ "neural_early_stop":"inner fits train8, validate on inner held-out ninth heat, never outer; outer train9 refits median of its nine inner best epochs without test early stopping",
+ "multi_output":"six targets: CO/CO2 at each fixed horizon; training-heat target scales give equal normalized loss; independent MLP uses separate gas trunks and three horizons per trunk",
+ "competitive_verification":"For each outer fold rank neural families only by its nine inner heat mean NRMSE; up to two families within 5% of the best neural mean enter seed123/2026 train9 refits, same seed42-selected epoch. Report seed42 fixed family results and separately the training-selected seed-mean policy; never choose a seed on outer labels.",
+ "bounded_screening":"one compact config per declared family; TCN5/20 finite history contrast; CPU traditional configs fixed independently of test results",
+ "phase2b_inheritance":"same-condition CPU fixed probes reuse exact-fit checkpoints; Phase3 category choice can use Phase2B per-outer inner results but never its pooled outer ranking",
+ "resource":"single GPU training process; four CPU tasks,2threads each; preload fixed arrays to GPU rather than multiprocess DataLoader; reserve at least75min for Phases4/5",
+ "budget_fallback":"if reserve threshold reached, stop new neural family expansion at a family boundary; finish pending outer folds of started families and all required C0-C6 ensembles; failed optional configs remain failed/skipped",
+ "references":"R01 FFT/poly inspired independent implementation; R02 finite tree models/strict OOF meta weights; R06 PCA/PLS/wavelet/CNN; R07 causal TCN and GRU control; R03 ABCA optional only with training evidence; no unavailable paper details invented",
+ "not_new_data":"previously explored same ten heats; nested evaluation does not make a new independent dataset"
+}

@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "seconds": 48.18904664297588,
+  "config": {
+    "kind": "mlp",
+    "feature": "poly",
+    "history": 1,
+    "hidden": 32,
+    "batch": 512,
+    "lr": 0.001,
+    "max_epochs": 80,
+    "patience": 10,
+    "precision": "bf16"
+  },
+  "outer_epochs": {
+    "6B03205": 35,
+    "6B03206": 15,
+    "6B03270": 19,
+    "6B03271": 11,
+    "6C02057": 12,
+    "6C02058": 17,
+    "6C02059": 14,
+    "6C02060": 13,
+    "6C02107": 13,
+    "6C02108": 13
+  }
+}

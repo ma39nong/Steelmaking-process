@@ -1,0 +1,43 @@
+{
+  "base_phase2b": "c3218a4",
+  "before_outer_evaluation": true,
+  "files": [
+    {
+      "path": "problem3/phase3/configs/cpu_candidates.json",
+      "sha256": "023c2e1d4f3f79575a397bb6baf05b54d0086e1e97427b1e2cff4ebab3b97722"
+    },
+    {
+      "path": "problem3/phase3/configs/neural_candidates.json",
+      "sha256": "57b41aac15ccbc3264b780d364395bd98f55c9e2f7d8ee22f542e525d070f604"
+    },
+    {
+      "path": "problem3/phase3/configs/protocol.json",
+      "sha256": "e74e21364ba08106e9c7a5992b47d0582ba481d9d6d1c91911dbbbfd51234b53"
+    },
+    {
+      "path": "problem3/phase3/src/monitor.py",
+      "sha256": "328e31e47290bfbd36b8415e77d6698fdb87e7ef394b89084e25acfb8d1226be"
+    },
+    {
+      "path": "problem3/phase3/src/networks.py",
+      "sha256": "40838865c040cc8a71b277cb3d1764defb6035dcff0084b7b4c36af468e021b0"
+    },
+    {
+      "path": "problem3/phase3/src/run_cpu.py",
+      "sha256": "ac18e91b921be724a20a8e1bcfb7e6a6d98c975293a5e06307684951b0d41d03"
+    },
+    {
+      "path": "problem3/phase3/src/run_gpu.py",
+      "sha256": "03dff5bdf159b3da3d42944fc7857c69260823305c9636959813538a7aec8fa8"
+    },
+    {
+      "path": "problem3/phase3/src/train_nn.py",
+      "sha256": "37459d1a5080a2beb0544f4cfb209b5f29924bd1e0d3f3d588fe5568ede075ae"
+    }
+  ],
+  "hardware_smoke_passed": true,
+  "first_inner_smoke": "a4270f5ec3e6a0bbe9069146: train8, validation6B03206, excluded6B03205; no outer labels",
+  "cpu_configurations": 15,
+  "neural_configurations": 12,
+  "epoch_selection": "median of nine inner early-stop epochs; refit train9"
+}

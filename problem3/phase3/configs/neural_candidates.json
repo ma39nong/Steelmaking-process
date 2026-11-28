@@ -1,0 +1,14 @@
+{
+ "MLP":{"kind":"mlp","feature":"shape_bright","history":1,"hidden":32},
+ "MLP_independent":{"kind":"independent","feature":"shape_bright","history":1,"hidden":32},
+ "FFT_MLP":{"kind":"mlp","feature":"fft","history":1,"hidden":32},
+ "Poly_MLP":{"kind":"mlp","feature":"poly","history":1,"hidden":32},
+ "History_MLP":{"kind":"mlp","feature":"hist20","history":1,"hidden":32},
+ "CNN":{"kind":"cnn","feature":"full","history":1,"hidden":32},
+ "TCN5":{"kind":"tcn","feature":"shape_bright","history":5,"hidden":32,"blocks":2},
+ "TCN20":{"kind":"tcn","feature":"shape_bright","history":20,"hidden":32,"blocks":3},
+ "GRU20":{"kind":"gru","feature":"shape_bright","history":20,"hidden":32},
+ "CNN_TCN20":{"kind":"cnn_tcn","feature":"full","history":20,"hidden":32,"blocks":3},
+ "Fusion_TCN20":{"kind":"tcn","feature":"shape_bright","history":20,"hidden":32,"blocks":3,"fusion":true},
+ "Process_MLP":{"kind":"mlp","feature":"process","history":1,"hidden":32}
+}
