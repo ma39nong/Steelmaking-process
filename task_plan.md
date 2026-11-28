@@ -11,7 +11,7 @@ Build and audit an independent APMCM Problem B Question 3 provisional baseline o
 
 ## Phases
 1. Repository and source-material audit — complete, awaiting user approval to push/advance
-2. Data interface and raw-gas label audit — pending user approval
+2. Data interface and raw-gas label audit — complete, awaiting user approval
 3. Q3 feature/lead-time exploratory analysis — pending user approval
 4. Switchable labels and classical baselines — pending user approval
 5. CNN/TCN lightweight deep baselines — pending user approval
@@ -25,6 +25,13 @@ Build and audit an independent APMCM Problem B Question 3 provisional baseline o
 - Problem 1 commit, Release tag, and available data fingerprints are recorded.
 - Q2 materials are explicitly treated as provisional context only.
 - Phase 1 audit report is committed and pushed to `origin/problem3`.
+
+## Phase 2 success criteria
+- GitHub Release interfaces and ten original XLSB files are read through reproducible loaders.
+- Field aliases, units, heat IDs, record counts, sampling intervals, time axes, wavelength axes, missingness, zero values, and negative values are audited.
+- Raw label modes are implemented without reading Q2 data.
+- Phase 2 tests and audit verification pass.
+- Phase 2 audit is committed and pushed to `origin/problem3`.
 
 ## Errors encountered
 | Error | Attempt | Resolution |
