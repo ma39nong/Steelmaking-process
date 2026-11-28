@@ -1,0 +1,42 @@
+{
+  "complete": true,
+  "contexts": 110,
+  "strategies": [
+    "global",
+    "equal",
+    "reliability_0.3",
+    "reliability_1.0",
+    "reliability_3.0",
+    "group_hard_2",
+    "group_hard_3",
+    "group_soft_2",
+    "group_soft_3",
+    "distance_0.3",
+    "distance_1.0",
+    "distance_3.0",
+    "hybrid_0.3",
+    "hybrid_1.0",
+    "hybrid_3.0",
+    "hybrid_ema",
+    "blend_0.25",
+    "blend_0.5",
+    "blend_1.0",
+    "algorithm_equal",
+    "algorithm_stack",
+    "dual_stack"
+  ],
+  "outer_heats": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "seconds": 507.29160739690997,
+  "transfer_diagonal": "N/A; never a training-fit score"
+}
