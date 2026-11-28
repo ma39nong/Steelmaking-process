@@ -1,0 +1,342 @@
+{
+  "outer": "6C02108",
+  "train": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107"
+  ],
+  "horizons_s": [
+    0,
+    15,
+    30
+  ],
+  "outputs": {
+    "pure": [
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/85013414356ba3105f3ce550/model.pt",
+          "sha256": "c1f03dbed82ec310374353146044dd065426d61fc6216801104bbeac60f2bb57"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/36ec8066ee8825bd9c4133e7/model.pt",
+            "sha256": "477d3364fc666c6bd70cf8276ed4c6e50d8754945d4edc95ca26b82cac3326e6"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/2b45eec711bac9c6549c80aa/model.pt",
+            "sha256": "c3bc707facc47c2552095d9e7b54d2fb2f5ce3331958286a40428403d53a4e3e"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a0da9e2ce800a7b83f15d07a/model.pt",
+            "sha256": "0cd6bac8fb52e5279a430294ed6531ba32d151f584791cb5a792c5a5266d3845"
+          }
+        ]
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/85013414356ba3105f3ce550/model.pt",
+          "sha256": "c1f03dbed82ec310374353146044dd065426d61fc6216801104bbeac60f2bb57"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/36ec8066ee8825bd9c4133e7/model.pt",
+            "sha256": "477d3364fc666c6bd70cf8276ed4c6e50d8754945d4edc95ca26b82cac3326e6"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/2b45eec711bac9c6549c80aa/model.pt",
+            "sha256": "c3bc707facc47c2552095d9e7b54d2fb2f5ce3331958286a40428403d53a4e3e"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a0da9e2ce800a7b83f15d07a/model.pt",
+            "sha256": "0cd6bac8fb52e5279a430294ed6531ba32d151f584791cb5a792c5a5266d3845"
+          }
+        ]
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/85013414356ba3105f3ce550/model.pt",
+          "sha256": "c1f03dbed82ec310374353146044dd065426d61fc6216801104bbeac60f2bb57"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/36ec8066ee8825bd9c4133e7/model.pt",
+            "sha256": "477d3364fc666c6bd70cf8276ed4c6e50d8754945d4edc95ca26b82cac3326e6"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/2b45eec711bac9c6549c80aa/model.pt",
+            "sha256": "c3bc707facc47c2552095d9e7b54d2fb2f5ce3331958286a40428403d53a4e3e"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a0da9e2ce800a7b83f15d07a/model.pt",
+            "sha256": "0cd6bac8fb52e5279a430294ed6531ba32d151f584791cb5a792c5a5266d3845"
+          }
+        ]
+      }
+    ],
+    "final": [
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e48083328972d6a93ab111ee",
+          "sha256": "89562566ba615bd9d10e8a6a5a2c653eb19cbe9213045153c851248f51942468"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+          "sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+          "sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      }
+    ],
+    "time": [
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+          "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2"
+        }
+      }
+    ],
+    "process": [
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+          "sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+          "sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589"
+        }
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      },
+      {
+        "model": [
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+            "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+            "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951"
+          },
+          {
+            "kind": "nn",
+            "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+            "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9"
+          }
+        ]
+      }
+    ]
+  },
+  "ensembles": {
+    "spectral": {
+      "context": "/home/user/APMCM-B/problem3/phase4/results/6C02108_spectral_context.json",
+      "methods": [
+        "algorithm_equal",
+        "algorithm_equal",
+        "algorithm_equal",
+        "algorithm_equal",
+        "algorithm_equal",
+        "algorithm_equal"
+      ]
+    },
+    "fusion": {
+      "context": "/home/user/APMCM-B/problem3/phase4/results/6C02108_fusion_context.json",
+      "methods": [
+        "algorithm_stack",
+        "algorithm_stack",
+        "algorithm_stack",
+        "global",
+        "algorithm_equal",
+        "blend_0.25"
+      ]
+    }
+  },
+  "input_contract": "one current spectrum2047/time/raw oxygen;60-frame warmup; no labels or future data"
+}

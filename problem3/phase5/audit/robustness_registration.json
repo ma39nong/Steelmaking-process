@@ -1,0 +1,14 @@
+{
+  "source_sha256": "8a8655c7c811b93be99804a1036574396790b9e3de0c707163094fc5b2392cad",
+  "cases": [
+    "control",
+    "channel_dropout_0.05pct",
+    "band_gap_10channels",
+    "noise_0.5pct",
+    "brightness_drift_5pct",
+    "frame_dropout_1pct"
+  ],
+  "registered_before_scores": true,
+  "selection_changed": false,
+  "reason": "Finite amplitude, frame/channel dropout and brightness diagnostics; not calibrated to failure incidence"
+}

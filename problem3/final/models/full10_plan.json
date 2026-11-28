@@ -1,0 +1,201 @@
+{
+  "role": "future_heat_deployment_full_ten_training",
+  "train": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "horizons_s": [
+    0,
+    15,
+    30
+  ],
+  "outputs": {
+    "pure": [
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/b90b3de33353b6131367b458/model.pt",
+          "sha256": "abad91943a1d0af2128c9c77a1bc513eac1c2c75c426d73ed16080b4544eae96"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4537d4cb40e83b13923e190d/model.pt",
+          "sha256": "89bb5fc31315311d4ef24d129b2025b624d64e8cf4aebaf2e86827b396956c67"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/b90b3de33353b6131367b458/model.pt",
+          "sha256": "abad91943a1d0af2128c9c77a1bc513eac1c2c75c426d73ed16080b4544eae96"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4537d4cb40e83b13923e190d/model.pt",
+          "sha256": "89bb5fc31315311d4ef24d129b2025b624d64e8cf4aebaf2e86827b396956c67"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/b90b3de33353b6131367b458/model.pt",
+          "sha256": "abad91943a1d0af2128c9c77a1bc513eac1c2c75c426d73ed16080b4544eae96"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4537d4cb40e83b13923e190d/model.pt",
+          "sha256": "89bb5fc31315311d4ef24d129b2025b624d64e8cf4aebaf2e86827b396956c67"
+        }
+      }
+    ],
+    "final": [
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9",
+          "sha256": "6b28759cd6ea3b8fd736c49e5a35ac426a28c5f2f4cf7e3338e2414850ae83b5"
+        }
+      }
+    ],
+    "time": [
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58",
+          "sha256": "d16a22b91453545242f04916e9afa035080062cdeaae4e1ea140640c15007763"
+        }
+      }
+    ],
+    "process": [
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4",
+          "sha256": "c76cbc3e7d68ed7bbac6570ab21736614ec57e8d01a23b1447f395123d739f9a"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4",
+          "sha256": "c76cbc3e7d68ed7bbac6570ab21736614ec57e8d01a23b1447f395123d739f9a"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4",
+          "sha256": "c76cbc3e7d68ed7bbac6570ab21736614ec57e8d01a23b1447f395123d739f9a"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4",
+          "sha256": "c76cbc3e7d68ed7bbac6570ab21736614ec57e8d01a23b1447f395123d739f9a"
+        }
+      },
+      {
+        "model": {
+          "kind": "cpu",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4",
+          "sha256": "c76cbc3e7d68ed7bbac6570ab21736614ec57e8d01a23b1447f395123d739f9a"
+        }
+      },
+      {
+        "model": {
+          "kind": "nn",
+          "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4755b4117bc90e06f48c5263/model.pt",
+          "sha256": "f301d1d8f1cedbeb64836d6bf8c680adf32baa4a7ee81727b44bb09634b0a096"
+        }
+      }
+    ]
+  },
+  "ensembles": {},
+  "independent_generalization_results": "final/tables/comparison_macro.csv; never replace with full-ten CV selection scores",
+  "input_contract": "2047 current spectrum/native wavelength, elapsed time, raw oxygen counter, 0.5s source clock;60-frame warmup"
+}

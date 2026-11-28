@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "problem3/phase5/src/lead_policy.py",
+      "sha256": "6e534ea476f187d31378fecc3434e5d108e05502fd698dd14e9ddb78ee593d05"
+    },
+    {
+      "path": "problem3/phase5/src/replay.py",
+      "sha256": "0631720e7ffcd87d1984ab9bde53521d6919357a2fee96d7d8e5a2375890efdb"
+    },
+    {
+      "path": "problem3/phase5/src/runtime.py",
+      "sha256": "183837555c5a1f6cd8a897bbd8c44ce1895fafa716b569dc8b8235f37c33e21d"
+    },
+    {
+      "path": "problem3/phase5/src/select.py",
+      "sha256": "0f1b06c038ba8e9faee12752675ba7b716bc926cd032c44afcc1ccf53c10b5c1"
+    }
+  ],
+  "new_model_search": false,
+  "selection": "compare predeclared training-inner global/ensemble scores per output; paired fixed tasks; lead policy uses matched-time inner ratios, falls back zero if no positive mean",
+  "replay": "label-free source-clock packets,60-frame warmup,FP32 inference; prerecorded observations used only afterward to evaluate",
+  "timing": "load/prewarm before stream; batch1 end-to-end includes preprocessing/transfers/GPU sync"
+}

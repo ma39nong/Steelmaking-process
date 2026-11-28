@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "heats": 10,
+  "history_family_choice": "original training-selected pure family; full42 vs independently early-stopped no-history42; FFT/other nonhistory inputs unchanged",
+  "flow": "paired fixed MLP and LightGBM; Ridge alpha independently tuned for both sides",
+  "final_selector_changed": false
+}

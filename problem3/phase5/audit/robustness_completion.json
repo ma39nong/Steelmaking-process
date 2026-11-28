@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "heats": 10,
+  "cases": [
+    "control",
+    "channel_dropout_0.05pct",
+    "band_gap_10channels",
+    "noise_0.5pct",
+    "brightness_drift_5pct",
+    "frame_dropout_1pct"
+  ],
+  "seconds": 28.549041958060116,
+  "seed": 2026,
+  "input_only": true,
+  "refits": 0,
+  "scope": "synthetic bounded stresses, not measured industrial fault probabilities",
+  "control_input": "unmodified float32 cached frame grid",
+  "model_selection_changed": false
+}

@@ -1,0 +1,28 @@
+{
+  "primary_results_changed": false,
+  "frozen_phase2b_3_4_changed": false,
+  "corrections": [
+    {
+      "component": "robustness fresh CPU adapter",
+      "issue": "Fit.predict is unclipped, while archived cpu_job clips at zero; control equality assertion failed",
+      "resolution": "apply identical nonnegative clipping before comparisons; rerun all six cases, all ten heats",
+      "source_sha256": "52e402ff695de418aea21be0a106f765683572e5b62a083a5aea375f71d6aa18"
+    },
+    {
+      "component": "pure deployment candidate scope",
+      "issue": "generic pool could include residual process feature and auxiliary process_baseline output",
+      "resolution": "exclude residuals for pure task, restrict ensemble pool to registered STRATEGIES, verify pure input scope and run actual full-ten plan",
+      "source_sha256": "bf36c74d66fce4b7a349644643dd46d54566d675f716c973a785f7f98781aba0"
+    },
+    {
+      "component": "future perturbation test",
+      "issue": "identical warmup NaNs compare unequal with default array_equal",
+      "resolution": "equal_nan=True, prefix numerical values remain bit-identical"
+    },
+    {
+      "component": "figure presentation",
+      "issue": "draft axes used m3/min",
+      "resolution": "correct every new formal axis to original m3/s; no numerical rescaling; integral dx=.5 always correct"
+    }
+  ]
+}

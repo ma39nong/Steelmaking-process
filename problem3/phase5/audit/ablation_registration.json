@@ -1,0 +1,8 @@
+{
+  "source_sha256": "4dcbd1ead78e3ef6fa3b4e1b45de3a6204e49726a0c6cafbd8ad1ef7c7887a62",
+  "before_ablation_scores": true,
+  "reason": "Actual adopted pure predictors use optical history; dominant process model uses causal flow. Matched fixed-family controls, own inner stopping; no primary model retuning or new architectures.",
+  "cpu_feature_controls": 4,
+  "neural_seed": 42,
+  "objective": "diagnose components, not select a new final winner"
+}

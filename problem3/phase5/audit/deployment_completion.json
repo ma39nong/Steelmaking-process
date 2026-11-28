@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "training_heats": [
+    "6B03205",
+    "6B03206",
+    "6B03270",
+    "6B03271",
+    "6C02057",
+    "6C02058",
+    "6C02059",
+    "6C02060",
+    "6C02107",
+    "6C02108"
+  ],
+  "global_candidates_fitted": [
+    "GRU20",
+    "FFT_MLP",
+    "XGB_F",
+    "T_a001",
+    "L_P",
+    "Process_MLP"
+  ],
+  "expert_scenarios": [
+    "spectral",
+    "fusion"
+  ],
+  "selection": "heat-equal ten-fold training OOF NRMSE; fixed candidates, no new search",
+  "seed": 42,
+  "neural_epochs": "median of registered prior ten outer fixed-epoch choices",
+  "scope": "future-heat deployment fit; its training CV selection is NOT independent performance",
+  "seconds": 1.8111865730024874
+}
