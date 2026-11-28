@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "problem3/continuous/src/common.py",
+      "sha256": "fbcf101e301412dd53f5637de63e9d2c0c15146eb9785fbc46b6b20614065ff9"
+    },
+    {
+      "path": "problem3/continuous/src/cpu.py",
+      "sha256": "b5eeb8fb54628c07033bdd233aae7cc72f44475fad8b5a046cca32a773d8a1f0"
+    },
+    {
+      "path": "problem3/continuous/src/data.py",
+      "sha256": "9ba635fecb48fc70bce9f616767471485a58cb91355885c99d3327d7e3e1e054"
+    },
+    {
+      "path": "problem3/continuous/src/evaluate.py",
+      "sha256": "c502a1a51281dbd72c2dea91c819bcb451dae394330466ccdf5ab0e82643701a"
+    },
+    {
+      "path": "problem3/phase2b/configs/candidates.json",
+      "sha256": "8e777c884f18db4da636f88bcedd9735bc1f7988814aa7403e0af99cade0f465"
+    },
+    {
+      "path": "problem3/phase2b/configs/protocol.json",
+      "sha256": "4de0f7a78921038c9415cfba61466c0451b96f2b423c5ee4c4184d8d76f7212f"
+    }
+  ],
+  "before_outer_evaluation": true,
+  "implementation_fix": "Separate time-axis metadata key from polynomial time-feature key before any model fitting; no candidate changes"
+}
