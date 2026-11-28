@@ -1,6 +1,8 @@
 # Phase 2B：预测瓶颈与增量信息
 
-正式入口：[中文研究报告](reports/Phase2B研究报告.md)、[所有逐炉指标](results/outer_metrics.csv)、[十炉宏平均](results/macro_metrics.csv)、[融合对过程的配对收益](results/conditional_gain.csv)。
+正式入口须同时读取[E2必要对照补全与更正](reports/E2必要对照补全与更正.md)，其中补齐独立时间融合，原预测和数值文件未改写。
+
+[中文研究报告](reports/Phase2B研究报告.md)、[所有逐炉指标](results/outer_metrics.csv)、[十炉宏平均](results/macro_metrics.csv)、[融合对过程的配对收益](results/conditional_gain.csv)。
 
 固定协议及32个候选在`configs/`，实际训练任务、检查与测试在`audit/`。原始十炉及Phase 1/2保持冻结；本阶段完成后冻结，不另建Phase 2C。
 
