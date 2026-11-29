@@ -203,11 +203,11 @@ Y_{h,s}=U_h\Sigma_h V_h^{\mathsf T}
 
 \hypertarget{eq-5-2}{}
 \[
-E_h(r)=\frac{\sum_{k=1}^r\sigma_{h,k}^2}{\sum_{k=1}^{p_h}\sigma_{h,k}^2}
+E_h(r)=\frac{\sum_{k=1}^r\sigma_{h,k}^2}{\sum_{k=1}^{r_h^{\max}}\sigma_{h,k}^2}
 \tag{5-2}
 \]
 
-Here, \(\sigma_{h,k}\) are descending singular values and \(p_h\) is their count. Four components explain over 99.95\% of energy in every heat (\hyperlink{fig-A-3}{Figure~A-3}b). Rank four models the common background; neighborhood evidence and observation fidelity protect low-energy narrow lines.
+Here, \(\sigma_{h,k}\) are descending singular values and \(r_h^{\max}\) is their count. Four components explain over 99.95\% of energy in every heat (\hyperlink{fig-A-3}{Figure~A-3}(b)). Rank four models the common background; neighborhood evidence and observation fidelity protect low-energy narrow lines.
 
 \subsubsection{Adaptive Multi-Evidence Anomaly Treatment}\label{ux57faux4e8eux81eaux9002ux5e94ux591aux8bc1ux636eux7684ux5f02ux5e38ux503cux5904ux7406}
 
@@ -826,7 +826,7 @@ A global--local collaborative predictor is further constructed:
 \tag{5-33}
 \]
 
-The global model \(G_{c}\) in this branch is selected from Ridge, ExtraTrees, and LightGBM, and the local proportion is 0.25, 0.5, or 1. The equally heat-weighted 99\% percentile of minimum distances from training samples to anchors of other heats is calculated. When the current minimum distance exceeds this threshold, \(\rho(t) = 0\), and the global model supplies the output. Otherwise, the specified local proportion is used.
+The global model \(G_{c}\) in this branch is selected from Ridge, ExtraTrees, and LightGBM, and the local proportion is 0.25, 0.5, or 1. The equally heat-weighted 99th percentile of minimum distances from training samples to anchors of other heats is calculated. When the current minimum distance exceeds this threshold, \(\rho(t) = 0\), and the global model supplies the output. Otherwise, the specified local proportion is used.
 
 At the algorithm level, nonnegative constrained stacking is applied. Predictions \(P_{vri}\) from three algorithm families are first obtained by whole-heat cross-fitting, and the combination coefficients are then estimated:
 
@@ -873,7 +873,7 @@ The predicted CO and CO\textsubscript{2} curves for the ten heats are shown in \
 \begin{figure}[!htbp]\centering
 \hypertarget{fig-5-9}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-9}]{figures/phase8_03_all_heat_co.pdf}}
-\par\small \textbf{Figure 5-9 Unsmoothened zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy}
+\par\small \textbf{Figure 5-9 Unsmoothed zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy}
 \end{figure}
 
 Errors vary across heats: CO/CO\textsubscript{2} RMSEs are 3.8171/0.9982 m\textsuperscript{3}/s in 6C02059 and 11.3304/4.8510 in 6C02057. Main deviations occur at high plateaus and stage transitions.
@@ -941,9 +941,9 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 
 Errors increase with lead time, but mean paired gains remain 12.08\% and 30.81\% at 30 s (\hyperlink{tab-5-8}{Table~5-8}).
 
-To evaluate prediction during rapid variations, the threshold is set to the equally heat-weighted 90\% percentile of off-gas rates of change in the training heats. At zero lead time, mean RMSEs during rapid variations are 7.740 and 2.347 m\textsuperscript{3}/s for CO and CO\textsubscript{2}, respectively. The CO error exceeds its full-record mean, indicating greater sensitivity of CO prediction to rapid changes.
+To evaluate prediction during rapid variations, the threshold is set to the equally heat-weighted 90th percentile of off-gas rates of change in the training heats. At zero lead time, mean RMSEs during rapid variations are 7.740 and 2.347 m\textsuperscript{3}/s for CO and CO\textsubscript{2}, respectively. The CO error exceeds its full-record mean, indicating greater sensitivity of CO prediction to rapid changes.
 
-Finally, frame-by-frame replay produces 12,999 predictions. The maximum difference between frame-by-frame and batch outputs is approximately 2.10×10\textsuperscript{-5}. Local software processing takes an average of 5.45 ms per frame, with a 95\% percentile of 10.69 ms and a maximum of 18.87 ms, all below the 500 ms sampling period. The local replay thus leaves computational headroom relative to the sampling period. These timings exclude actual sensor acquisition, measurement arrival, and communication delays and cannot establish end-to-end real-time performance in plant deployment.
+Finally, frame-by-frame replay produces 12,999 predictions. The maximum difference between frame-by-frame and batch outputs is approximately 2.10×10\textsuperscript{-5}. Local software processing takes an average of 5.45 ms per frame, with a 95th percentile of 10.69 ms and a maximum of 18.87 ms, all below the 500 ms sampling period. The local replay thus leaves computational headroom relative to the sampling period. These timings exclude actual sensor acquisition, measurement arrival, and communication delays and cannot establish end-to-end real-time performance in plant deployment.
 
 \section{Model Evaluation}\label{ux6a21ux578bux8bc4ux4ef7}
 
@@ -1673,9 +1673,9 @@ Consider a single heat. For any query point \((t,\lambda)\), identify the enclos
 \tag{A-18}
 \]
 
-where \(\alpha,\beta \in \lbrack 0,1\rbrack\). The denominators use actual coordinate spacings, directly accounting for nonuniform wavelength sampling. Using the intensities at the four cell corners, the continuous spectral function is constructed as
+where \(\alpha,\beta \in \lbrack 0,1\rbrack\). The denominators use actual coordinate spacings, directly accounting for nonuniform wavelength sampling. The four corner intensities define the bilinear interpolant in the main text.
 
-The defining bilinear function is given in \hyperlink{eq-5-7}{Eq.~(5-7)}.
+Its defining expression is given in \hyperlink{eq-5-7}{Eq.~(5-7)}.
 
 This expression corresponds to successive linear interpolation along time and wavelength. At the original sampling nodes, the function equals the repaired records. Adjacent cells share the same two endpoints along their common edge, ensuring matching boundary values and C\textsuperscript{0} continuity of the entire surface.
 
@@ -1708,7 +1708,7 @@ Anomaly detection recall is obtained from 90 isolated-spike injection trials cov
 
 The peak retention test in \hyperlink{tab-5-4}{Table~5-4} in the main text adds 4 s triangular flow pulses to the original backgrounds of ten heats, with amplitude set to each heat's median flow rate. Pulses are integrated into cumulative quantities, subjected to a storage quantization grid of 0.01 m\textsuperscript{3}, and reconstructed. The constant-flow control uses a true flow rate of 5 m\textsuperscript{3}/s and nonzero update times in each heat to construct a held input. Spurious fluctuation is the ratio of estimated flow standard deviation to true flow rate. Recorded update times are used solely to construct the sample-and-hold assumption, not to establish the instrument's actual update mechanism.
 
-The 1,200 paired conditions in Section 5.2.4 cover ten heats, two gases, 30 fixed seeds, and known delays of 15/30 s. Both input routes use identical oxygen supply pulses, off-gas injections, and cleaning results. Correct recovery requires passing local cross-correlation screening with a delay error no greater than 1 s. In the cumulative-input route, known flow is first integrated, added to raw cumulative oxygen consumption, and processed by Hampel, PCHIP, and 31-point SG. Conditions share sampled backgrounds and do not constitute 1,200 independent physical events. Complete trial-level results are retained in the frozen research archive; the principal comparison is reported in Section 5.2.4.
+The 1,200 paired conditions in \hyperref[ux8ba1ux7b97ux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c]{Section~5.2.4} cover ten heats, two gases, 30 fixed seeds, and known delays of 15/30 s. Both input routes use identical oxygen supply pulses, off-gas injections, and cleaning results. Correct recovery requires passing local cross-correlation screening with a delay error no greater than 1 s. In the cumulative-input route, known flow is first integrated, added to raw cumulative oxygen consumption, and processed by Hampel, PCHIP, and 31-point SG. Conditions share sampled backgrounds and do not constitute 1,200 independent physical events. Complete trial-level results are retained in the frozen research archive; the principal comparison is reported in \hyperref[ux8ba1ux7b97ux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c]{Section~5.2.4}.
 
 {\def\LTcaptype{table} % do not increment counter
 \hypertarget{tab-B-1}{}
@@ -2248,11 +2248,11 @@ The values of ℓ are 0.5, 5, 10, 15, and 20 s, with interval endpoints located 
 
 Paired circular block bootstrap estimates correlation uncertainty. Trend residuals from the two series are resampled in pairs and added back to the trends at their original time positions, followed by renewed detrending. Each setting uses 1,000 resamples and block lengths of 30, 60, and 120 s, with 60 s as the primary setting. Intervals are not calculated for records shorter than eight equivalent block lengths.
 
-Recording durations and total oxygen consumption vary across heats. Normalizing the oxygen consumption increment over the recording period defines oxygen consumption progress for heat h:
+Recording durations and total oxygen consumption vary across heats. Oxygen progress normalizes each heat by its recorded oxygen-consumption increment.
 
 The main text defines this quantity in \hyperlink{eq-5-16}{Eq.~(5-16)}.
 
-where \(T_{h}\) is the time of the final record and \(p_{h}(t) \in \lbrack 0,1\rbrack\). Equal oxygen consumption progress means that heats have completed the same fraction of their recorded oxygen supply, placing the ten heats on a common process scale.
+Here, \(T_h\) is the final observation time and \(p_h(t)\in[0,1]\). Equal oxygen consumption progress means that heats have completed the same fraction of their recorded oxygen supply, placing the ten heats on a common process scale.
 
 Oxygen consumption progress is divided into five equal intervals with boundaries at 0, 0.2, 0.4, 0.6, 0.8, and 1. Corresponding times are determined by interpolation of cumulative oxygen consumption. If an internal boundary coincides with a plateau, its endpoint is used. For progress interval k, the mean off-gas flow rate is calculated as
 
@@ -2288,9 +2288,9 @@ f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
 \tag{B-7}
 \]
 
-The linear term describes the overall trend with oxygen consumption progress, and the quadratic term captures curvature and stage transitions. Let the response at node i of heat h be \(z_{v,h,i}\). Parameters are estimated using equally heat-weighted least squares:
+The linear term describes the overall trend, and the quadratic term captures curvature and stage transitions. The response at node \(i\) of heat \(h\) is \(z_{v,h,i}\); equally heat-weighted least squares estimates the parameters.
 
-The main text defines this quantity in \hyperlink{eq-5-17}{Eq.~(5-17)}.
+The parameter estimate is defined in \hyperlink{eq-5-17}{Eq.~(5-17)}.
 
 The weight \(\frac{1}{n_{h}}\) ensures equal total contributions of individual heats to the objective, preventing longer records from dominating the fit. The four responses are fitted separately to obtain regression relationships between oxygen consumption progress and off-gas variables, as shown in \hyperlink{fig-B-3}{Figure~B-3}.
 
@@ -2300,7 +2300,7 @@ In \hyperlink{fig-B-3}{Figure~B-3}, ochre dashed and blue solid lines represent 
 
 Detailed results are listed in \hyperlink{tab-B-5}{Table~B-5} of \hyperlink{app-B}{Appendix~B}.
 
-Leave-one-heat-out validation re-estimates parameters on nine heats and evaluates prediction errors on the remaining heat, cycling through all ten heats. Arithmetic means of heat-level MAE and coefficients of determination \(R^{2}\) compare linear and quadratic models and assess their ability to describe cross-heat emission trends. Correlation analysis, progress interval statistics, and cross-heat validation are discussed together in Section 5.2.4.
+Leave-one-heat-out validation re-estimates parameters on nine heats and evaluates prediction errors on the remaining heat, cycling through all ten heats. Arithmetic means of heat-level MAE and coefficients of determination \(R^{2}\) compare linear and quadratic models and assess their ability to describe cross-heat emission trends. Correlation analysis, progress interval statistics, and cross-heat validation are discussed together in \hyperref[ux8ba1ux7b97ux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c]{Section~5.2.4}.
 
 \clearpage
 \hypertarget{app-C}{}
@@ -2488,7 +2488,7 @@ if __name__ == '__main__':
 \begin{figure}[!htbp]\centering
 \hypertarget{fig-C-6}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-6}]{figures/phase8_04_all_heat_co2.pdf}}
-\par\small \textbf{Figure C-6 Unsmoothened zero-lead CO2 predictions under the same common-support protocol}
+\par\small \textbf{Figure C-6 Unsmoothed zero-lead CO2 predictions under the same common-support protocol}
 \end{figure}
 
 {\def\LTcaptype{table} % do not increment counter
@@ -2573,7 +2573,7 @@ ExtraTrees receives 271-dimensional historical fusion inputs and averages the ou
 
 The process MLP and FFT-MLP both have hidden layers of widths 64, 32, and 32 with GELU activation. They receive seven-dimensional process vectors and 33-dimensional frequency-domain vectors, respectively, to compare the nonlinear predictive value of oxygen supply state and spectral shape.
 
-Neural networks are trained by mean squared error over six standardized targets, using the same equal heat-weighting principle. AdamW is used with a learning rate of 0.001, weight decay of 0.0001, and batch size of 512. Training is limited to 80 epochs, with early stopping based on inner held-out heat errors. Candidate comparison, epoch selection, and cross-heat combination are addressed jointly in the next section.
+Neural networks are trained by mean squared error over six standardized targets, using the same equal heat-weighting principle. AdamW is used with a learning rate of 0.001, weight decay of 0.0001, and batch size of 512. Training is limited to 80 epochs, with early stopping based on inner held-out heat errors. Candidate comparison, epoch selection, and model combination follow \hyperref[ux57faux4e8eux5de5ux51b5ux52a0ux6743ux7684ux8de8ux7089ux6b21ux6a21ux578bux7ec4ux5408]{Section~5.3.3}.
 
 \clearpage
 \hypertarget{app-D}{}
