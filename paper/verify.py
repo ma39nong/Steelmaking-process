@@ -121,8 +121,18 @@ def main():
     report['support_archive']=json.loads((P/'support_manifest.json').read_text())
     pdf=fitz.open(P/'论文.pdf')
     alltext='\n'.join(page.get_text() for page in pdf)
-    reference_page=next(i+1 for i,page in enumerate(pdf) if page.get_text().startswith('参考文献'))
-    assert re.search(r'参考文献\s*'+str(reference_page)+r'\b',pdf[1].get_text()), 'Incorrect contents reference page'
+    reference_index=next(i for i,page in enumerate(pdf) if '参考文献\n[1]' in page.get_text())
+    printed_reference_page=re.search(r'Page (\d+) of',pdf[reference_index].get_text())[1]
+    contents='\n'.join(p.get_text() for p in list(pdf)[1:3])
+    assert re.search(r'参考文献[^\n]*[\s.]*'+printed_reference_page+r'\b',contents), 'Incorrect contents reference page'
+    compact=re.sub(r'\s+','',alltext)
+    for label in re.findall(r'\\tag\{([^}]+)\}',text):
+        assert '('+label+')' in compact, f'Compiled equation number missing: {label}'
+    tex=(P/'main.tex').read_text()
+    assert r'\documentclass{apmcmthesis}' in tex and 'includepdf' not in tex
+    assert tex.count(r'\begin{figure}')==18
+    assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
+    assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
     assert '\ufffd' not in alltext
     for needle in ['1,043','63.76%','6.5995','2.3240','Table 5-5','Table 6-6','Table 7-1','参考文献','附录D']:
         assert needle in alltext, f'PDF content missing: {needle}'
@@ -137,13 +147,17 @@ def main():
                     x0,y0,x1,y1=span['bbox']
                     if x0<35 or x1>page.rect.width-35 or y0<5 or y1>page.rect.height-5:
                         overflow.append({'page':i+1,'text':span['text'][:70]})
-    assert all('TimesNewRoman' in f for f in fonts),f'Ordinary-text fallback fonts: {fonts}'
+    symbol_fonts={'CMSY10','CMSY7','MSBM10','CMEX10'}
+    assert all('TimesNewRoman' in f or f in symbol_fonts for f in fonts),f'Unexpected ordinary-text font: {fonts}'
+    for page in pdf:
+        for font in page.get_fonts():
+            assert pdf.extract_font(font[0])[3], f'Unembedded font: {font[3]}'
     assert not overflow,f'Page overflow: {overflow}'
     report['framework_status']='Reserved figure; Our Work to be aligned after final body review'
     report['notation_status']='Chapter 4 reserved until symbols are unified after body review'
-    report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'overflow':overflow}
+    report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
-    picks=[next(i for i,p in enumerate(pdf) if p.get_text().startswith('5 问题一'))]
+    picks=[next(i for i,p in enumerate(pdf) if 'V. 问题一' in p.get_text())]
     for needle in ['Figure 5-7.','Figure 6-1.','Figure 7-3.','参考文献\n[1]','Table C-1.']:
         picks.append(next(i for i,p in enumerate(pdf) if needle in p.get_text()))
     preview=Image.new('RGB',(1200,870*3),'#e3e3e3')

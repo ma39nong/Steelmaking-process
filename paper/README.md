@@ -4,17 +4,18 @@
 
 ## 构建
 
-安装构建依赖 `pypandoc_binary playwright beautifulsoup4 pymupdf pillow`，准备本地Chromium；默认浏览器路径为 `/opt/google/chrome/chrome`，可用环境变量 `CHROMIUM`指定。构建脚本严格检查本机真实Times New Roman四种字形，禁止替代。中文单独使用Noto Serif CJK SC；数学拉丁字母和数字使用Times New Roman，特殊数学符号显式采用Noto Sans Math。字体不随仓库或支撑包分发。
+正文排版使用用户提供的 `apmcmthesis.cls` / `apmcmthesis.cfg`，不再用HTML打印生成论文。`main.tex` 是统一中文Markdown的模板导出，首页、页边距、行距、页眉和标题层级由原模板控制。
 
 ```bash
-python paper/build.py
-python paper/package_support.py
+python paper/overleaf_bundle.py --template <用户提供的APMCM模板ZIP>
+# 在Overleaf以XeLaTeX编译main.tex，下载PDF后导入
+python paper/build.py --compiled-pdf <下载的PDF>
 python paper/verify.py
 ```
 
-本机本次构建环境在 `/tmp/apmcm-paper-env`；核心算法的原环境在 `~/.cache/apmcm-b/venv-q3`。这些绝对路径仅说明本机环境，源文件和打包脚本通过自身位置解析仓库根目录。
+本机有XeLaTeX/latexmk或Tectonic时，也可运行 `build.py --template <模板ZIP>` 直接编译。依赖为 `pypandoc_binary pillow pymupdf`。字体由编译环境提供，英文和数学拉丁字母、数字使用真实Times New Roman；中文使用Fandol，特殊数学符号使用TeX数学字体。字体文件不随仓库或工程包分发。图片在工程包内转为无损PDF容器以加速编译，不修改原始图像和科研结果。
 
-构建直接替换同名PDF；图像从现有正式路径读取并嵌入PDF。编辑三问正文请只修改本目录的统一正文。旧分问稿及其生成器为冻结的实验呈现记录，独立重放应在相应Git提交的独立检出中进行，不将其输出重新当作当前版本。
+编辑正文只修改统一Markdown，再重新导出 `main.tex`；不并行维护两套正文。旧分问稿及生成器仍为冻结的研究记录。支撑包通过 `package_support.py` 单独重建。
 
 ## 附录与附件
 
@@ -36,6 +37,4 @@ python paper/verify.py
 
 ## Overleaf独立工程
 
-[APMCM_B_Chinese](https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a)与CCC完全分开。默认 `main.tex` 显示已验收的PDF；`editable.tex` 是中文稿的可编辑LaTeX导出，尚未完成该导出的字体、编译和完整排版核验。当前维护主稿仍为本地Markdown。
-
-工程包由 `overleaf_bundle.py --template <用户模板ZIP路径>` 生成，包含主稿、图像、PDF和模板依赖，不含字体、原始数据及支撑材料。工程状态见 [overleaf_manifest.json](overleaf_manifest.json)。
+[APMCM_B_Chinese](https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a)与CCC完全分开。`main.tex` 直接排版可编辑正文；不再嵌入旧PDF。工程只保留统一源稿、模板依赖、图像与说明，编译器使用XeLaTeX。状态见 [overleaf_manifest.json](overleaf_manifest.json)。

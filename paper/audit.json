@@ -80,22 +80,34 @@
   "framework_status": "Reserved figure; Our Work to be aligned after final body review",
   "notation_status": "Chapter 4 reserved until symbols are unified after body review",
   "pdf": {
-    "pages": 58,
+    "pages": 56,
     "figures": 18,
     "references": 14,
     "ascii_span_fonts": {
-      "TimesNewRomanPSMT": 32239,
-      "TimesNewRomanPS-BoldMT": 4191,
-      "TimesNewRomanPS-ItalicMT": 148
+      "TimesNewRomanPSMT": 34176,
+      "TimesNewRomanPS-BoldMT": 2490,
+      "TimesNewRomanPS-ItalicMT": 1712,
+      "MSBM10": 8,
+      "CMEX10": 86,
+      "CMSY10": 58,
+      "TimesNewRomanPS-BoldItal": 5,
+      "CMSY7": 10
     },
+    "special_math_fonts": [
+      "CMEX10",
+      "CMSY10",
+      "CMSY7",
+      "MSBM10"
+    ],
+    "typesetting": "User-provided APMCM template / XeLaTeX",
     "overflow": []
   },
   "preview_pages": [
     6,
     24,
     27,
-    40,
-    45,
-    56
+    39,
+    44,
+    54
   ]
 }

@@ -1,11 +1,8 @@
-"""Package the current Chinese source and preview into a separate Overleaf project.
-
-main.tex preserves the audited PDF and its embedded fonts. editable.tex is the
-editable XeLaTeX export; it requires genuine Times New Roman in the target
-compiler environment. Fonts are deliberately excluded from this archive.
-"""
+"""Export the canonical Markdown as a real APMCM XeLaTeX project."""
 from pathlib import Path
-import argparse,hashlib,json,re,subprocess,tempfile,zipfile
+import argparse,hashlib,io,json,re,subprocess,zipfile
+from PIL import Image
+import pymupdf as fitz
 
 P=Path(__file__).resolve().parent
 
@@ -15,19 +12,28 @@ def main():
     md=(P/'论文正文.md').read_text();files={}
     def picture(match):
         alt,source=match.groups();path=(P/source).resolve()
-        name='figures/'+path.parent.parent.name+'_'+path.name
+        name='figures/'+path.parent.parent.name+'_'+path.stem+'.pdf'
         if name in files and files[name]!=path.read_bytes():raise ValueError('Asset collision')
-        files[name]=path.read_bytes();return f'![{alt}]({name})'
+        image=Image.open(path).convert('RGB')
+        stream=io.BytesIO();image.save(stream,format='PNG',optimize=True)
+        document=fitz.open(stream=stream.getvalue(),filetype='png')
+        files[name]=document.convert_to_pdf();return f'![{alt}]({name})'
     md=re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',picture,md)
-    files['manuscript.md']=md.encode();files['paper.pdf']=(P/'论文.pdf').read_bytes()
+    files['manuscript.md']=md.encode()
     with zipfile.ZipFile(args.template) as archive:
         for item in archive.infolist():
             name=Path(item.filename).name
             if name in ['apmcmthesis.cls','apmcmthesis.cfg']:
                 files[name]=archive.read(item.filename)
+    # Express Unicode subscripts/superscripts using the genuine TNR digit glyphs.
+    subs=str.maketrans('₀₁₂₃₄₅₆₇₈₉ₐᵢ','0123456789ai')
+    sups=str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻','0123456789-')
+    md=re.sub('[₀₁₂₃₄₅₆₇₈₉ₐᵢ]+',lambda m:r'\textsubscript{'+m[0].translate(subs)+'}',md)
+    md=re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+',lambda m:r'\textsuperscript{'+m[0].translate(sups)+'}',md)
     body=md.split('# 1 引言',1)[1];body='# 1 引言'+body
     body=re.sub(r'^(#+) \d+(?:\.\d+)*\s+',r'\1 ',body,flags=re.M)
     body=re.sub(r'^# (参考文献|附录[^\n]+)$',r'# \1 {.unnumbered}',body,flags=re.M)
+    body=re.sub(r'^(#{2,}) ([A-D]\.\d+[^\n]*)$',r'\1 \2 {.unnumbered}',body,flags=re.M)
     body=body.replace('<div class="framework-placeholder">Overall framework (figure reserved)</div>',r'\begin{center}\fbox{\parbox[c][45mm][c]{0.9\linewidth}{\centering Overall framework (figure reserved)}}\end{center}')
     # Use a known installed Pandoc when available; no TeX program is executed here.
     import shutil
@@ -35,18 +41,37 @@ def main():
     if not pandoc:
         import pypandoc
         pandoc=pypandoc.get_pandoc_path()
-    latex=subprocess.run([pandoc,'-f','markdown+tex_math_dollars-implicit_figures','-t','latex','--listings','--wrap=none'],input=body,text=True,check=True,capture_output=True).stdout
+    latex=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris-implicit_figures','-t','latex','--listings','--wrap=none'],input=body,text=True,check=True,capture_output=True).stdout
+    latex=latex.replace(r'\def\LTcaptype{none}',r'\def\LTcaptype{table}')
+    latex=latex.replace(r'\begin{longtable}',r'\small\setlength{\tabcolsep}{3pt}\begin{longtable}')
+    latex=re.sub(r'\\passthrough\{\\lstinline!(.*?)!\}',lambda m:(r'\texttt{'+m[1].replace('/', r'/\allowbreak ').replace(r'\_',r'\_\allowbreak ')+'}') if any(ord(c)>127 for c in m[1]) else r'\nolinkurl{'+m[1].replace(r'\_', '_')+'}',latex)
+    latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\emph\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small '+m[2]+'\n'+r'\end{figure}',latex)
+    latex=latex.replace(r'supplement\_v1/results/svd\_conventions.csv',r'\nolinkurl{supplement_v1/results/svd_conventions.csv}')
+    latex=latex.replace(r'\section*{参考文献}',r'\clearpage\section*{参考文献}').replace(r'\section*{附录A ',r'\clearpage\section*{附录A ')
     abstract=md.split('## 摘要',1)[1].split('**关键词：**',1)[0].strip()
+    abstract=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris','-t','latex','--wrap=none'],input=abstract,text=True,check=True,capture_output=True).stdout
+    title=md.splitlines()[0].removeprefix('# ')
     preamble=r'''% Editable Chinese manuscript exported from manuscript.md.
 % Compiler: XeLaTeX. Real Times New Roman must be available.
-% Keep main.tex as the audited preview until this export has passed full QA.
+% Genuine template typesetting; no embedded preview PDF.
+\PassOptionsToPackage{no-math}{fontspec}
 \documentclass{apmcmthesis}
-\usepackage{hyperref,xurl,bookmark,adjustbox}
+\usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins}
+\newcommand{\passthrough}[1]{#1}
+\setmonofont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\AtBeginEnvironment{longtable}{\small}
+\pretocmd{\section}{\FloatBarrier}{}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
 \usepackage{mathspec}
 \setmathsfont(Digits,Latin){Times New Roman}
+\setmathrm{Times New Roman}
+\setmathsf{Times New Roman}
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.85\textheight,keepaspectratio}#1\end{adjustbox}}
-\lstset{basicstyle=\small\rmfamily,breaklines=true,columns=fullflexible}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.80\textheight,keepaspectratio}#1\end{adjustbox}}
+\lstset{basicstyle=\small\rmfamily,breaklines=true,breakatwhitespace=false,columns=fullflexible}
 \normalem
 \tihao{B}
 \baominghao{apmcm26307466}
@@ -54,41 +79,18 @@ def main():
 \pagestyle{frontmatterstyle}
 \begin{abstract}
 '''
-    files['editable.tex']=(preamble+abstract+r'''
+    files['main.tex']=(preamble+'\\begin{center}\\Large\\bfseries '+title+'\\end{center}\n'+abstract+r'''
 \keywords{火焰光谱\quad 鲁棒低秩补全\quad 工艺量重构\quad 跨炉次预测}
 \end{abstract}
 \newpage\tableofcontents\newpage
 \pagestyle{mainmatterstyle}\setcounter{page}{1}
 '''+latex+'\n\\end{document}\n').encode()
-    files['main.tex']=r'''% Audited PDF preview, preserving embedded Times New Roman fonts.
-% The editable Chinese source is manuscript.md; editable.tex is its LaTeX export.
-% Do not silently substitute fonts to compile editable.tex.
-\documentclass[a4paper]{article}
-\usepackage{pdfpages}
-\pagestyle{empty}
-\begin{document}
-\includepdf[pages=-,pagecommand={},fitpaper=true]{paper.pdf}
-\end{document}
-'''.encode()
-    files['README.md']='''# APMCM B 中文工作稿
-
-这是独立工程，与CCC无关。
-
-- manuscript.md：当前统一中文稿，源自本地paper/论文正文.md。
-- paper.pdf：已验收的排版预览，全部图表和公式均在其中。
-- main.tex：默认的PDF预览入口，只装订paper.pdf，保留已嵌入字体。
-- editable.tex：中文稿的可编辑LaTeX导出，需XeLaTeX和真实Times New Roman，尚未完成该导出的全面排版验收。它不是已验收PDF的重新生成入口。
-- figures/：18幅正文图。
-- apmcmthesis.cls、apmcmthesis.cfg：用户提供的APMCM模板依赖。
-
-Framework暂留图位，第四章Notation待三问正文与公式最终统一后填写。
-暂以本地中文Markdown为唯一维护主稿，修改后重新导出；不并行修改两份正文。
-工程不包含原始数据、字体文件或学校、姓名。队伍编号沿用用户提供的前三章PDF。
-'''.encode()
+    files['README.md']='# APMCM B 中文工作稿\n\n独立工程，与CCC无关。main.tex为真正可编辑的模板正文，使用XeLaTeX编译。\n正文从manuscript.md导出；apmcmthesis.cls和cfg逐字取自用户模板。\nfigures/包含18幅正文图。英文和数学拉丁字母、数字使用真实Times New Roman；\n特殊数学符号由TeX数学字体提供，中文使用Fandol。字体文件不随包分发。\nFramework与第四章Notation按用户要求暂留待定。\n'.encode()
+    (P/'main.tex').write_bytes(files['main.tex'])
     out=P/'APMCM_B_Chinese.zip'
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
         for name,data in sorted(files.items()):z.writestr(name,data)
-    manifest={'archive':out.name,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'files':len(files),'figures':len([x for x in files if x.startswith('figures/')]),'default_entry':'main.tex','default_entry_role':'Audited PDF preview, not a recompiled editable manuscript','editable_export':'editable.tex','font_files_included':False}
+    manifest={'archive':out.name,'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'files':len(files),'figures':len([x for x in files if x.startswith('figures/')]),'default_entry':'main.tex','default_entry_role':'Editable APMCM template manuscript','compiler':'XeLaTeX','font_files_included':False}
     previous=P/'overleaf_manifest.json'
     if previous.exists():
         old=json.loads(previous.read_text())
