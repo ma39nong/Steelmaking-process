@@ -1,15 +1,34 @@
 """Core Q1 solver; run from the extracted support directory."""
-from pathlib import Path
-import sys
 import time
 import numpy as np
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'problem1/v3/src'))
-from ctx import legacy, fill_training
+from scipy.linalg import svd
+from sklearn.utils.extmath import randomized_svd
+
+def project(a,rank,exact=True):
+ if exact:
+  u,s,v=svd(a,full_matrices=False,check_finite=False,lapack_driver='gesdd');return (u[:,:rank]*s[:rank])@v[:rank]
+ u,s,v=randomized_svd(a,n_components=rank,n_iter=5,random_state=137);return (u*s)@v
+
+def fill_training(y,t,w):
+ """Two-axis interpolation from observed entries only. Full rows/columns handled separately."""
+ y=np.asarray(y,float);a=y.copy();b=y.copy();good=np.isfinite(y)
+ if not good.any():raise ValueError('No training observations')
+ for j in range(y.shape[1]):
+  q=good[:,j]
+  if q.any():a[:,j]=np.interp(t,t[q],y[q,j])
+ for i in range(y.shape[0]):
+  q=good[i]
+  if q.any():b[i]=np.interp(w,w[q],y[i,q])
+ n=np.isfinite(a).astype(int)+np.isfinite(b).astype(int)
+ z=(np.nan_to_num(a)+np.nan_to_num(b))/np.maximum(n,1)
+ if np.any(n==0):z[n==0]=np.median(y[good])
+ z[good]=y[good]
+ return z
+
 U = 65535.0
 
 def solve(y,t,w,mask,eta=.003,rank=4,weights=None,max_iter=300,checkpoints=(),wall_seconds=360):
- start=time.perf_counter();z=np.where(mask,y/U,0);W=mask.astype(float) if weights is None else np.where(mask,weights,0);L=legacy.project(fill_training(np.where(mask,y/U,np.nan),t,w),rank,y.size<100000)
+ start=time.perf_counter();z=np.where(mask,y/U,0);W=mask.astype(float) if weights is None else np.where(mask,weights,0);L=project(fill_training(np.where(mask,y/U,np.nan),t,w),rank,y.size<100000)
  def fg(a):
   r=np.where(mask,a-z,0)
   if eta:return float(np.sum(W*np.where(abs(r)<=eta,.5*r*r,eta*abs(r)-.5*eta**2))),W*np.clip(r,-eta,eta)
@@ -18,7 +37,7 @@ def solve(y,t,w,mask,eta=.003,rank=4,weights=None,max_iter=300,checkpoints=(),wa
  for k in range(max_iter):
   accepted=False
   for bt in range(12):
-   new=legacy.project(L-step*g,rank,y.size<100000);val,grad=fg(new)
+   new=project(L-step*g,rank,y.size<100000);val,grad=fg(new)
    if val<=obj+1e-12:accepted=True;break
    step*=.5
   change=float(np.linalg.norm(new-L)/max(np.linalg.norm(L),1e-12)) if accepted else np.nan

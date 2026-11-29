@@ -39,7 +39,7 @@
   "appendix_code": [
     {
       "path": "paper/code/q1_solver.py",
-      "sha256": "e506fcab110c011d72214429a919bfafab9eb73863afdd74b15584e0223e2bb8",
+      "sha256": "dbb1f6111855a7bc05bf93d205f9597f6f6aee20635c41814adb556fcb97a94a",
       "executed_from_archive": true
     },
     {
@@ -53,7 +53,7 @@
       "executed_from_archive": true
     }
   ],
-  "numeric_result_tables_preserved": 32,
+  "numeric_result_tables_preserved": 31,
   "equation_numbering": {
     "5": 48,
     "A": 16,
@@ -79,17 +79,26 @@
   ],
   "support_archive": {
     "archive": "supporting_materials.zip",
-    "files": 590,
-    "bytes": 27095587,
-    "sha256": "e60121ec96f8d90751203f4b05085b909e4d26331e7a64e771d24be3c6fed4ce",
+    "files": 66,
+    "bytes": 8670103,
+    "paper_figures": 24,
+    "paper_tables": 32,
+    "appendix_programs": 3,
+    "source_programs": 3,
+    "sha256": "2e258cfd8fc2a82390c71a3559c2f119c6ae2a99999845fbffe5d43ca5b48ccf",
+    "scope": "Selected appendix core programs, paper table transcriptions and final figures",
     "excluded": [
-      "original data",
+      "development tests",
+      "unused methods",
+      "historical stage directories",
+      "raw data",
       "fonts",
       "credentials",
       "model checkpoints",
       "temporary files"
     ],
-    "code_is_identical_to_pdf_appendix": true
+    "code_is_identical_to_pdf_appendix": true,
+    "full_experiment_reproduction_bundle": false
   },
   "main_page_budget": {
     "from": "Introduction",
@@ -99,7 +108,7 @@
     "physical_last_page": 30
   },
   "cross_references": {
-    "internal_links": 226,
+    "internal_links": 223,
     "named_destinations": 141,
     "all_targets_resolve": true,
     "visible_link_borders": false
@@ -114,13 +123,14 @@
   "framework_status": "Complete: shared coordinates with explicit offline/causal input boundary",
   "notation_status": "Complete: heat h, prediction lead tau_p, response delay tau defined separately",
   "pdf": {
-    "pages": 57,
+    "pages": 58,
     "figures": 24,
     "references": 15,
     "ascii_span_fonts": {
-      "TimesNewRomanPSMT": 30704,
-      "TimesNewRomanPS-BoldMT": 4831,
-      "TimesNewRomanPS-ItalicMT": 1474,
+      "TimesNewRomanPSMT": 32035,
+      "TimesNewRomanPS-BoldMT": 5094,
+      "TimesNewRomanPS-BoldItal": 68,
+      "TimesNewRomanPS-ItalicMT": 1476,
       "CMEX10": 96,
       "CMSY9": 3,
       "CMEX9": 3,
@@ -147,6 +157,6 @@
     20,
     33,
     46,
-    52
+    53
   ]
 }

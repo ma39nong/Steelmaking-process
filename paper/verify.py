@@ -30,6 +30,9 @@ def table_numbers(text):
     tables=re.findall(r'(?:^\|.*\n)+', text, re.M)
     result=[]
     for table in tables:
+        # The support-file inventory is editorial metadata, not a numeric result.
+        if table.splitlines()[0].strip() == "| Path | Contents |":
+            continue
         rows=table.splitlines()[2:]
         result.append([re.findall(r'(?<![A-Za-z])[-+]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?',row) for row in rows])
     return result
