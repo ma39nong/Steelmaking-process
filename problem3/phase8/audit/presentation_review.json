@@ -1,0 +1,88 @@
+{
+  "scope": "four-subsection manuscript and current presentation; no new models",
+  "figures": [
+    {
+      "name": "01_temporal_mapping",
+      "pdf_sha256": "e3ace7d1b982a1ff109014637379fae48f12fe42c9afb4a32ec729427db9db1e",
+      "preview_sha256": "8ece876ff0dd863a959dce36a37e0d193efce78da2db30f72eb6bb2c046c4564",
+      "reviewed": true
+    },
+    {
+      "name": "02_combination_solver",
+      "pdf_sha256": "44d4705dbd471dcf3b9d6333065f5eaa24aeb3602d8ecba6c545325bf10a0cf1",
+      "preview_sha256": "c3d617df5717c239005475773cfd47acca34154bacbb549d5ca8bd307349facc",
+      "reviewed": true
+    },
+    {
+      "name": "03_all_heat_co",
+      "pdf_sha256": "f7ce542c85e3b1c412bc24db46b45c163bfdb1d60e911bcd105903c814400fe8",
+      "preview_sha256": "7b2ad977b1c129127ffc935e2cf769521775a1ccb67b7178c781c495e841a164",
+      "reviewed": true
+    },
+    {
+      "name": "04_all_heat_co2",
+      "pdf_sha256": "cbfad583b932c750ff4e311753e2dd1a0c05ebcadcf8294598abd6934c1aabe6",
+      "preview_sha256": "75f189505dcc7b0e142625cdb10a9b1f8b1af7c22496f6bbfffbafdf537a0e8d",
+      "reviewed": true
+    },
+    {
+      "name": "05_combination_comparison",
+      "pdf_sha256": "d912120ce12f54858c63925c20487060403560fd13c2db9d67621827fafd6934",
+      "preview_sha256": "6f91067938fd289d3fcc0931bf8ebba14791738c79a0ee0ce6dfea37beada6d3",
+      "reviewed": true
+    },
+    {
+      "name": "A1_spectral_structure",
+      "pdf_sha256": "37d126d3f74b8642d91665dfcbce9839d44fb01efa7e003b2002416bc08b1f4e",
+      "preview_sha256": "1c8f4b842b32b440eafa70c3845623e83bf744eb315fc3e5b4d3cd5c9517ffc0",
+      "reviewed": true
+    },
+    {
+      "name": "A2_cross_heat_transfer",
+      "pdf_sha256": "04c0b382af4cf6086af1660e32b05ca3499b88610d2f92456ca283773bbfd697",
+      "preview_sha256": "7dc13821e7ac6e7c9cc13567958e90d49d1a20519e08e5e33f6ba1b28224c66f",
+      "reviewed": true
+    },
+    {
+      "name": "A3_domain_process_pairs",
+      "pdf_sha256": "d79857a51f366e64aef29a56ddce87cd5157315188811110d0a302b3f03a44ed",
+      "preview_sha256": "3556b486331a8268b32872ccb4a6bb83c81651b0b3e110b36ff70c1fbdd95e71",
+      "reviewed": true
+    },
+    {
+      "name": "A4_representative_predictions",
+      "pdf_sha256": "c8fb1948fc7e3df3f3c9c75f29a96e5aab177c3b7f608b7805f650f02e236da0",
+      "preview_sha256": "b891f15b905a7a6fd9dc0c79e632de687e67acc026f3da5f525793cd7d457370",
+      "reviewed": true
+    },
+    {
+      "name": "A5_expert_combinations",
+      "pdf_sha256": "1413bd7927a6f78013a6ef09f53082cbb54c4ff890097295c9f10148fc71009f",
+      "preview_sha256": "98c05bfb212f0a8080883c8ecb52aa54abee5e526a503cc1605e3d65e945fca3",
+      "reviewed": true
+    },
+    {
+      "name": "A6_residual_diagnostics",
+      "pdf_sha256": "aaf900ae27f9189e96f22fa444de3c47885d39db63b20d33a8da85b2632fb340",
+      "preview_sha256": "a9a82bf4358c4aa6abcbc312a19e52b0b14de2e8e6a9bc9cbe493be6858074c7",
+      "reviewed": true
+    }
+  ],
+  "checks": [
+    "Separate temporal mapping and training/inference figures",
+    "H60 candidate dimensions 32/64/112; common support stated independently",
+    "Live observations route to expert predictions and state distances",
+    "Training reliability plus current distances determine adaptive weights",
+    "E pool includes global; held-out labels feed evaluation only",
+    "All ten curves per gas in fixed order with identical gas-specific y scale",
+    "Figure titles in editable Markdown; Times New Roman embedded in every PDF",
+    "No clipped axes, legends or panel titles in width previews"
+  ],
+  "tests": {
+    "passed": 108,
+    "seconds": 20.07,
+    "command": "python -m pytest problem3 -q"
+  },
+  "protected_scientific_files": 910,
+  "new_fits": 0
+}

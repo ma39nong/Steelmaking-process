@@ -50,7 +50,7 @@ def run():
     registry=pd.concat(records,ignore_index=True);registry.to_csv(P/'tables/results_registry.csv',index=False)
     pd.DataFrame(checks).to_csv(P/'audit/macro_reconciliation.csv',index=False)
     main=pd.read_csv(BASE/'final/tables/comparison_macro.csv');main=main[main.evaluation_label.eq('y')&main.horizon_s.eq(0)]
-    keys=['time','pure','process','global_fusion','fusion_ensemble_selected','final']
+    keys=['time','pure','process','global_best','global_fusion','fusion_ensemble_selected','final']
     main[main.candidate.isin(keys)].to_csv(P/'tables/01_primary_policy.csv',index=False)
     ab=pd.read_csv(BASE/'final/tables/ablation_macro.csv');ab[ab.horizon_s.eq(0)&ab.candidate.isin(['process_lgbm_full','process_lgbm_no_flow','pure_history_full42','pure_history_removed42'])].to_csv(P/'tables/02_fixed_ablations.csv',index=False)
     a=pd.read_csv(BASE/'phase7/results/A_macro_metrics.csv');a=a[a.feature.eq('hist5')&a.horizon_s.eq(0)&a.evaluation_label.eq('y')]

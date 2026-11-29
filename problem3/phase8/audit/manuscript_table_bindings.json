@@ -1,6 +1,6 @@
 [
   {
-    "table": 2,
+    "table": 1,
     "headers": [
       "Policy",
       "CO",
@@ -23,12 +23,17 @@
         "2.3241"
       ],
       [
+        "G: global best",
+        "6.5005",
+        "2.3004"
+      ],
+      [
         "Global Fusion policy",
         "6.3778",
         "2.2247"
       ],
       [
-        "Fusion expert selection",
+        "E: fusion-context selected",
         "6.3478",
         "2.2846"
       ],
@@ -113,7 +118,7 @@
     "source": "phase7/results/A_macro_metrics.csv"
   },
   {
-    "table": 5,
+    "table": 2,
     "headers": [
       "Input",
       "Gas",
