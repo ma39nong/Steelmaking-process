@@ -14,10 +14,15 @@ def main():
         alt,source=match.groups();path=(P/source).resolve()
         name='figures/'+('paper_' if path.parent==P/'figures' else path.parent.parent.name+'_')+path.stem+'.pdf'
         if name in files:raise ValueError('Duplicate figure asset: '+name)
-        image=Image.open(path).convert('RGB')
-        stream=io.BytesIO();image.save(stream,format='PNG',optimize=True)
-        document=fitz.open(stream=stream.getvalue(),filetype='png')
-        files[name]=document.convert_to_pdf();return f'![{alt}]({name})'
+        # Keep the redrawn framework vector-sharp, including embedded TNR text.
+        if path == P/'figures'/'framework.png':
+            files[name]=path.with_suffix('.pdf').read_bytes()
+        else:
+            image=Image.open(path).convert('RGB')
+            stream=io.BytesIO();image.save(stream,format='PNG',optimize=True)
+            document=fitz.open(stream=stream.getvalue(),filetype='png')
+            files[name]=document.convert_to_pdf()
+        return f'![{alt}]({name})'
     md=re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',picture,md)
     files['manuscript.md']=md.encode()
     with zipfile.ZipFile(args.template) as archive:

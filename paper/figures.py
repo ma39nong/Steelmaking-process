@@ -28,16 +28,57 @@ def box(ax,x,y,w,h,label,color=blue,fs=9):
  label='\n'.join('\n'.join(textwrap.wrap(line,width=max(15,int(w*ax.figure.get_figwidth()*72*.75/(fs*.50))))) for line in label.split('\n'))
  ax.text(x+w/2,y+h/2,label,ha='center',va='center',fontsize=fs,color='#20272C')
 def arrow(ax,a,b):ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='->',color=grey,lw=.8))
-# Overall framework respects the offline/causal information boundary.
-fig,ax=canvas(3.7);box(ax,.19,.86,.62,.10,'Ten heats: raw spectra and process records')
-labels=[('Problem 1: spectra',blue,['Time / wavelength / low-rank evidence','Huber completion + fidelity + fallback','Bilinear continuous spectral surfaces']),('Problem 2: process',orange,['Hampel + PCHIP reconstruction','SG derivative + gas-flow integration','Oxygen progress + candidate-delay checks']),('Problem 3: prediction',green,['Current / past raw optical + process inputs','Heat-wise nested selection: G / E','Held-out CO / CO2 prediction at 0 / 15 / 30 s'])]
-for i,(title,c,ls) in enumerate(labels):
- x=.015+i*.332;ax.text(x+.152,.745,title,ha='center',fontsize=9.5,fontweight='bold',color=c);arrow(ax,(.5,.86),(x+.152,.80))
- for j,l in enumerate(ls):
-  y=.57-j*.19;box(ax,x,y,.305,.13,l,c,8.5)
-  if j<2:arrow(ax,(x+.152,y),(x+.152,y-.06))
-ax.text(.5,.04,'Offline analysis and causal prediction share coordinates.\nPredictors use only information available by t.',ha='center',fontsize=8.5)
+# Three parallel tasks share data coordinates, without a reconstructed-input pipeline.
+fig=plt.figure(figsize=(7.2,3.5));ax=fig.add_axes([.01,.01,.98,.98])
+ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
+ink='#263D57';fill='#F1F5F9';band='#DCE7F1'
+def frame(x,y,w,h,fc=fill,lw=.9,dashed=False):
+ patch=FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.004,rounding_size=0.014',
+                     lw=lw,ec=ink,fc=fc,linestyle=(0,(5,3)) if dashed else '-')
+ ax.add_patch(patch)
+def text(x,y,label,size=10,bold=False,italic=False):
+ ax.text(x,y,label,ha='center',va='center',fontsize=size,color='#17222E',
+         fontweight='bold' if bold else 'normal',fontstyle='italic' if italic else 'normal')
+def link(points,head=False):
+ xs,ys=zip(*points);ax.plot(xs,ys,color=ink,lw=1.05,solid_capstyle='round')
+ if head:
+  ax.annotate('',xy=points[-1],xytext=points[-2],arrowprops=dict(arrowstyle='-|>',mutation_scale=8,lw=1.05,color=ink,shrinkA=0,shrinkB=0))
+frame(.06,.868,.88,.115)
+text(.5,.943,'Ten heats  ·  13,589 frames  ·  0.5 s sampling',11.5,True)
+text(.5,.900,'Flame spectra and process records',10.5)
+centers=[.166,.5,.834];width=.312
+link([(.5,.860),(.5,.826)])
+link([(centers[0],.826),(centers[-1],.826)])
+tasks=[('Q1: Spectral reconstruction',[
+ 'Multi-evidence\nanomaly detection','Robust low-rank\ncompletion',
+ r'Continuous spectral'+ '\n'+r'function $I(t,\lambda)$']),
+ ('Q2: Process analysis',[
+ 'Signal reconstruction\n(oxygen, CO, CO$_2$)','Differentiation\nand integration',
+ 'Process dynamics\n(trend, increment, delay)']),
+ ('Q3: Causal prediction',[
+ 'Current and past inputs\n(spectra and process)','Training-only selection\n(global / ensemble)',
+ 'Cross-heat prediction\n(CO / CO$_2$, 0 / 15 / 30 s)'])]
+for center,(title,labels) in zip(centers,tasks):
+ x=center-width/2
+ link([(center,.826),(center,.785)],True)
+ frame(x,.257,width,.520,'white',.9,True)
+ frame(x+.008,.707,width-.016,.056,band,0)
+ text(center,.735,title,9.7,True,True)
+ for j,label in enumerate(labels):
+  y=.585-j*.147
+  frame(x+.015,y,width-.030,.099)
+  text(center,y+.0495,label,9.5)
+  if j<2:link([(center,y-.011),(center,y-.037)],True)
+ link([(center,.248),(center,.208)])
+link([(centers[0],.208),(centers[-1],.208)])
+link([(.5,.208),(.5,.165)],True)
+frame(.05,.030,.90,.123)
+text(.5,.105,'Continuous characterization, process understanding and',11,True)
+text(.5,.063,'cross-heat flue-gas prediction',11,True)
 save(fig,'framework')
+# Matplotlib path lines carry insignificant trailing spaces; keep the source clean.
+framework_svg=OUT/'framework.svg'
+framework_svg.write_text('\n'.join(line.rstrip() for line in framework_svg.read_text().splitlines())+'\n')
 # Preserve the three user-supplied English flowcharts byte-for-byte.
 from PIL import Image
 import base64

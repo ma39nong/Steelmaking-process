@@ -211,7 +211,11 @@ def main():
             assert pdf.extract_font(font[0])[3], f'Unembedded font: {font[3]}'
     assert not overflow,f'Page overflow: {overflow}'
     image_rectangles=[(i+1,x['bbox']) for i,page in enumerate(pdf) for x in page.get_image_info()]
-    assert len(image_rectangles)==len(image_paths), 'A printed main/appendix image is missing'
+    raster_paths=[x for x in image_paths if x!='figures/framework.png']
+    assert len(image_rectangles)==len(raster_paths), 'A printed raster figure is missing'
+    framework_page=next(p for p in pdf if 'Figure 1-1 ' in p.get_text())
+    assert all(t in framework_page.get_text() for t in ['13,589 frames','Q1: Spectral reconstruction','Q2: Process analysis','Q3: Causal prediction'])
+    assert framework_page.get_drawings(), 'Vector framework is missing'
     for page_number,rect in image_rectangles:
         assert fitz.Rect(rect) in pdf[page_number-1].rect, f'Image clipped on page {page_number}'
     report['framework_status']='Complete: shared coordinates with explicit offline/causal input boundary'
