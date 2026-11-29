@@ -48,7 +48,7 @@ def main():
         value=re.sub(r'附录([ABCD])',lambda m:r'\hyperlink{app-'+m[1]+'}{'+m[0]+'}',value)
         def cite(m):
             numbers=list(map(int,re.findall(r'\d+',m[1])))
-            if not numbers or max(numbers)>14 or min(numbers)<1:return m[0]
+            if not numbers or max(numbers)>15 or min(numbers)<1:return m[0]
             linked=re.sub(r'\d+',lambda n:r'\hyperlink{ref-'+n[0]+'}{'+n[0]+'}',m[1])
             return r'\paperCite{['+linked+']}'
         return re.sub(r'\[([\d–—,\-]+)\]',cite,value)

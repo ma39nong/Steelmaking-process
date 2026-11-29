@@ -107,9 +107,9 @@ def main():
             ids=[int(chunk)]
         for n in ids:
             if n not in first:first.append(n)
-    assert first==list(range(1,15)),f'Citation order: {first}'
+    assert first==list(range(1,16)),f'Citation order: {first}'
     bibliography=text.split('# 参考文献')[1].split('# 附录A')[0]
-    assert list(map(int,re.findall(r'^\[(\d+)\]',bibliography,re.M)))==list(range(1,15))
+    assert list(map(int,re.findall(r'^\[(\d+)\]',bibliography,re.M)))==list(range(1,16))
     assert text.index('# 参考文献')<text.index('# 附录A')<text.index('# 附录B')<text.index('# 附录C')<text.index('# 附录D')
     assert not any(re.search('[\u4e00-\u9fff]',line) for line in text.splitlines() if line.startswith('|'))
     codes=re.findall(r'```python\n(.*?)```',text,re.S)
@@ -178,8 +178,8 @@ def main():
             matches=[span for span in spans if fitz.Rect(span['bbox']).intersects(link['from'])]
             assert matches and all(span['size']<8 and span['flags']&1 for span in matches), f'Citation is not a small superscript: {target}'
             citation_links.append(target)
-    assert set(citation_links)=={'ref-'+str(n) for n in range(1,15)}
-    report['citations']={'style':'small superscript brackets','linked_numbers':len(citation_links),'all_14_references_linked':True,'compiled_superscript_checked':True,'bibliography_numbering':'normal baseline [1]-[14]'}
+    assert set(citation_links)=={'ref-'+str(n) for n in range(1,16)}
+    report['citations']={'style':'small superscript brackets','linked_numbers':len(citation_links),'all_15_references_linked':True,'compiled_superscript_checked':True,'bibliography_numbering':'normal baseline [1]-[15]'}
 
     assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
     assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
@@ -209,7 +209,7 @@ def main():
         assert fitz.Rect(rect) in pdf[page_number-1].rect, f'Image clipped on page {page_number}'
     report['framework_status']='Complete: shared coordinates with explicit offline/causal input boundary'
     report['notation_status']='Complete: heat h, prediction lead tau_p, response delay tau defined separately'
-    report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
+    report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':15,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
     picks=[]
     for needle in ['Figure 1-1 ','Figure 5-3 ','Figure 5-6 ','Figure A-1 ','Figure B-1 ','Figure C-1 ']:

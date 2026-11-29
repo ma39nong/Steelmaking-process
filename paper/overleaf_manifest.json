@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "c977a9cec5981260489e8319e4eaaf949985a72ba6cb11377a7cc2339d68af11",
+  "sha256": "fff702ca6cbd0feb3435536138bca9d41edd3c1aa93b6d9b2c0d1b89d42be92f",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,8 +13,8 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 57,
-  "pdf_sha256": "1e85e78777fa9c22f2b70245b4bc7f6c29f3463311333a8219ac3bcf369c04b2",
-  "source_sha256": "9ad8c690c60a26bb9ef8c3cd9e529f83e5581abcb4acd6c7cefcd650ff727f11",
+  "pdf_sha256": "c85d902599fa7b377c09dc8af8f4e18a3096da2538f5f3c0f3a552953aebc034",
+  "source_sha256": "22c5874d51530b55bf1ecf3c9711f3ec120dcfb0dedb2aafb4ce0dbaec044350",
   "source_verified_exact": true,
   "main_page_budget": {
     "from": "Introduction",
@@ -24,19 +24,25 @@
     "physical_last_page": 30
   },
   "cross_references": {
-    "internal_links": 224,
-    "named_destinations": 140,
+    "internal_links": 227,
+    "named_destinations": 141,
     "all_targets_resolve": true,
     "visible_link_borders": false
   },
   "citations": {
     "style": "small superscript brackets",
-    "linked_numbers": 19,
-    "all_14_references_linked": true,
+    "linked_numbers": 22,
+    "all_15_references_linked": true,
     "compiled_superscript_checked": true,
-    "bibliography_numbering": "normal baseline [1]-[14]"
+    "bibliography_numbering": "normal baseline [1]-[15]"
   },
   "hidden_link_borders": true,
   "bold_figure_captions": 24,
-  "caption_number_separator": "space, no period"
+  "caption_number_separator": "space, no period",
+  "ai_tool_citation": {
+    "number": 2,
+    "prose_occurrences": 3,
+    "model_identifier_source": "User-provided GPT6.2-sol",
+    "role": "Writing organization and wording only"
+  }
 }
