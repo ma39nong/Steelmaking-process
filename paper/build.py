@@ -32,6 +32,12 @@ def main():
         if 'Times New Roman' not in family:
             raise ValueError(f'Unexpected font family: {family}')
     text = (P / '论文正文.md').read_text()
+    for chapter in [4,5,6]:
+        section=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
+        blocks=re.findall(r'\$\$(.*?)\$\$',section,re.S)
+        labels=[re.findall(r'\\tag\{([^}]+)\}',block) for block in blocks]
+        if labels!=[[f'{chapter}-{i}'] for i in range(1,len(blocks)+1)]:
+            raise ValueError(f'Every display equation must be numbered consecutively in Chapter {chapter}')
     # texmath converts TeX to native MathML. Number labels remain editable text.
     text = re.sub(r'\\tag\{([^}]+)\}', r'\\qquad\\text{(\1)}', text)
     result = pypandoc.convert_text(text, to='html5', format='markdown+tex_math_dollars+pipe_tables+autolink_bare_uris-implicit_figures', extra_args=['--mathml', '--no-highlight', '--wrap=none'])

@@ -62,6 +62,15 @@ def main():
             return [re.sub(r'\s+','',m) for m in re.findall(r'(?<!\$)\$(?!\$)(.*?)\$',value,re.S)]
         assert inline_math(original)==inline_math(merged), f'Inline formula changed in Q{chapter-3}'
         report['main_results'].append({'question':chapter-3,'decimal_values':sum(decimals(original).values()),'tables':len(table_numbers(original)),'display_equations':len(original_math),'unchanged':True})
+    report['equation_numbering']={}
+    for chapter in [4,5,6]:
+        section=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
+        blocks=re.findall(r'\$\$(.*?)\$\$',section,re.S)
+        labels=[re.findall(r'\\tag\{([^}]+)\}',block) for block in blocks]
+        assert labels==[[f'{chapter}-{i}'] for i in range(1,len(blocks)+1)], f'Missing, duplicate or nonsequential equation number in Chapter {chapter}'
+        report['equation_numbering'][str(chapter)]=len(blocks)
+    for block in re.findall(r'\$\$(.*?)\$\$',text,re.S):
+        assert len(re.findall(r'\\tag\{[^}]+\}',block))==1, 'Display equation must have exactly one number'
     image_paths=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text)
     assert len(image_paths)==18
     assert all((P/x).is_file() for x in image_paths)
