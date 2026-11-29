@@ -176,7 +176,14 @@ def main():
             if not target.startswith('ref-'):continue
             assert link['page']==reference_index, f'Citation target outside bibliography: {target}'
             matches=[span for span in spans if fitz.Rect(span['bbox']).intersects(link['from'])]
-            assert matches and all(span['size']<8 and span['flags']&1 for span in matches), f'Citation is not a small superscript: {target}'
+            assert matches and all(span['size']<8 for span in matches), f'Citation is not small: {target}'
+            # PDF extraction may omit the superscript flag when a citation starts a line.
+            # In that case verify its elevated baseline against adjacent body text.
+            for span in matches:
+                elevated=span['flags']&1 or any(
+                    other['size']>8 and 1<other['origin'][1]-span['origin'][1]<6
+                    and -2<other['bbox'][0]-span['bbox'][2]<30 for other in spans)
+                assert elevated, f'Citation baseline is not raised: {target}'
             citation_links.append(target)
     assert set(citation_links)=={'ref-'+str(n) for n in range(1,16)}
     report['citations']={'style':'small superscript brackets','linked_numbers':len(citation_links),'all_15_references_linked':True,'compiled_superscript_checked':True,'bibliography_numbering':'normal baseline [1]-[15]'}
