@@ -55,7 +55,7 @@ def main():
         section=source['section']
         part=text.split('## '+section+' 问题',1)[1]
         part=part.split('## 5.'+str(question+1)+' 问题',1)[0] if question<3 else part.split('# 6 模型评价',1)[0]
-        report['main_results'].append({'question':question,'section':section,'tables':len(table_numbers(part)),'display_equations':len(re.findall(r'\\tag\{',part)),'basis':'Colleague outline and prose reviewed against frozen results'})
+        report['main_results'].append({'question':question,'section':section,'tables':len(re.findall(r'^\*\*Table ',part,re.M)),'display_equations':len(re.findall(r'\\tag\{',part)),'basis':'Colleague outline and prose reviewed against frozen results'})
     report['numeric_result_tables_preserved']=sum(old_tables.values())
     report['equation_numbering']={}
     labels=re.findall(r'\\tag\{([^}]+)\}',text)
@@ -64,11 +64,12 @@ def main():
         selected=[a for a in labels if a.startswith(prefix+'-')]
         assert selected==[prefix+'-'+str(i) for i in range(1,len(selected)+1)]
         report['equation_numbering'][prefix]=len(selected)
-    assert report['equation_numbering']['5']==59
+    assert report['equation_numbering']['5']==48
+    assert sum(report['equation_numbering'].values())==65
     for block in re.findall(r'\$\$(.*?)\$\$',text,re.S):
         assert len(re.findall(r'\\tag\{[^}]+\}',block))==1
     # Verify the reviewed Stacking target uses validation-heat v, matching P_vri.
-    eq57=next(b for b in re.findall(r'\$\$(.*?)\$\$',text,re.S) if r'\tag{5-57}' in b)
+    eq57=next(b for b in re.findall(r'\$\$(.*?)\$\$',text,re.S) if (r'\tag{'+review['page_budget_revision']['equation_map']['5-57']+'}') in b)
     assert r'C^{\mathrm{obs}}_{g,v}' in eq57 and 'P_{vri}' in eq57
     image_paths=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text)
     assert len(image_paths)==24
@@ -90,7 +91,7 @@ def main():
     for letter in 'ABC':
         section=text.split('# 附录'+letter,1)[1].split('# 附录',1)[0]
         appendix_figure_counts[letter]=len(re.findall(r'!\[',section))
-        assert appendix_figure_counts[letter]==2
+        assert appendix_figure_counts[letter]=={'A':4,'B':4,'C':6}[letter]
     report['appendix_figures']=appendix_figure_counts
     link_text=re.sub(r'\$\$.*?\$\$|(?<!\$)\$(?!\$).*?(?<!\$)\$(?!\$)','',text,flags=re.S)
     for path in re.findall(r'(?<!!)\[[^\]]*\]\((?!https?://)([^)]+)\)',link_text):
@@ -140,7 +141,12 @@ def main():
     alltext='\n'.join(page.get_text() for page in pdf)
     reference_index=next(i for i,page in enumerate(pdf) if '参考文献\n[1]' in page.get_text())
     printed_reference_page=re.search(r'Page (\d+) of',pdf[reference_index].get_text())[1]
-    contents='\n'.join(p.get_text() for p in list(pdf)[1:3])
+    main_start=next(i for i,page in enumerate(pdf) if re.search(r'Page 1 of',page.get_text()))
+    appendix_start=next(i for i,page in enumerate(pdf) if i>main_start and '附录A 第一问' in page.get_text())
+    main_pages=appendix_start-main_start
+    assert 25<=main_pages<=27, f'Main text including References: {main_pages} pages'
+    report['main_page_budget']={'from':'Introduction','through':'References','pages':main_pages,'physical_first_page':main_start+1,'physical_last_page':appendix_start}
+    contents='\n'.join(p.get_text() for p in list(pdf)[:main_start])
     assert re.search(r'参考文献[^\n]*[\s.]*'+printed_reference_page+r'\b',contents), 'Incorrect contents reference page'
     compact=re.sub(r'\s+','',alltext)
     for label in re.findall(r'\\tag\{([^}]+)\}',text):
@@ -148,6 +154,18 @@ def main():
     tex=(P/'main.tex').read_text()
     assert r'\documentclass{apmcmthesis}' in tex and 'includepdf' not in tex
     assert tex.count(r'\begin{figure}')==24
+    destinations=set(re.findall(r'\\hypertarget\{([^}]+)\}',tex))
+    referenced=set(re.findall(r'\\hyperlink\{([^}]+)\}',tex))
+    assert referenced<=destinations, f'Unresolved links: {referenced-destinations}'
+    assert r'\hypersetup{hidelinks,pdfborder={0 0 0}}' in tex
+    links=[link for page in pdf for link in page.get_links()]
+    internal=[link for link in links if link['kind'] in (fitz.LINK_GOTO,fitz.LINK_NAMED)]
+    assert len(internal)>100
+    for link in internal:
+        assert 0<=link['page']<len(pdf)
+        border=pdf.xref_get_key(link['xref'],'Border')[1]
+        assert border=='null' or re.sub(r'\s','',border)=='[000]', f'Visible link border: {border}'
+    report['cross_references']={'internal_links':len(internal),'named_destinations':len(destinations),'all_targets_resolve':True,'visible_link_borders':False}
     assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
     assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
     assert '\ufffd' not in alltext
@@ -179,7 +197,7 @@ def main():
     report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
     picks=[]
-    for needle in ['Figure 1-1.','Figure 5-5.','Figure 5-9.','Figure A-1.','Figure B-1.','Figure C-1.']:
+    for needle in ['Figure 1-1.','Figure 5-3.','Figure 5-6.','Figure A-1.','Figure B-1.','Figure C-1.']:
         picks.append(next(i for i,p in enumerate(pdf) if needle in p.get_text()))
     preview=Image.new('RGB',(1200,870*3),'#e3e3e3')
     for j,i in enumerate(picks):

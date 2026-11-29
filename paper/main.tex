@@ -4,6 +4,7 @@
 \PassOptionsToPackage{no-math}{fontspec}
 \documentclass{apmcmthesis}
 \usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins,caption}
+\hypersetup{hidelinks,pdfborder={0 0 0}}
 \newcommand{\passthrough}[1]{#1}
 \setmonofont{Times New Roman}
 \setsansfont{Times New Roman}
@@ -65,13 +66,14 @@
 
 \subsection{本文工作}\label{ux672cux6587ux5de5ux4f5c}
 
-本文围绕三问建立由观测重构、过程分析到动态预测的建模链条，总体研究流程如图1-1所示。
+本文围绕三问建立由观测重构、过程分析到动态预测的建模链条，总体研究流程如\hyperlink{fig-1-1}{图1-1}所示。
 
 第一层融合时间、波长和低秩背景证据识别局部异常，以Huber鲁棒低秩补全估计待修复节点，并结合观测保真、局部支撑与双线性插值建立连续光谱。第二层通过稳健异常识别、保形重构、平滑微分和数值积分获得六类工艺曲线，再以共同趋势对照、多尺度增量和局部互相关分析耗氧关系及候选时滞。第三层仅使用截至预测时刻的光谱和工艺观测，构造当前与历史特征，在训练炉内选择全局映射及受约束组合，并以整炉留出、输入消融与逐帧回放检验预测能力。
 
 三层之间共享炉号、坐标和变量定义，同时保持各自的信息边界。第一、二问允许双侧邻域的离线分析；第三问从原始观测构造因果输入。第二问的候选时滞未获得独立物理确认，因此第三问保留原始目标时钟，分别评价不同预测跨度。
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-1-1}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Overall framework}]{figures/paper_framework.pdf}}
 \par\small Figure 1-1. Overall framework of spectral reconstruction, process analysis and causal cross-heat prediction.
 \end{figure}
@@ -126,7 +128,7 @@
   >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.64}}
   >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}@{}}
-\caption*{\textbf{Table 4-1. Common notation and units.}}\\
+\caption*{\hypertarget{tab-4-1}{}\textbf{Table 4-1. Common notation and units.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Symbol
@@ -163,9 +165,10 @@ Unit
 
 \subsection{问题一模型的建立与求解}\label{ux95eeux9898ux4e00ux6a21ux578bux7684ux5efaux7acbux4e0eux6c42ux89e3}
 
-针对十炉次光谱的异常值与连续重构问题，先分析数据特征，再融合时间、波长预测和低秩背景识别异常。采用 Huber 鲁棒低秩模型修复异常节点，并检查修复值的稳定性。随后，通过双线性插值建立连续函数，绘制十炉次三维光谱，检验处理效果。总体流程如图5-1所示。
+针对十炉次光谱的异常值与连续重构问题，先分析数据特征，再融合时间、波长预测和低秩背景识别异常。采用 Huber 鲁棒低秩模型修复异常节点，并检查修复值的稳定性。随后，通过双线性插值建立连续函数，绘制十炉次三维光谱，检验处理效果。总体流程如\hyperlink{fig-5-1}{图5-1}所示。
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-5-1}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-1}]{figures/paper_q1_workflow.pdf}}
 \par\small Figure 5-1. Adaptive anomaly detection, robust completion and continuous reconstruction.
 \end{figure}
@@ -174,262 +177,117 @@ Unit
 
 将附件1---10按时间与波长整理，记第\(h\)炉光谱矩阵为\(Y_{h} = (Y_{ij}^{(h)}) \in \mathbb{R}^{n_{h} \times 2047}\)。其中，\(n_{h}\)为采样帧数，\(Y_{ij}^{(h)}\)为时刻 \(t_{i}\)、波长 \(\lambda_{j}\) 处的记录光强，单位为 counts。十炉共包含13,589帧，采样时间间隔为0.5 s。6B、6C两组的波长范围分别为340.535---1027.963 nm和339.390---1023.303 nm。各炉波长间距不均匀，后续计算均采用实际时间与波长坐标。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
-\caption*{\textbf{Table 5-1. Data structure and quality characteristics.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Frames
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Time (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-65535 records
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Median (counts)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Time corr.
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Wave corr.
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-6B03205 & 1,479 & 739 & 0 & 2504 & 0.8538 & 0.999529 \\
-6B03206 & 1,311 & 655 & 13 & 4917 & 0.8539 & 0.999648 \\
-6B03270 & 1,413 & 706 & 0 & 4364 & 0.8448 & 0.999633 \\
-6B03271 & 1,420 & 709.5 & 10 & 4705 & 0.8506 & 0.999607 \\
-6C02057 & 775 & 387 & 4,168 & 7724 & 0.7482 & 0.999706 \\
-6C02058 & 1,343 & 671 & 5,805 & 3112 & 0.5945 & 0.999799 \\
-6C02059 & 1,555 & 777 & 100 & 6569 & 0.8560 & 0.999677 \\
-6C02060 & 1,373 & 686 & 326 & 6938 & 0.8173 & 0.999683 \\
-6C02107 & 1,459 & 729 & 2,110 & 7015 & 0.7658 & 0.999630 \\
-6C02108 & 1,461 & 730 & 2,273 & 7783 & 0.8391 & 0.999653 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-A}{附录A}的\hyperlink{tab-A-9}{表A-9}。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-2}]{figures/publication_v4_F01_data_structure.pdf}}
-\par\small Figure 5-2. Spectral structure and rank-four evidence.
-\end{figure}
+完整图示见\hyperlink{app-A}{附录A}的\hyperlink{fig-A-3}{图A-3}。
 
-（a）组内各炉时间中位谱与10\%---90\%分位曲线的平均；（b）抽样矩阵的未解释能量 \(1 - E_{h}(r)\)；（c）、（d）暗、亮各15\%帧的局部平均谱形。
-
-图5-2(a)显示，光谱由宽带背景与局部谱峰叠加而成，两组炉次的强度与谱形有所不同。图5-2(c)、(d)表明，暗、亮时段的背景和谱峰变化幅度不同，异常判别需结合局部波动尺度。按统一抽样口径统计，相邻波长相关系数均高于0.9995，相邻时刻相关系数为0.5945---0.8560。两个方向的相关性可用于构造局部预测参考。
+\hyperlink{fig-A-3}{图A-3}(a)显示，光谱由宽带背景与局部谱峰叠加而成，两组炉次的强度与谱形有所不同。\hyperlink{fig-A-3}{图A-3}(c)、(d)表明，暗、亮时段的背景和谱峰变化幅度不同，异常判别需结合局部波动尺度。按统一抽样口径统计，相邻波长相关系数均高于0.9995，相邻时刻相关系数为0.5945---0.8560。两个方向的相关性可用于构造局部预测参考。
 
 为考察光谱的共同结构，对各炉原始矩阵沿时间每隔8帧取样，得到 \(Y_{h,s}\)。进行奇异值分解，并定义前 \(r\) 阶累计能量占比：
 
+\hypertarget{eq-5-1}{}
 \[
 Y_{h,s}=U_h\Sigma_h V_h^{\mathsf T}
 \tag{5-1}
 \]
 
+\hypertarget{eq-5-2}{}
 \[
 E_h(r)=\frac{\sum_{k=1}^r\sigma_{h,k}^2}{\sum_{k=1}^{p_h}\sigma_{h,k}^2}
 \tag{5-2}
 \]
 
-其中，\(\sigma_{h,k}\) 为按降序排列的奇异值，\(p_{h}\) 为奇异值个数。由图5-2(b)可知，十炉光谱的前四阶累计能量均超过99.95\%，主要光谱结构集中于少数共同成分。低秩能量用于选择背景结构，不能据此删除低能量但真实的窄谱线。据此，采用秩4模型估计光谱背景，并结合时间、波长两个方向的局部信息，形成后续异常识别与修复的依据。
+其中，\(\sigma_{h,k}\) 为按降序排列的奇异值，\(p_{h}\) 为奇异值个数。由\hyperlink{fig-A-3}{图A-3}(b)可知，十炉光谱的前四阶累计能量均超过99.95\%，主要光谱结构集中于少数共同成分。低秩能量用于选择背景结构，不能据此删除低能量但真实的窄谱线。据此，采用秩4模型估计光谱背景，并结合时间、波长两个方向的局部信息，形成后续异常识别与修复的依据。
 
 \subsubsection{基于自适应多证据的异常值处理}\label{ux57faux4e8eux81eaux9002ux5e94ux591aux8bc1ux636eux7684ux5f02ux5e38ux503cux5904ux7406}
 
-局部异常与真实谱峰均可能表现为强度突增，但二者的邻域结构不同。孤立异常通常同时偏离相邻时刻和相邻波长的变化趋势。真实谱峰虽然在波长方向较为尖锐，却往往具有时间持续性。因此，异常识别应同时考察节点的偏离程度与谱峰的连续结构。
+局部异常可同时偏离时间邻域、波长邻域与低秩背景，而真实窄谱峰通常具有时间持续性。先将65535标为疑似上量程记录\hyperlink{ref-1}{[1–2]}，构造检测工作矩阵，再以实际坐标上的双向局部线性预测和秩4背景建立三类标准化残差 \(z^t_{ij}\)、\(z^\lambda_{ij}\)、\(z^L_{ij}\)。局部MAD尺度下限分别为25、25、50 counts，统计时跳过当前点与紧邻位置，减少异常向邻域传播。
 
-本文融合时间预测、波长预测和低秩背景三类证据，建立自适应异常评分。通过局部连通筛选与谱线复核确定修复集合，再采用 Huber 鲁棒低秩模型补全异常位置。
+以 \(P_{ij}\) 统计前后两帧中同号且幅度至少为当前值一半的谱峰响应，取值0---4；以 \(c_{ij}\) 衡量时间、波长预测的一致性，分歧越大则权重越小。融合评分为
 
-\textbf{（1）双向局部预测与稳健尺度估计}
-
-以单炉光谱为研究对象，以下省略炉次下标。将65535单独标为疑似上量程记录{[}1--2{]}，对其及数值无效位置作双向填充，得到检测工作矩阵 \(Z\)。利用当前节点两侧的观测，分别构造时间与波长方向的局部线性预测：
-
+\hypertarget{eq-5-3}{}
 \[
-R^t_{ij}=(1-a_i)Z_{i-1,j}+a_iZ_{i+1,j}
+S_{ij}=c_{ij}\sqrt{z^t_{ij}\left[\frac{z^\lambda_{ij}}{2(1+P_{ij})}+\frac{z^L_{ij}}2\right]}
 \tag{5-3}
 \]
 
+按 \(S_{ij}\ge4\) 初筛，再作8连通区域分析。自动修复限于时间跨度不超过3帧、波长跨度不超过7通道的局部区域；矩阵边缘4行、4列及顶码3×3邻域受保护。结合邻域曲线复核，剔除持续谱线，得到修复集 \(\mathcal A\)。各残差、持续性指标与一致性权重的完整定义见\hyperlink{app-A}{附录A}。
+
+令 \(U=65535\)，以有限、非负且不属于修复集或顶码集合的观测组成可见集 \(\Omega_v\)，建立Huber鲁棒秩4补全模型\hyperlink{ref-3}{[3–6]}：
+
+\hypertarget{eq-5-4}{}
 \[
-R^\lambda_{ij}=(1-b_j)Z_{i,j-1}+b_jZ_{i,j+1}
+\min_{\operatorname{rank}(L)\le4}\sum_{(i,j)\in\Omega_v}h_\eta(L_{ij}-Y_{ij}/U)
 \tag{5-4}
 \]
 
-其中，\(a_{i} = \frac{t_{i} - t_{i - 1}}{t_{i + 1} - t_{i - 1}}\)，\(b_{j} = \frac{\lambda_{j} - \lambda_{j - 1}}{\lambda_{j + 1} - \lambda_{j - 1}}\)。权重由实际坐标间距确定，适用于非均匀波长网格。当前节点不参与自身预测，使参考值由周围观测独立给出。
-
-记双向预测残差为 \(e_{ij}^{t} = Z_{ij} - R_{ij}^{t}\)、\(e_{ij}^{\lambda} = Z_{ij} - R_{ij}^{\lambda}\)。时间残差反映当前强度对前后变化趋势的偏离，波长残差反映当前节点对局部谱形的偏离。二者从不同方向描述异常，为后续联合判断提供互补信息。
-
-光谱不同区域的背景水平和波动幅度存在差异。相同幅度的残差，在平稳区域和强波动区域具有不同含义。为此，采用邻域绝对残差的中位数估计局部尺度。取偏移集合 K=\{−4,−3,−2,2,3,4\}，定义：
-
+\hypertarget{eq-5-5}{}
 \[
-s^t_{ij}=\max\{25,1.4826\operatorname{med}_{k\in K}|e^t_{i+k,j}|\}
+h_\eta(u)=\begin{cases}\tfrac12u^2,&|u|\le\eta,\\\eta|u|-\tfrac12\eta^2,&|u|>\eta,\end{cases}\qquad\eta=0.003
 \tag{5-5}
 \]
 
+投影梯度法每步用截断SVD保留四阶成分，并通过回溯控制目标下降。输出恢复至记录尺度后，投影到最近保留观测给出的非负局部支撑区间。比较600与1200步检查点；变化超过65.535 counts或无法完成配对检查的节点，采用双向局部线性估计回退。记最终修复值为 \(\widetilde Y_{ij}\)，输出矩阵为
+
+\hypertarget{eq-5-6}{}
 \[
-s^\lambda_{ij}=\max\{25,1.4826\operatorname{med}_{k\in K}|e^\lambda_{i,j+k}|\}
+D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\mathcal A,\end{cases}
 \tag{5-6}
 \]
 
-其中，med表示中位数，1.4826为尺度校准系数，尺度下限为25 counts。中位数可降低少量极端残差的影响。偏移集合跳过当前点及紧邻位置，减轻异常向相邻预测残差传播的影响。尺度下限则保证低波动区域的计算稳定。
+仅替换修复集内的异常点，其余记录保持原值。14,805个疑似顶码继续保留在记录尺度曲面中，不将条件性超量程估计混入正式重构；该估计及求解推导见\hyperlink{app-A}{附录A}。
 
-据此定义标准化偏离指标：
-
-\[
-z^t_{ij}=|e^t_{ij}|/s^t_{ij}
-\tag{5-7}
-\]
-
-\[
-z^\lambda_{ij}=|e^\lambda_{ij}|/s^\lambda_{ij}
-\tag{5-8}
-\]
-
-标准化后，两项指标均以局部波动为参照。平稳区域的突出偏离得分较高，强波动区域的判别尺度相应增大，使异常评分适应不同波段的变化。
-
-\textbf{（2）异常评分模型与判定准则}
-
-双向预测侧重局部邻域，低秩背景则描述整炉光谱的共同变化。依据5.1.1的分析，采用秩4结构构造背景参考。先以窗口宽度5、阈值6的双向中位数绝对偏差（MAD）方法初筛，再对候选位置填充并作秩4投影，得到背景矩阵 \(B\)。
-
-令低秩残差为 \(Q = Z - B\)。以 \(\mathcal{M}_{9}\) 表示9×9邻域中位数算子，定义局部残差中心：
-
-\[
-m^L=\mathcal M_9(Q)
-\tag{5-9}
-\]
-
-进一步计算稳健尺度：
-
-\[
-s^L=\max\{50,1.4826\mathcal M_9(|Q-m^L|)\}
-\tag{5-10}
-\]
-
-得到低秩标准化偏离指标：
-
-\[
-z^L=|Q-m^L|/s^L
-\tag{5-11}
-\]
-
-上述运算均按元素进行，尺度下限为50 counts。局部中心用于扣除背景近似产生的缓慢偏差，使 \(z^{L}\) 主要反映节点相对于共同结构的突出偏离。至此，形成时间、波长与低秩背景三类证据。
-
-真实窄谱峰也可能产生较大的波长残差，其时间持续性是重要的区分依据。令谱线显著性为 \(p_{ij} = Z_{ij} - {\mathcal{M}_{\lambda,5}(Z)}_{ij}\)，其中 \(\mathcal{M}_{\lambda,5}\) 为5通道中位数算子。统计前后两帧中同号且幅度相近的响应：
-
-\[
-P_{ij}=\sum_{k\in\{-2,-1,1,2\}}\boldsymbol1\{p_{i+k,j}p_{ij}>0,\ |p_{i+k,j}|\ge\tfrac12|p_{ij}|\}
-\tag{5-12}
-\]
-
-其中，\(\boldsymbol1\{\cdot\}\)为示性函数，\(P_{ij}\) 的取值范围为0---4。持续响应越多，谱峰的时间连贯性越强。因此，按\(1+P_{ij}\)衰减波长异常证据，以保留持续存在的尖锐谱形。
-
-此外，局部曲率和快速变化会使双向预测产生分歧。定义参考一致性权重：
-
-\[
-c_{ij}=\left[1+\frac{|R^t_{ij}-R^\lambda_{ij}|}{\max\{50,0.2|R^t_{ij}|\}+s^t_{ij}+s^\lambda_{ij}}\right]^{-1}
-\tag{5-13}
-\]
-
-两种预测接近时，\(c_{ij}\) 接近1；分歧增大时，权重连续减小。将三类证据与上述权重结合，建立综合评分：
-
-\[
-S_{ij}=c_{ij}\sqrt{z^t_{ij}\left[\frac{z^\lambda_{ij}}{2(1+P_{ij})}+\frac{z^L_{ij}}2\right]}
-\tag{5-14}
-\]
-
-式（5-14）以时间偏离为基础，结合波长形状和低秩背景计算评分。孤立异常同时偏离局部趋势与共同结构时，评分升高。持续性修正则降低持续谱峰的波长证据贡献。
-
-取\(S_{ij}\ge4\)的节点作为候选，并进行8连通区域分析。自动修复范围限定为时间跨度不超过3帧、波长跨度不超过7通道的局部区域。矩阵边缘4行、4列及65535记录的3×3邻域予以保护。最后结合邻域曲线纳入复核异常点，并剔除持续谱线保护点，得到修复集合 \(\mathcal A\)。这一处理将修复对象集中于局部污染，同时保留较大范围的过程变化。
-
-\textbf{（3）Huber 鲁棒低秩补全与修复}
-
-将 \(\mathcal A\) 内的节点设为待补全位置，其余非顶码观测组成可见集 \(\Omega_{v}\)。低秩结构使不同时间与波长的观测相互关联，可利用整炉共同信息估计异常位置。令U=65535，取 \(\Omega_s=\{(i,j):Y_{ij}=U\}\)，以 \(\Omega_v=\{Y_{ij}\text{有限且非负}\}\setminus(\mathcal A\cup\Omega_s)\) 为拟合可见集。对记录强度归一化，建立鲁棒补全模型{[}3--6{]}：
-
-\[
-\min_{\operatorname{rank}(L)\le4}\sum_{(i,j)\in\Omega_v}h_\eta(L_{ij}-Y_{ij}/U)
-\tag{5-15}
-\]
-
-其中，\(L\) 为归一化低秩矩阵。Huber损失定义为：
-
-\[
-h_\eta(u)=\begin{cases}\tfrac12u^2,&|u|\le\eta,\\\eta|u|-\tfrac12\eta^2,&|u|>\eta,\end{cases}\qquad\eta=0.003
-\tag{5-16}
-\]
-
-小残差采用二次惩罚，用于拟合主要观测；大残差采用线性惩罚，以降低残留偏离对共同结构的影响。异常掩码确定待估计位置，Huber损失控制可见数据中的大残差，二者共同作用于修复过程。
-
-采用投影梯度法求解。以可见观测的双向填充结果初始化，每次沿负梯度更新，再通过截断奇异值分解保留前四阶成分。步长通过回溯确定，使目标函数随迭代下降。
-
-将低秩估计还原至记录尺度，再施加局部支撑约束。沿时间和波长方向寻找最近的保留观测，以最小值和最大值确定强度区间，下界取非负值。最后将估计值投影到该区间，保持与周围观测的一致性。
-
-进一步对节点输出进行稳定性检查。在固定迭代与时间预算内，保存第600步与第1200步检查点；只有可用检查点形成后才作配对比较。投影后的估计变化超过65.535 counts时，该节点改用保留观测给出的双向局部线性估计；未形成比较检查点时同样采用该估计。记最终选定的修复值为 \(\widetilde Y_{ij}\)，构成修复矩阵：
-
-\[
-D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\mathcal A,\end{cases}
-\tag{5-17}
-\]
-
-该矩阵在异常位置采用补全估计，在其余位置保留原始记录。低秩模型提供共同结构，局部约束控制修复幅度，原值保留则维持有效谱线细节。所得矩阵 \(D\) 作为连续重构的输入。全部14,805个疑似顶码保留在记录尺度结果中；若另行估计超量程强度，采用带下界约束的核范数模型，并输出独立质量标记。该条件性估计不替换记录曲面，模型及求解见附录A。
-
-图5-3展示了两类典型节点的处理结果。孤立尖峰在时间、波长两个方向均偏离邻域趋势，修复后回到局部变化范围。持续谱峰在相邻时刻和通道中具有连贯响应，处理前后曲线重合。两组对照体现了异常修复与真实谱峰保留的区别。全部修复节点的分布及回退幅度在附录A的诊断图中进一步展示。
+\hyperlink{fig-5-2}{图5-2}展示了两类典型节点的处理结果。孤立尖峰在时间、波长两个方向均偏离邻域趋势，修复后回到局部变化范围。持续谱峰在相邻时刻和通道中具有连贯响应，处理前后曲线重合。两组对照体现了异常修复与真实谱峰保留的区别。全部修复节点的分布及回退幅度在\hyperlink{app-A}{附录A}的诊断图中进一步展示。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-3}]{figures/publication_v4_F03_local_evidence.pdf}}
-\par\small Figure 5-3. Local repair evidence and persistent spectral-line preservation.
+\hypertarget{fig-5-2}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-2}]{figures/publication_v4_F03_local_evidence.pdf}}
+\par\small Figure 5-2. Local repair evidence and persistent spectral-line preservation.
 \end{figure}
 
 （a）、（b）6B03205炉次孤立异常的时间、波长截面；（c）、（d）6C02108炉次持续谱峰的对应截面。深色实线为原始记录，青色虚线为修复结果，灰色叉号为邻域参考值。
 
 \subsubsection{基于双线性插值的连续重构}\label{ux57faux4e8eux53ccux7ebfux6027ux63d2ux503cux7684ux8fdeux7eedux91cdux6784}
 
-异常修复后，矩阵 \(D\) 给出了各采样节点的光谱强度。为描述采样点之间的变化，本文在实际时间---波长网格上建立双线性插值模型，将离散记录重构为连续光谱曲面{[}7{]}。
+异常修复后，矩阵 \(D\) 给出了各采样节点的光谱强度。为描述采样点之间的变化，本文在实际时间---波长网格上建立双线性插值模型，将离散记录重构为连续光谱曲面\hyperlink{ref-7}{[7]}。
 
 以单炉数据为例。对任意查询点 \((t,\lambda)\)，确定其所在单元 \(\lbrack t_{i},t_{i + 1}\rbrack \times \lbrack\lambda_{j},\lambda_{j + 1}\rbrack\)。定义点在两个方向上的相对位置：
 
+\hypertarget{eq-5-7}{}
 \[
 \alpha=\frac{t-t_i}{t_{i+1}-t_i}
-\tag{5-18}
+\tag{5-7}
 \]
 
+\hypertarget{eq-5-8}{}
 \[
 \beta=\frac{\lambda-\lambda_j}{\lambda_{j+1}-\lambda_j}
-\tag{5-19}
+\tag{5-8}
 \]
 
 其中，\(\alpha,\beta \in \lbrack 0,1\rbrack\)。分母采用实际坐标间距，使非均匀波长采样直接参与插值计算。以单元四个角点的强度为支撑，构造连续光谱函数：
 
+\hypertarget{eq-5-9}{}
 \[
 \begin{aligned}\widehat F(t,\lambda)={}&(1-\alpha)(1-\beta)D_{ij}+\alpha(1-\beta)D_{i+1,j}\\&+(1-\alpha)\beta D_{i,j+1}+\alpha\beta D_{i+1,j+1}.\end{aligned}
-\tag{5-20}
+\tag{5-9}
 \]
 
 该式可理解为沿时间、波长方向依次进行线性插值。在原采样节点处，函数值等于修复后的记录值。相邻单元在公共边上采用相同的两个端点，因此边界取值一致，整体曲面具有C\textsuperscript{0}连续性。
 
 四个插值权重均非负，且总和为1。因此，单元内部的重构值满足：
 
+\hypertarget{eq-5-10}{}
 \[
 \min_{(a,b)\in C_{ij}}D_{ab}\le\widehat F(t,\lambda)\le\max_{(a,b)\in C_{ij}}D_{ab}
-\tag{5-21}
+\tag{5-10}
 \]
 
 其中，\(C_{ij} = \{(i,j),(i + 1,j),(i,j + 1),(i + 1,j + 1)\}\) 为四个角点的索引集合。由此，连续曲面保持非负，单元内部的强度也保持在角点支撑范围内。
 
-在相同保留节点上比较双线性插值、PCHIP和三次插值，并在留出节点的实际坐标处计算误差。图5-4表明，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下误差较小。结合其连续性、非负性和局部有界性，选用该方法重构十炉光谱。各炉使用自身的时间与波长坐标，定义 \(\mathcal D_h=[0,T_h]\times[\lambda_{h,1},\lambda_{h,2047}]\)，最终函数为 \(\widehat F_h=\operatorname{Bilinear}(t_h,\lambda_h,D_h)\)。查询与绘图共用同一组节点参数，仅在观测定义域内插值。
+在相同保留节点上比较双线性插值、PCHIP和三次插值，并在留出节点的实际坐标处计算误差。\hyperlink{fig-A-4}{图A-4}表明，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下误差较小。结合其连续性、非负性和局部有界性，选用该方法重构十炉光谱。各炉使用自身的时间与波长坐标，定义 \(\mathcal D_h=[0,T_h]\times[\lambda_{h,1},\lambda_{h,2047}]\)，最终函数为 \(\widehat F_h=\operatorname{Bilinear}(t_h,\lambda_h,D_h)\)。查询与绘图共用同一组节点参数，仅在观测定义域内插值。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-4}]{figures/publication_v4_F04_continuous_reconstruction.pdf}}
-\par\small Figure 5-4. Continuous reconstruction on actual sampling coordinates.
-\end{figure}
-
-（a）时间采样间隔为1.0、1.5、2.0 s；（b）波长按通道步长2、3采样。纵轴为十炉次留出节点的平均RMSE。本次设置下，三次样条与零平滑张量B样条结果一致，合并显示。
+完整图示见\hyperlink{app-A}{附录A}的\hyperlink{fig-A-4}{图A-4}。
 
 \subsubsection{重构结果与模型检验}\label{ux91cdux6784ux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c}
 
@@ -437,40 +295,17 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 
 对十炉次光谱完成异常识别与修复，共修复1043个节点，占全部27,816,683个记录的0.00375\%。其中，797点的强度下调，246点的强度上调。修复集合外的记录保持原值，全部采样帧予以保留。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrr@{}}
-\caption*{\textbf{Table 5-2. Actual repairs and numerical fallback subsets.}}\\
-\toprule\noalign{}
-Heat & Repaired & Rate (ppm) & Downward & Upward & Fallback subset \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-6B03205 & 11 & 3.63 & 8 & 3 & 0 \\
-6B03206 & 12 & 4.47 & 5 & 7 & 0 \\
-6B03270 & 13 & 4.49 & 7 & 6 & 0 \\
-6B03271 & 10 & 3.44 & 10 & 0 & 0 \\
-6C02057 & 245 & 154.44 & 184 & 61 & 107 \\
-6C02058 & 477 & 173.51 & 387 & 90 & 282 \\
-6C02059 & 65 & 20.42 & 53 & 12 & 0 \\
-6C02060 & 17 & 6.05 & 8 & 9 & 0 \\
-6C02107 & 51 & 17.08 & 22 & 29 & 4 \\
-6C02108 & 142 & 47.48 & 113 & 29 & 72 \\
-Total & 1,043 & 37.50 & 797 & 246 & 465 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-A}{附录A}的\hyperlink{tab-A-10}{表A-10}。
 
 从修复位置看，6C02057和6C02058两炉合计修复722点，占全部修复点的69.22\%。其余八炉共修复321点。异常在不同炉次中的分布并不均匀，采用局部尺度估计可使判别标准随各炉背景波动调整。
 
 从修复方式看，578点采用低秩补全估计，465点经稳定性检查后采用双向局部线性估计。两类估计分别写入对应位置，与保留观测共同构成完整光谱矩阵。保留的1129个帧级候选不作整帧删除，465个回退节点是1043点修复集内的子集，不能再次相加。
 
-图5-3展示了典型节点的处理结果。孤立尖峰在时间与波长方向均明显偏离邻域，修复后回到局部变化范围。持续谱峰则具有连贯的邻域响应，处理前后曲线重合。由此，局部异常得到修正，主要谱线和整体时间变化得到保留。
+\hyperlink{fig-5-2}{图5-2}展示了典型节点的处理结果。孤立尖峰在时间与波长方向均明显偏离邻域，修复后回到局部变化范围。持续谱峰则具有连贯的邻域响应，处理前后曲线重合。由此，局部异常得到修正，主要谱线和整体时间变化得到保留。
 
 \textbf{（2）十炉次连续三维光谱}
 
-将各炉修复矩阵代入式（5-20），在实际时间与波长范围内生成连续光谱曲面，结果如图5-6所示。各子图以波长、时间和记录强度为三个坐标轴，采用统一视角与强度色标，并保留各炉实际采集范围。
+将各炉修复矩阵代入\hyperlink{eq-5-9}{式（5-9）}，在实际时间与波长范围内生成连续光谱曲面，结果如\hyperlink{fig-5-4}{图5-4}所示。各子图以波长、时间和记录强度为三个坐标轴，采用统一视角与强度色标，并保留各炉实际采集范围。
 
 十炉光谱均由宽带背景与局部谱峰叠加而成。宽带背景随时间起伏，反映整体强度变化；局部谱峰形成脊状结构，反映主要谱线的持续分布。连续曲面同时展示了时间演化和波长特征。
 
@@ -484,21 +319,23 @@ Total & 1,043 & 37.50 & 797 & 246 & 465 \\
 
 采用精确率、召回率和F\textsubscript{1}值评价异常定位。精确率衡量识别结果的准确程度，召回率衡量污染节点的检出程度，F\textsubscript{1}值综合反映二者。采用均方根误差评价修复数值与参考记录的接近程度：
 
+\hypertarget{eq-5-11}{}
 \[
 \mathrm{RMSE}_Q=\sqrt{\frac1{|Q|}\sum_{(i,j)\in Q}(\widehat Y_{ij}-Y^{\mathrm{ref}}_{ij})^2}
-\tag{5-22}
+\tag{5-11}
 \]
 
-其中，\(Q\)为评分节点集合，\({\widehat{Y}}_{ij}\)为恢复值，\({Y^{ref}}_{ij}\)为参考记录。识别指标由全部检验案例的计数汇总计算。恢复误差先在炉内平均，再对十炉等权平均。各识别策略统一采用300步补全上限，结果见表5-3。
+其中，\(Q\)为评分节点集合，\({\widehat{Y}}_{ij}\)为恢复值，\({Y^{ref}}_{ij}\)为参考记录。识别指标由全部检验案例的计数汇总计算。恢复误差先在炉内平均，再对十炉等权平均。各识别策略统一采用300步补全上限，结果见\hyperlink{tab-5-1}{表5-1}。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-5}]{figures/publication_v4_F05_joint_validation.pdf}}
-\par\small Figure 5-5. Controlled contamination and end-to-end recovery; solver budgets are reported separately.
+\hypertarget{fig-5-3}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-3}]{figures/publication_v4_F05_joint_validation.pdf}}
+\par\small Figure 5-3. Controlled contamination and end-to-end recovery; solver budgets are reported separately.
 \end{figure}
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
-\caption*{\textbf{Table 5-3. Detection performance and introduced peaks.}}\\
+\caption*{\hypertarget{tab-5-1}{}\textbf{Table 5-1. Detection performance and introduced peaks.}}\\
 \toprule\noalign{}
 Strategy & Precision ↑ & Recall ↑ & F1 ↑ & New peaks ↓ \\
 \midrule\noalign{}
@@ -517,7 +354,7 @@ Adaptive S=6 & 0.961 & 0.517 & 0.672 & 17 \\
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
-\caption*{\textbf{Table 5-4. Recovery errors under matched contamination.}}\\
+\caption*{\hypertarget{tab-5-2}{}\textbf{Table 5-2. Recovery errors under matched contamination.}}\\
 \toprule\noalign{}
 Strategy & Polluted RMSE ↓ & Overall RMSE ↓ & Unpolluted RMSE ↓ \\
 \midrule\noalign{}
@@ -546,7 +383,7 @@ Adaptive S=6 & 3440.22 & 250.51 & 25.85 \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
-\caption*{\textbf{Table 5-5. Independent reconstruction comparisons.}}\\
+\caption*{\hypertarget{tab-5-3}{}\textbf{Table 5-3. Independent reconstruction comparisons.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Mask scenario
@@ -569,26 +406,28 @@ Wave 8 channels & 211.27 ± 76.94 & 201.29 ± 78.49 & \textbf{201.19 ± 78.16} \
 \end{longtable}
 }
 
-5\%随机缺失时，Huber秩4补全较双向线性降低RMSE约58.54\%；连续4帧缺失时二者接近，说明整段时间缺失仍受局部过程演变限制。更多遮蔽场景与稳定性图见附录A。
+5\%随机缺失时，Huber秩4补全较双向线性降低RMSE约58.54\%；连续4帧缺失时二者接近，说明整段时间缺失仍受局部过程演变限制。更多遮蔽场景与稳定性图见\hyperlink{app-A}{附录A}。
 
 连续重构采用降采样留出检验。分别增大时间采样间隔和波长通道步长，以保留节点建立连续函数，再预测留出节点的强度。留出记录不参与函数构造，误差在其实际时间与波长坐标处计算。
 
-由图5-4可见，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下均取得较小误差。波长每隔2个通道采样时，其RMSE为188.77 counts，低于PCHIP的192.12 counts和三次插值的216.23 counts。该方法兼顾误差、非负性和局部有界性，适合十炉离散光谱的连续重构。
+由\hyperlink{fig-A-4}{图A-4}可见，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下均取得较小误差。波长每隔2个通道采样时，其RMSE为188.77 counts，低于PCHIP的192.12 counts和三次插值的216.23 counts。该方法兼顾误差、非负性和局部有界性，适合十炉离散光谱的连续重构。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-6}]{figures/publication_v4_F07_ten_heat_surfaces.pdf}}
-\par\small Figure 5-6. Continuous record-scale spectral surfaces for all ten heats.
+\hypertarget{fig-5-4}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-4}]{figures/publication_v4_F07_ten_heat_surfaces.pdf}}
+\par\small Figure 5-4. Continuous record-scale spectral surfaces for all ten heats.
 \end{figure}
 
 \subsection{问题二模型的建立与求解}\label{ux95eeux9898ux4e8cux6a21ux578bux7684ux5efaux7acbux4e0eux6c42ux89e3}
 
 采用Hampel方法识别异常值，通过PCHIP重构累计氧耗及CO、CO\textsubscript{2}瞬时流量，再以Savitzky--Golay平滑微分估计氧枪流量、数值积分计算烟气累计排放量，得到十炉次六类连续工艺曲线。
 
-结合相关分析、等耗氧进度统计与多项式回归研究耗氧---排放关系，以整炉Bootstrap和留一炉次法检验。进一步通过滑动窗口互相关估计不同氧枪流量下的候选时滞。求解流程如图5-7所示。
+结合相关分析、等耗氧进度统计与多项式回归研究耗氧---排放关系，以整炉Bootstrap和留一炉次法检验。进一步通过滑动窗口互相关估计不同氧枪流量下的候选时滞。求解流程如\hyperlink{fig-5-5}{图5-5}所示。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-7}]{figures/paper_q2_workflow.pdf}}
-\par\small Figure 5-7. Process reconstruction, oxygen-progress analysis and candidate-delay validation.
+\hypertarget{fig-5-5}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-5}]{figures/paper_q2_workflow.pdf}}
+\par\small Figure 5-5. Process reconstruction, oxygen-progress analysis and candidate-delay validation.
 \end{figure}
 
 \subsubsection{工艺信号重构与连续工艺量计算}\label{ux5de5ux827aux4fe1ux53f7ux91cdux6784ux4e0eux8fdeux7eedux5de5ux827aux91cfux8ba1ux7b97}
@@ -597,60 +436,67 @@ Wave 8 channels & 211.27 ± 76.94 & 201.29 ± 78.49 & \textbf{201.19 ± 78.16} \
 
 \textbf{（1）Hampel异常判别与PCHIP连续重构}
 
-累计氧耗与烟气序列包含平台、阶跃及孤立尖峰。采用Hampel方法{[}8{]}，以局部中位数和中位绝对偏差识别偏离邻域的异常记录。对任一工艺序列 \(x_{i}\)，取以 i 为中心的9点邻域 \(N_{i}\)，计算局部中位数：
+累计氧耗与烟气序列包含平台、阶跃及孤立尖峰。采用Hampel方法\hyperlink{ref-8}{[8]}，以局部中位数和中位绝对偏差识别偏离邻域的异常记录。对任一工艺序列 \(x_{i}\)，取以 i 为中心的9点邻域 \(N_{i}\)，计算局部中位数：
 
+\hypertarget{eq-5-12}{}
 \[
 m_i=\operatorname{median}_{j\in\mathcal N_i}x_j
-\tag{5-23}
+\tag{5-12}
 \]
 
 相应的稳健尺度为
 
+\hypertarget{eq-5-13}{}
 \[
 \sigma_i=1.4826\operatorname{median}_{j\in\mathcal N_i}|x_j-m_i|
-\tag{5-24}
+\tag{5-13}
 \]
 
 当 \(\sigma_{i} > 0\) 时，异常判据为\\
+\hypertarget{eq-5-14}{}
 \[
 |x_i-m_i|>6\sigma_i\quad(\sigma_i>0)
-\tag{5-25}
+\tag{5-14}
 \]
 
-对于零尺度平台，进一步比较中心点两侧的中位数与邻域尺度，区分孤立尖峰和真实阶跃；非有限值及负值一并剔除。异常识别后，采用分段三次Hermite保形插值（PCHIP）{[}9{]}连接保留节点。
+对于零尺度平台，进一步比较中心点两侧的中位数与邻域尺度，区分孤立尖峰和真实阶跃；非有限值及负值一并剔除。异常识别后，采用分段三次Hermite保形插值（PCHIP）\hyperlink{ref-9}{[9]}连接保留节点。
 
 记相邻保留节点为 \(\tau_{k}\)、\(\tau_{k + 1}\)，区间内的连续函数表示为
 
+\hypertarget{eq-5-15}{}
 \[
 \widehat x(t)=\sum_{r=0}^3 b_{k,r}(t-\tau_k)^r,\qquad t\in[\tau_k,\tau_{k+1}]
-\tag{5-26}
+\tag{5-15}
 \]
 
 系数由节点取值及保形斜率确定，使相邻区间的函数值和一阶导数在节点处连续。PCHIP保持数据的局部单调形态，可分别描述累计氧耗的平台与增长过程，以及烟气流量的峰值与回落过程。重构值施加非负约束；观测区间端部缺少有效节点时，采用最近有效值延拓。由此得到累计氧耗连续函数 \({\widehat{O}}_{h}(t)\) 和烟气流量连续函数 \({\widehat{C}}_{g,h}(t)\)。
 
 \textbf{（2）Savitzky--Golay平滑微分与烟气排放积分}
 
-氧枪流量由累计氧耗的时间变化率估计。累计氧耗中约半数相邻记录重复，其间歇更新会使直接差分产生流量脉冲。为提取局部供氧速率，采用Savitzky--Golay方法{[}10{]}，在31点窗口内拟合三次多项式。记窗口为 \(W_{i}\)，拟合系数满足
+氧枪流量由累计氧耗的时间变化率估计。累计氧耗中约半数相邻记录重复，其间歇更新会使直接差分产生流量脉冲。为提取局部供氧速率，采用Savitzky--Golay方法\hyperlink{ref-10}{[10]}，在31点窗口内拟合三次多项式。记窗口为 \(W_{i}\)，拟合系数满足
 
+\hypertarget{eq-5-16}{}
 \[
 a^*_{h,i}=\arg\min_a\sum_{j\in W_i}\left[\widehat O_h(t_j)-\sum_{r=0}^3a_r(t_j-t_i)^r\right]^2
-\tag{5-27}
+\tag{5-16}
 \]
 
 窗口首末跨度为15 s，端部采用相邻31点拟合。多项式在 \(t_{i}\) 处的导数为一次项系数，因此氧枪流量估计为
 
+\hypertarget{eq-5-17}{}
 \[
 \widehat q_h(t_i)=\max\{0,a^*_{h,i,1}\}
-\tag{5-28}
+\tag{5-17}
 \]
 
-式（5-28）利用窗口内的整体变化估计氧枪流量，减小累计记录更新引起的局部脉冲，流量单位为 \(m^{3}/s\)。
+\hyperlink{eq-5-17}{式（5-17）}利用窗口内的整体变化估计氧枪流量，减小累计记录更新引起的局部脉冲，流量单位为 \(m^{3}/s\)。
 
 烟气累计排放量由瞬时体积流量沿时间积分得到。以记录起点的累计排放量为零，在采样节点采用复合梯形公式计算：
 
+\hypertarget{eq-5-18}{}
 \[
 \widehat E_{g,h}(t_i)=\sum_{j=1}^i\frac{\widehat C_{g,h}(t_{j-1})+\widehat C_{g,h}(t_j)}2(t_j-t_{j-1})
-\tag{5-29}
+\tag{5-18}
 \]
 
 其中，\({\widehat{E}}_{g,h}(t_{i})\) 的单位为 \(m^{3}\)。连续烟气流量非负，故累计排放量随时间非减。上述计算得到氧枪流量、累计氧耗、CO与CO\textsubscript{2}瞬时流量及其累计排放量六类工艺曲线。各曲线与光谱数据保持原始时间对应关系，用于耗氧---排放关系分析与局部候选时滞估计，并为第三问提供共同采样坐标。这里的居中清洗与平滑允许读取两侧观测，仅用于离线重构；第三问实时输入另从当前与过去的原始累计记录构造，不能直接读取这些离线平滑值。
@@ -661,25 +507,28 @@ a^*_{h,i}=\arg\min_a\sum_{j\in W_i}\left[\widehat O_h(t_j)-\sum_{r=0}^3a_r(t_j-t
 
 逐炉计算累计氧耗与四类烟气变量的Pearson和Spearman相关系数，分别衡量线性关联与单调关联。对于累计排放量，以相同末端总量构造恒定排放速率参照：
 
+\hypertarget{eq-5-19}{}
 \[
 E^{(0)}_{g,h}(t)=\widehat E_{g,h}(T_h)t/T_h
-\tag{5-30}
+\tag{5-19}
 \]
 
 式中，\(T_{h}\)为该炉末条记录时刻。该参照用于比较共同累积形成的相关程度。再对累计氧耗与累计排放量分别拟合线性时间趋势，计算两组残差的相关系数，考察线性时间进程之外的剩余关联。
 
 为分析同段变化，在不重叠的ℓ秒区间内定义累计氧耗增量：
 
+\hypertarget{eq-5-20}{}
 \[
 \Delta_\ell\widehat O_h(t)=\widehat O_h(t+\ell)-\widehat O_h(t)
-\tag{5-31}
+\tag{5-20}
 \]
 
 相应的累计排放增量为
 
+\hypertarget{eq-5-21}{}
 \[
 \Delta_\ell\widehat E_{g,h}(t)=\widehat E_{g,h}(t+\ell)-\widehat E_{g,h}(t)
-\tag{5-32}
+\tag{5-21}
 \]
 
 取ℓ=0.5、5、10、15、20 s，区间端点按时间坐标插值定位，瞬时流量采用相同区间的端点差。对10、20 s累计量增量分别移除线性时间趋势，再计算耗氧增量与排放增量的相关系数，以比较不同尺度的局部关联。
@@ -688,95 +537,63 @@ E^{(0)}_{g,h}(t)=\widehat E_{g,h}(T_h)t/T_h
 
 各炉记录时长与耗氧总量存在差异。以记录期间的耗氧增量归一化，定义第 h 炉的耗氧进度：
 
+\hypertarget{eq-5-22}{}
 \[
 p_h(t)=\frac{\widehat O_h(t)-\widehat O_h(0)}{\widehat O_h(T_h)-\widehat O_h(0)},\qquad 0\le t\le T_h
-\tag{5-33}
+\tag{5-22}
 \]
 
 其中，\(T_{h}\) 为该炉末条记录的时刻，\(p_{h}(t) \in \lbrack 0,1\rbrack\)。相同耗氧进度表示各炉已完成相同比例的记录期供氧量，从而将十炉数据置于统一的过程尺度上。
 
 将耗氧进度划分为五个等分区间，边界依次为0、0.2、0.4、0.6、0.8和1。通过累计氧耗插值确定对应时刻；内部边界出现同氧量平台时，取平台末端时刻。对第 k 进度区间，分别计算平均烟气流量：
 
+\hypertarget{eq-5-23}{}
 \[
 \overline C_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{t_{h,k}-t_{h,k-1}}
-\tag{5-34}
+\tag{5-23}
 \]
 
 以及排放耗氧体积比：
 
+\hypertarget{eq-5-24}{}
 \[
 \eta_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{\widehat O_h(t_{h,k})-\widehat O_h(t_{h,k-1})}
-\tag{5-35}
+\tag{5-24}
 \]
 
 式中，\(t_{h,k}\) 为进度区间边界时刻。两项指标分别描述区间排放强度和单位耗氧对应的排放体积。以十炉中位数汇总各进度区间特征，并采用2000次整炉Bootstrap计算95\%置信区间。
 
 在进度分区统计的基础上，以全部采样节点建立连续的耗氧---排放趋势模型。记 \(v = 1,2,3,4\) 依次对应CO瞬时流量、CO\textsubscript{2}瞬时流量、CO累计排放量和CO\textsubscript{2}累计排放量。对每类响应，分别建立线性模型：
 
+\hypertarget{eq-5-25}{}
 \[
 f_{v,1}(p)=c^{(1)}_{v,0}+c^{(1)}_{v,1}p
-\tag{5-36}
+\tag{5-25}
 \]
 
 以及二次模型：
 
+\hypertarget{eq-5-26}{}
 \[
 f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
-\tag{5-37}
+\tag{5-26}
 \]
 
 线性项描述随耗氧进度变化的总体趋势，二次项进一步刻画曲率与阶段转折。记第 h 炉第 i 个节点的响应值为 \(z_{v,h,i}\)，采用等炉次权重的最小二乘准则求解参数：
 
+\hypertarget{eq-5-27}{}
 \[
 \widehat c_v^{(d)}=\arg\min_c\sum_{h=1}^{10}\frac1{n_h}\sum_{i=0}^{n_h-1}\left[z_{v,h,i}-\sum_{r=0}^dc_rp_h(t_i)^r\right]^2,\qquad d\in\{1,2\}
-\tag{5-38}
+\tag{5-27}
 \]
 
-权重 \(\frac{1}{n_{h}}\) 使每炉在目标函数中的总权重相等，避免记录较长的炉次主导拟合。对四类响应分别求解，得到耗氧进度与烟气变量的回归关系，如图5-8所示。
+权重 \(\frac{1}{n_{h}}\) 使每炉在目标函数中的总权重相等，避免记录较长的炉次主导拟合。对四类响应分别求解，得到耗氧进度与烟气变量的回归关系，如\hyperlink{fig-B-3}{图B-3}所示。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-8}]{figures/paper_q2_progress_fits.pdf}}
-\par\small Figure 5-8. Equal-heat linear and quadratic trends on oxygen progress; descriptive fits, not physical laws.
-\end{figure}
+完整图示见\hyperlink{app-B}{附录B}的\hyperlink{fig-B-3}{图B-3}。
 
-图5-8中，赭色虚线与蓝色实线分别为等炉次权重的线性、二次拟合。二次项刻画了CO\textsubscript{2}瞬时流量的先升后降。CO累计排放曲率明显，CO\textsubscript{2}累计排放的两类拟合较接近。累计排放总量由式（5-29）确定，线性及二次模型系数见表5-6。这些拟合允许局部出现负预测，用于进度区间内的趋势描述，不替代非负流量重构与数值积分，也不用于需要读取未来总耗氧量的实时预测。
+\hyperlink{fig-B-3}{图B-3}中，赭色虚线与蓝色实线分别为等炉次权重的线性、二次拟合。二次项刻画了CO\textsubscript{2}瞬时流量的先升后降。CO累计排放曲率明显，CO\textsubscript{2}累计排放的两类拟合较接近。累计排放总量由\hyperlink{eq-5-18}{式（5-18）}确定，线性及二次模型系数见\hyperlink{tab-B-5}{表B-5}。这些拟合允许局部出现负预测，用于进度区间内的趋势描述，不替代非负流量重构与数值积分，也不用于需要读取未来总耗氧量的实时预测。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table 5-6. Equal-heat linear and quadratic coefficients.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Degree
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-c\textsubscript{0}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-c\textsubscript{1}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-c\textsubscript{2}
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-Oxygen vs CO flow & 1 & 5.324 & 49.59 & 0 \\
-Oxygen vs CO flow & 2 & -9.945 & 151.9 & -105.6 \\
-Oxygen vs CO2 flow & 1 & 13.11 & 1.12 & 0 \\
-Oxygen vs CO2 flow & 2 & 6.833 & 43.2 & -43.43 \\
-Oxygen vs CO emission & 1 & -3294 & 2.133e+04 & 0 \\
-Oxygen vs CO emission & 2 & -725.3 & 4119 & 1.776e+04 \\
-Oxygen vs CO2 emission & 1 & -214.5 & 9959 & 0 \\
-Oxygen vs CO2 emission & 2 & -566.6 & 1.232e+04 & -2435 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-B}{附录B}的\hyperlink{tab-B-5}{表B-5}。
 
 模型采用留一炉次法检验：每次用九炉数据重新估计参数，计算剩余一炉的预测误差，循环完成十炉检验。以逐炉MAE和决定系数 \(R^{2}\) 的算术平均比较线性与二次模型，评价其对跨炉排放趋势的描述能力。关联分析、进度分区统计及跨炉验证结果在5.2.4中集中分析。
 
@@ -784,34 +601,38 @@ Oxygen vs CO2 emission & 2 & -566.6 & 1.232e+04 & -2435 \\
 
 氧枪流量与烟气流量具有共同的过程趋势。时滞估计以短时变化为对象，先作一阶差分，再用21点居中滚动中位数消除差分序列的局部基线。对任一重构序列 \(x_{i}\)，定义动态分量
 
+\hypertarget{eq-5-28}{}
 \[
 z_i=x_i-x_{i-1}-\operatorname{median}_{j\in\mathcal J_i}(x_j-x_{j-1})
-\tag{5-39}
+\tag{5-28}
 \]
 
 其中，\(\mathcal{J}_{i}\) 为21点居中邻域，端部按可用节点截取，首点差分置零。分别处理氧枪流量和烟气流量，将所得动态分量记为 \(u_{h}(t_{i})\) 和 \(v_{g,h}(t_{i})\)。
 
 在第 \(k\) 个121点窗口 \(W_{k}\) 内，采用归一化局部互相关衡量两类动态分量的时间对应关系：
 
+\hypertarget{eq-5-29}{}
 \[
 \rho_{g,h,k}(\tau)=\frac{\sum_{i\in W_k}[u_h(t_i)-\overline u_{h,k}][v_{g,h}(t_i+\tau)-\overline v_{g,h,k}(\tau)]}{\sqrt{\sum_{i\in W_k}[u_h(t_i)-\overline u_{h,k}]^2\sum_{i\in W_k}[v_{g,h}(t_i+\tau)-\overline v_{g,h,k}(\tau)]^2}}
-\tag{5-40}
+\tag{5-29}
 \]
 
 其中，\({\overline{u}}_{h,k}\) 与 \({\overline{v}}_{g,h,k}(\tau)\) 分别为对应窗口的均值。归一化处理消除幅值尺度的影响，以相关峰的位置确定候选时滞：
 
+\hypertarget{eq-5-30}{}
 \[
 \widehat\tau_{g,h,k}=\arg\max_{\tau\in\{0,0.5,\ldots,60\}}\rho_{g,h,k}(\tau)
-\tag{5-41}
+\tag{5-30}
 \]
 
 采样间隔 \(\Delta t = 0.5\ s\)，故搜索范围为0---60 s，正时滞表示烟气变化晚于供氧变化。窗口首末跨度为60 s，中心每2.5 s移动一次，源窗口及全部滞后目标窗口均位于观测范围内。
 
 周期性波动可能产生多个相关峰。为评价最优位置的可区分程度，定义主峰分离度：
 
+\hypertarget{eq-5-31}{}
 \[
 \Delta\rho_{g,h,k}=\rho_{g,h,k}(\widehat\tau_{g,h,k})-\max_{\substack{\tau\in\{0,0.5,\ldots,60\}\\|\tau-\widehat\tau_{g,h,k}|\ge2.5}}\rho_{g,h,k}(\tau)
-\tag{5-42}
+\tag{5-31}
 \]
 
 筛选依据为动态强度、相关强度和峰值唯一性。源窗口与未平移烟气窗口的动态标准差均须达到各自全炉标准差的5\%。最大相关系数不低于0.35，主峰分离度不低于0.05，最优位置处于搜索区间内部。通过筛选后，以窗口中心流量标记该估计。按全部2241个候选中心的流量三分位数划分低、中、高流量层，两种气体使用相同边界。
@@ -820,53 +641,14 @@ z_i=x_i-x_{i-1}-\operatorname{median}_{j\in\mathcal J_i}(x_j-x_{j-1})
 
 \textbf{（1）十炉次六类连续工艺曲线}
 
-十炉次六类连续工艺曲线如图5-9所示。累计氧耗随供氧进程增长，两种烟气的累计排放量由各自瞬时流量积分得到。记录期间，CO累计排放量为 \(1.103 \times 10^{4}\)---\(2.487 \times 10^{4}\ m^{3}\)，CO\textsubscript{2}为 \(4.843 \times 10^{3}\)---\(1.099 \times 10^{4}\ m^{3}\)，各炉CO总量均高于CO\textsubscript{2}。
+十炉次六类连续工艺曲线如\hyperlink{fig-5-6}{图5-6}所示。累计氧耗随供氧进程增长，两种烟气的累计排放量由各自瞬时流量积分得到。记录期间，CO累计排放量为 \(1.103 \times 10^{4}\)---\(2.487 \times 10^{4}\ m^{3}\)，CO\textsubscript{2}为 \(4.843 \times 10^{3}\)---\(1.099 \times 10^{4}\ m^{3}\)，各炉CO总量均高于CO\textsubscript{2}。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption*{\textbf{Table 5-7. Heat sizes, oxygen increments and total gas emissions.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Frames
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Duration (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Oxygen (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-CO (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-CO\textsubscript{2} (m\textsuperscript{3})
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-6B03205 & 1479 & 739 & 3391 & 2.487e+04 & 9350 \\
-6B03206 & 1311 & 655 & 3319 & 1.698e+04 & 9634 \\
-6B03270 & 1413 & 706 & 3329 & 2.339e+04 & 1.003e+04 \\
-6B03271 & 1420 & 709.5 & 3425 & 1.861e+04 & 1.054e+04 \\
-6C02057 & 775 & 387 & 3537 & 1.103e+04 & 4843 \\
-6C02058 & 1343 & 671 & 3339 & 2.044e+04 & 8385 \\
-6C02059 & 1555 & 777 & 3601 & 2.024e+04 & 9858 \\
-6C02060 & 1373 & 686 & 3307 & 2.137e+04 & 9035 \\
-6C02107 & 1459 & 729 & 3405 & 2.141e+04 & 1.099e+04 \\
-6C02108 & 1461 & 730 & 3488 & 1.93e+04 & 1.035e+04 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-B}{附录B}的\hyperlink{tab-B-6}{表B-6}。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-9}]{figures/final_ten_heats_six_process_curves.pdf}}
-\par\small Figure 5-9. Six reconstructed process curves for all ten heats.
+\hypertarget{fig-5-6}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-6}]{figures/final_ten_heats_six_process_curves.pdf}}
+\par\small Figure 5-6. Six reconstructed process curves for all ten heats.
 \end{figure}
 
 CO\textsubscript{2}在供氧初期迅速升高，随后回落；CO主要在较晚阶段增长，中后期保持较高流量。累计排放曲线的斜率随瞬时流量变化，反映炉次间的排放差异。
@@ -875,7 +657,7 @@ CO\textsubscript{2}在供氧初期迅速升高，随后回落；CO主要在较�
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\textbf{Table 5-8. Short-pulse preservation and spurious flow fluctuations.}}\\
+\caption*{\hypertarget{tab-5-4}{}\textbf{Table 5-4. Short-pulse preservation and spurious flow fluctuations.}}\\
 \toprule\noalign{}
 Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
 \midrule\noalign{}
@@ -901,7 +683,7 @@ Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption*{\textbf{Table 5-9. Correlations and constant-emission controls.}}\\
+\caption*{\hypertarget{tab-5-5}{}\textbf{Table 5-5. Correlations and constant-emission controls.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -925,102 +707,27 @@ Oxygen vs CO2 emission & 0.992--0.999 & 1.000--1.000 & 0.997--1.000 \\
 \end{longtable}
 }
 
-CO瞬时流量与累计氧耗的Pearson系数为0.537---0.930，CO\textsubscript{2}为−0.199---0.249。五个等耗氧区间中，CO平均流量在第三区间升至高位，CO\textsubscript{2}在第二区间达到峰值后回落，与图5-8的趋势一致。
+CO瞬时流量与累计氧耗的Pearson系数为0.537---0.930，CO\textsubscript{2}为−0.199---0.249。五个等耗氧区间中，CO平均流量在第三区间升至高位，CO\textsubscript{2}在第二区间达到峰值后回落，与\hyperlink{fig-B-3}{图B-3}的趋势一致。
 
 五个阶段的统计量及不确定性如下。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table 5-10. Gas flow by oxygen-progress stage.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Oxygen stage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Median flow (m\textsuperscript{3}/s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-95\% heat-bootstrap interval
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Emission / oxygen (m\textsuperscript{3}/m\textsuperscript{3})
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-CO & 1 & 2.105 & {[}1.516, 2.928{]} & 0.5679 \\
-CO & 2 & 21.7 & {[}16.726, 27.044{]} & 4.292 \\
-CO & 3 & 42.61 & {[}40.889, 47.041{]} & 8.446 \\
-CO & 4 & 43.33 & {[}39.721, 45.517{]} & 8.361 \\
-CO & 5 & 42.86 & {[}37.973, 44.977{]} & 8.19 \\
-CO2 & 1 & 9.503 & {[}8.771, 10.255{]} & 2.249 \\
-CO2 & 2 & 19.58 & {[}17.862, 21.568{]} & 3.908 \\
-CO2 & 3 & 15.11 & {[}13.225, 15.929{]} & 3.034 \\
-CO2 & 4 & 13.96 & {[}12.844, 15.079{]} & 2.709 \\
-CO2 & 5 & 12.2 & {[}9.923, 13.660{]} & 2.359 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-B}{附录B}的\hyperlink{tab-B-7}{表B-7}。
 
 2000次整炉Bootstrap得到五个区间平均流量的炉间中位数及95\%区间。按第一至第五区间排列，CO为2.11（1.52---2.93）、21.70（16.73---27.04）、42.61（40.89---47.04）、43.33（39.72---45.52）、42.86（37.97---44.98）m\textsuperscript{3}/s。
 
 CO\textsubscript{2}相应为9.50（8.77---10.26）、19.58（17.86---21.57）、15.11（13.23---15.93）、13.96（12.84---15.08）、12.20（9.92---13.66）m\textsuperscript{3}/s，括号内为95\%区间。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-10}]{figures/final_oxygen_trend_diagnostics.pdf}}
-\par\small Figure 5-10. Original, detrended and multiscale increment correlations.
-\end{figure}
+完整图示见\hyperlink{app-B}{附录B}的\hyperlink{fig-B-4}{图B-4}。
 
-累计氧耗与CO、CO\textsubscript{2}累计排放的Pearson系数分别为0.958---0.985、0.992---0.999；末端总量相同的恒定排放参照也达到0.997---1.000，说明共同累积可形成高度相关。图5-10(a)中，去除线性时间趋势后，两种气体的相关系数炉间中位数分别由0.973、0.996降至0.354、0.340，炉间差异增大。
+累计氧耗与CO、CO\textsubscript{2}累计排放的Pearson系数分别为0.958---0.985、0.992---0.999；末端总量相同的恒定排放参照也达到0.997---1.000，说明共同累积可形成高度相关。\hyperlink{fig-B-4}{图B-4}(a)中，去除线性时间趋势后，两种气体的相关系数炉间中位数分别由0.973、0.996降至0.354、0.340，炉间差异增大。
 
-图5-10(b)中，10、20 s去趋势增量相关的炉间中位数分别为CO 0.177、0.179，CO\textsubscript{2} 0.565、0.644；两个尺度均有9炉的CO\textsubscript{2}系数高于CO。CO更突出全程耗氧进度特征，CO\textsubscript{2}在10---20 s尺度上具有更强的同段增量关联。圆点表示各炉系数，细线连接同一炉次，粗横线表示十炉中位数。
+\hyperlink{fig-B-4}{图B-4}(b)中，10、20 s去趋势增量相关的炉间中位数分别为CO 0.177、0.179，CO\textsubscript{2} 0.565、0.644；两个尺度均有9炉的CO\textsubscript{2}系数高于CO。CO更突出全程耗氧进度特征，CO\textsubscript{2}在10---20 s尺度上具有更强的同段增量关联。圆点表示各炉系数，细线连接同一炉次，粗横线表示十炉中位数。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table 5-11. Trend fits and leave-one-heat-out validation.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Degree
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-LOHO mean MAE
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-LOHO mean R\textsuperscript{2}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Heats with R\textsuperscript{2} \textgreater{} 0
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-Oxygen vs CO flow & 1 & 8.923 & 0.5956 & 10 \\
-Oxygen vs CO flow & 2 & 6.204 & 0.7915 & 10 \\
-Oxygen vs CO2 flow & 1 & 4.212 & -0.04367 & 2 \\
-Oxygen vs CO2 flow & 2 & 3.726 & 0.3087 & 9 \\
-Oxygen vs CO emission & 1 & 2043 & 0.7664 & 9 \\
-Oxygen vs CO emission & 2 & 1424 & 0.8076 & 9 \\
-Oxygen vs CO2 emission & 1 & 769.1 & 0.5675 & 9 \\
-Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-B}{附录B}的\hyperlink{tab-B-8}{表B-8}。
 
 \textbf{（3）不同氧枪流量下的候选时滞与检验}
 
-十炉共有2241个候选中心，CO和CO\textsubscript{2}分别有13、11个窗口通过筛选，比例为0.58\%、0.49\%。低、中、高流量区间分别为{[}1.988, 4.652)、{[}4.652, 5.199)、{[}5.199, 15.090{]} m\textsuperscript{3}/s，各含747个候选中心。通过筛选的窗口分布如图5-11所示；逐层的覆盖炉数与范围同时列出。
+十炉共有2241个候选中心，CO和CO\textsubscript{2}分别有13、11个窗口通过筛选，比例为0.58\%、0.49\%。低、中、高流量区间分别为{[}1.988, 4.652)、{[}4.652, 5.199)、{[}5.199, 15.090{]} m\textsuperscript{3}/s，各含747个候选中心。通过筛选的窗口分布如\hyperlink{fig-5-7}{图5-7}所示；逐层的覆盖炉数与范围同时列出。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
@@ -1031,7 +738,7 @@ Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
   >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
-\caption*{\textbf{Table 5-12. Candidate gas-response delays by oxygen-flow stratum.}}\\
+\caption*{\hypertarget{tab-5-6}{}\textbf{Table 5-6. Candidate gas-response delays by oxygen-flow stratum.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Stratum
@@ -1064,8 +771,9 @@ High & {[}5.199, 15.090{]} & CO2 & 36.5 & 7.5--36.5 & 5 & 1 \\
 }
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-11}]{figures/paper_q2_delay_strata.pdf}}
-\par\small Figure 5-11. Accepted candidate delays by oxygen-flow stratum; overlapping windows are not independent events.
+\hypertarget{fig-5-7}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-7}]{figures/paper_q2_delay_strata.pdf}}
+\par\small Figure 5-7. Accepted candidate delays by oxygen-flow stratum; overlapping windows are not independent events.
 \end{figure}
 
 CO在三个流量层的候选时滞中位数依次为27.5、7.5、40.0 s，CO\textsubscript{2}为7.5、15.0、36.5 s。CO呈先减后增，CO\textsubscript{2}呈增加趋势，均未形成一致的递减关系。图中高流量层的候选全部来自6C02057，流量分层与炉次差异相互混合。进一步按供氧变化候选前后各60 s内无其他候选的标准复核，959个共享候选中满足隔离条件的数量为0，尚不能形成独立事件的时滞标定。
@@ -1082,19 +790,17 @@ CO在三个流量层的候选时滞中位数依次为27.5、7.5、40.0 s，CO\te
 
 记第 \(h\) 炉在波段 \(B\) 内的平均光强为 \({\overline{S}}_{h,B}(t)\)。该值由波长方向的梯形积分除以波段宽度得到。记气体 \(g\) 的观测体积流量为 \(C_{g,h}^{obs}(t)\)，其中 \(g \in \{ CO,{CO}_{2}\}\)，单位为 \(m^{3}/s\)。定义时移相关系数：
 
+\hypertarget{eq-5-32}{}
 \[
 \rho_{h,g,B}(\tau)=\operatorname{corr}_{t\in\mathcal T_h(\tau)}\left[\overline S_{h,B}(t),C^{\mathrm{obs}}_{g,h}(t+\tau)\right]
-\tag{5-43}
+\tag{5-32}
 \]
 
 其中，\(\mathcal{T}_{h}(\tau)\) 为偏移后两序列的共同观测时刻。搜索范围为−120---120 s，步长为1 s。每次计算均使用重叠样本，并重新估计均值与标准差。正偏移表示当前光谱与后续烟气观测的对应关系。
 
-分别计算原始序列和线性去趋势序列的相关系数。原值相关反映整体变化联系，去趋势相关用于考察线性时间趋势之外的关联。图5-12展示七个波段在零偏移下的结果。各项指标先逐炉计算，再以十炉中位数汇总。
+分别计算原始序列和线性去趋势序列的相关系数。原值相关反映整体变化联系，去趋势相关用于考察线性时间趋势之外的关联。\hyperlink{fig-C-3}{图C-3}展示七个波段在零偏移下的结果。各项指标先逐炉计算，再以十炉中位数汇总。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-12}]{figures/paper_q3_band_association.pdf}}
-\par\small Figure 5-12. Zero-lag optical/gas associations; heat-median raw and detrended correlations.
-\end{figure}
+完整图示见\hyperlink{app-C}{附录C}的\hyperlink{fig-C-3}{图C-3}。
 
 圆点、方点分别表示原值与线性去趋势后的相关中位数，灰线连接同一波段的两项统计量。
 
@@ -1116,90 +822,92 @@ CO\textsubscript{2}的关联特征有所不同。在650---750、850---950 nm，�
 
 光谱的整体亮度与相对谱形分别计算。记 \(S_{h}(t,\lambda)\) 为第 \(h\) 炉时刻 \(t\) 的光强，定义全谱平均亮度：
 
+\hypertarget{eq-5-33}{}
 \[
 A_h(t)=\frac1{\lambda_{\max}-\lambda_{\min}}\int_{\lambda_{\min}}^{\lambda_{\max}}S_h(t,\lambda)\,\mathrm d\lambda
-\tag{5-44}
+\tag{5-33}
 \]
 
 对第 \(b\) 个波段 \(I_{b}\)，定义相对谱形分量：
 
+\hypertarget{eq-5-34}{}
 \[
 s_{h,b}(t)=\frac{|I_b|^{-1}\int_{I_b}S_h(t,\lambda)\,\mathrm d\lambda}{\max\{A_h(t),1\}},\qquad b=1,\ldots,64
-\tag{5-45}
+\tag{5-34}
 \]
 
 积分均按波长坐标采用梯形公式计算。分母下限为1 count，用于稳定低亮度帧的归一化。将64个谱形分量与 \(A_{h}(t)\)、\(\log\lbrack 1 + A_{h}(t)\rbrack\) 拼接，得到66维单帧向量 \(\mathbf{\varphi}_{h}(t)\)。相对谱形描述不同波段的强度分布，两个亮度分量保留辐射水平及其对数尺度。
 
 为提取近期变化，在截至 \(t\) 的 \(L\) 帧窗口内，逐维计算均值、标准差和时间变化率。历史统计向量为
 
+\hypertarget{eq-5-35}{}
 \[
 z_{h,L}(t)=[\phi_h(t),\overline\phi_{h,L}(t),\sigma_{h,L}(t),\dot\phi_{h,L}(t)]\in\mathbb R^{264}
-\tag{5-46}
+\tag{5-35}
 \]
 
 其中，标准差按窗口内总体二阶矩计算；变化率为各维特征对采样时间作最小二乘直线拟合所得的斜率。取 \(L = 5\) 和 \(L = 20\) 时，窗口首末跨度分别为2 s和9.5 s。当前值、窗口均值、标准差与变化率，分别描述即时状态、近期水平、波动幅度和变化方向。
 
 历史信息采用两种编码。回归与树模型接收264维历史统计，单向GRU接收20帧66维特征。GRU输入按训练折标准化并截断到{[}−10,10{]}，按时间顺序更新32维隐藏状态，每个窗口从零初态开始。末状态依次经过32维GELU隐藏层和线性输出层，得到两种气体在三个跨度下的六项输出。由此比较历史统计与序列递推的预测效果。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-13}]{figures/paper_q3_history_features.pdf}}
-\par\small Figure 5-13. Single-frame optical features and causal history encodings.
-\end{figure}
+完整图示见\hyperlink{app-C}{附录C}的\hyperlink{fig-C-4}{图C-4}。
 
 单帧特征包含64个相对波段与两个亮度分量；历史统计形成264维输入，20帧有序特征构成GRU序列输入。
 
-另构造频域表征作为对照。在单帧归一化光谱上沿波长方向计算FFT，取前32个非直流幅值，并加入对数亮度。所得33维向量输入MLP，用于考察光谱整体形状的预测作用{[}11{]}。传统候选还包括训练内PCA/PLS、CNN与因果TCN；TCN按历史方向卷积{[}12{]}。完整有限候选、维数及配置列于附录C，候选比较不使用外层测试标签。
+另构造频域表征作为对照。在单帧归一化光谱上沿波长方向计算FFT，取前32个非直流幅值，并加入对数亮度。所得33维向量输入MLP，用于考察光谱整体形状的预测作用\hyperlink{ref-11}{[11]}。传统候选还包括训练内PCA/PLS、CNN与因果TCN；TCN按历史方向卷积\hyperlink{ref-12}{[12]}。完整有限候选、维数及配置列于\hyperlink{app-C}{附录C}，候选比较不使用外层测试标签。
 
 \textbf{（2）光谱与工艺信息融合}
 
 光谱表征火焰状态，累计氧耗表征供氧进程。这里采用原始光谱逐帧特征；第一问双侧离线补全仅用于重构与对照。以第二问接口中的原始累计氧耗 \(O_{h}^{obs}(t)\) 构造实时工艺输入。取固定尺度 \(u = \frac{t}{600}\)、\(v = \frac{O_{h}^{obs}(t)}{3500}\)，其中600 s和3500 m\textsuperscript{3}分别为时间、体积的尺度常数。再计算2 s与10 s左侧平均供氧流量：
 
+\hypertarget{eq-5-36}{}
 \[
 q^\leftarrow_{h,a}(t)=\begin{cases}\dfrac{\max\{O_h^{\mathrm{obs}}(t)-O_h^{\mathrm{obs}}(t_a),0\}}{t-t_a},&t>0,\\0,&t=0,\end{cases}\quad t_a=\max(0,t-a),\quad a\in\{2,10\}\ \mathrm s
-\tag{5-47}
+\tag{5-36}
 \]
 
 其中，\(t_{a} = \max(0,t - a)\)，\(a\) 取2 s或10 s，首帧流量取零。由时间多项式、累计氧耗及供氧流量组成七维工艺向量：
 
+\hypertarget{eq-5-37}{}
 \[
 \mathbf p_h(t)=[u,u^2,u^3,v,v^2,q^\leftarrow_{h,10}(t)/10,q^\leftarrow_{h,2}(t)/10]^{\mathsf T}
-\tag{5-48}
+\tag{5-37}
 \]
 
 两项流量均以10 m\textsuperscript{3}/s为尺度。时间与氧耗项描述过程位置，左侧差分描述近期供氧变化。前五项另构成五维工艺对照，用于检验流量差分的作用。各项特征均可由当前及过去记录直接计算。
 
 将 \(\mathbf{p}_{h}(t)\) 与单帧光谱向量拼接，得到73维当前融合输入；与 \(\mathbf{z}_{h,20}(t)\) 拼接，得到271维历史融合输入。纯工艺预测器使用 \(\mathbf{p}_{h}(t)\)，纯光谱预测器使用相应光谱表征。预测跨度记为 \(\tau_{p} \in \{ 0,15,30\}\ s\)，监督目标取原始烟气观测 \(C_{g,h}^{obs}(t + \tau _{p})\)。
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-14}]{figures/paper_q3_fusion_features.pdf}}
-\par\small Figure 5-14. Causal process and optical features for candidate predictors.
-\end{figure}
+完整图示见\hyperlink{app-C}{附录C}的\hyperlink{fig-C-5}{图C-5}。
 
 当前融合与历史融合分别形成73维、271维输入，框内模型作为候选分别训练和比较。
 
 模型训练前，按各训练炉等权计算输入和目标的均值、标准差，并作标准化。用 \({\widetilde{\mathbf{x}}}_{h}(t)\) 表示标准化输入，预测结果统一写为
 
+\hypertarget{eq-5-38}{}
 \[
 \widehat C^{(\tau_p)}_{g,h}(t+\tau_p)=\max\{0,\mu_{g,\tau_p}+\sigma_{g,\tau_p}F_{g,\tau_p}(\widetilde{\mathbf x}_h(t))\}
-\tag{5-49}
+\tag{5-38}
 \]
 
 其中，\(\mu_{g,\tau _{p}}\) 与 \(\sigma_{g,\tau _{p}}\) 为对应训练目标的均值和标准差，\(F_{g,\tau _{p}}\) 为标准化尺度下的预测映射。输出还原为m\textsuperscript{3}/s，并施加非负约束。神经网络联合计算六项输出，后续按气体和预测跨度分别评价、选择。
 
 采用Ridge回归建立正则化线性映射。设训练炉集合为 \(\mathcal{H}\)，共 \(K\) 炉，第 \(h\) 炉含 \(m_{h}\) 个有效样本。对固定气体和预测跨度，参数满足
 
+\hypertarget{eq-5-39}{}
 \[
 \widehat\beta=\arg\min_\beta\left\{\sum_{h\in\mathcal H}\frac1{Km_h}\sum_i[\widetilde C^{\mathrm{obs}}_{g,h}(t_i+\tau_p)-\beta^{\mathsf T}\widetilde{\mathbf x}_h(t_i)]^2+\alpha\|\beta\|_2^2\right\}
-\tag{5-50}
+\tag{5-39}
 \]
 
 每炉样本权重之和均为 \(\frac{1}{K}\)，使记录长度不同的炉次具有相同训练权重。正则项约束相关特征的回归系数，取 \(\alpha \in \{ 0.001,0.1,10\}\)。标准化变量已按训练炉加权中心化，截距为零，参数由 \((X^{\mathsf T}WX+\alpha I)\widehat\beta=X^{\mathsf T}W\widetilde C\) 求解。特征与目标的均值、方差和PCA/PLS投影都必须在对应训练折重估。
 
 进一步采用提升树学习光谱与工艺变量的非线性交互。其预测映射为
 
+\hypertarget{eq-5-40}{}
 \[
 F_{g,\tau_p}(\widetilde{\mathbf x})=F_{0,g,\tau_p}+\nu\sum_{r=1}^M T_{r,g,\tau_p}(\widetilde{\mathbf x})
-\tag{5-51}
+\tag{5-40}
 \]
 
 其中，\(T_{r}\) 为第 \(r\) 棵回归树，\(\nu\) 为学习率。各轮在当前模型上优化平方损失，逐步修正预测偏差。XGBoost融合预测器采用140棵树，树深度为3，学习率为0.05，L2正则参数为10。
@@ -1212,22 +920,24 @@ ExtraTrees接收271维历史融合输入，对120棵随机化回归树的输出�
 
 \subsubsection{基于工况加权的跨炉次模型组合}\label{ux57faux4e8eux5de5ux51b5ux52a0ux6743ux7684ux8de8ux7089ux6b21ux6a21ux578bux7ec4ux5408}
 
-不同炉次的光谱分布和供氧过程存在差异。联合训练可提取共同关系，单炉模型则保留局部工况特征。为利用两类信息，借鉴多专家及批次局部建模思想{[}13--14{]}，建立全局模型、单炉专家和分组模型，并通过整炉验证确定组合策略。以下固定气体 \(g\) 和预测跨度 \(\tau_{p}\)，省略相应下标。
+不同炉次的光谱分布和供氧过程存在差异。联合训练可提取共同关系，单炉模型则保留局部工况特征。为利用两类信息，借鉴多专家及批次局部建模思想\hyperlink{ref-13}{[13–14]}，建立全局模型、单炉专家和分组模型，并通过整炉验证确定组合策略。以下固定气体 \(g\) 和预测跨度 \(\tau_{p}\)，省略相应下标。
 
 \textbf{（1）单炉专家与全局模型}
 
 设训练炉集合为 \(\mathcal{H}\)，共 \(K\) 炉。全局模型 \(G\) 由多炉联合训练，并在已有候选池内选择。单炉专家 \(f_{m}\) 使用第 \(m\) 炉的数据拟合，其加权输出为
 
+\hypertarget{eq-5-41}{}
 \[
 \widehat C^{Ew}(t+\tau_p)=\sum_{m\in\mathcal H}w_m(t)f_m(\mathbf x(t)),\quad w_m(t)\ge0,\quad\sum_mw_m(t)=1
-\tag{5-52}
+\tag{5-41}
 \]
 
 权重非负且总和为1。为评价专家的跨炉适用性，将其用于其余训练炉，定义标准化迁移误差：
 
+\hypertarget{eq-5-42}{}
 \[
 \varepsilon_m=\frac1{K-1}\sum_{v\in\mathcal H\setminus\{m\}}\frac{\mathrm{RMSE}(f_m;v)}{\sigma_{\mathcal H}}
-\tag{5-53}
+\tag{5-42}
 \]
 
 其中，\(\sigma_{\mathcal{H}}\) 为该训练集合中对应烟气目标的标准差。\(\varepsilon_{m}\) 越小，专家对其他炉次的预测越可靠。对Ridge、ExtraTrees和LightGBM分别计算该指标，选取专家平均迁移误差最小的家族。同一目标的各单炉专家采用该家族。联合训练的家族另按整炉交叉验证误差确定。
@@ -1236,16 +946,18 @@ ExtraTrees接收271维历史融合输入，对120棵随机化回归树的输出�
 
 专家权重同时考虑迁移误差和当前工况。纯光谱场景以66维单帧特征表示状态，融合场景使用73维当前融合特征。按训练炉等权标准化后，记当前状态为 \(\mathbf{s}(t)\)。将每个训练炉按时间顺序近似等分为三个连续片段，取各片段状态均值作为锚点 \(\mathbf{b}_{mr}\)，定义
 
+\hypertarget{eq-5-43}{}
 \[
 D_m(t)=\min_{r\in\{1,2,3\}}\|\mathbf s(t)-\mathbf b_{mr}\|_2^2/d
-\tag{5-54}
+\tag{5-43}
 \]
 
 其中，\(d\) 为状态维数。该距离衡量当前状态与专家训练工况的接近程度。将其与迁移误差共同转化为权重：
 
+\hypertarget{eq-5-44}{}
 \[
 w_m(t)=\frac{\exp[-(D_m(t)+\varepsilon_m)/\theta]}{\sum_{k\in\mathcal H}\exp[-(D_k(t)+\varepsilon_k)/\theta]}
-\tag{5-55}
+\tag{5-44}
 \]
 
 温度参数 \(\theta\) 取0.3、1、3。较小温度使权重集中于少数专家，较大温度使分配趋于平缓。另设置等权、仅误差加权和仅距离加权作为对照；平滑候选以0.2和0.8分别加权当前权重与前一时刻权重。
@@ -1254,41 +966,46 @@ w_m(t)=\frac{\exp[-(D_m(t)+\varepsilon_m)/\theta]}{\sum_{k\in\mathcal H}\exp[-(D
 
 进一步构建全局---局部协同预测：
 
+\hypertarget{eq-5-45}{}
 \[
 \widehat C^B(t+\tau_p)=[1-\rho(t)]G_c(\mathbf x(t))+\rho(t)\widehat C^{Ew}_{\theta=1}(t+\tau_p)
-\tag{5-56}
+\tag{5-45}
 \]
 
 该分支的全局模型 \(G_{c}\) 在Ridge、ExtraTrees和LightGBM内选择，局部比例取0.25、0.5或1。以训练炉样本到其他炉次锚点的最小距离，计算炉次等权的99\%分位数。当前最小距离超过该阈值时，令 \(\rho(t) = 0\)，由全局模型输出；其余时刻使用设定的局部比例。
 
 算法层面采用非负约束Stacking。先按整炉交叉拟合得到三类算法的预测 \(P_{vri}\)，再求组合系数：
 
+\hypertarget{eq-5-46}{}
 \[
 \widehat{\mathbf a}=\arg\min_{\substack{a_r\ge0\\\sum_{r=1}^3a_r=1}}\sum_{v\in\mathcal H}\frac1{Km_v}\sum_i\left[\frac{C^{\mathrm{obs}}_{g,v}(t_i+\tau_p)-\sum_{r=1}^3a_rP_{vri}}{\sigma_{\mathcal H}}\right]^2
-\tag{5-57}
+\tag{5-46}
 \]
 
-其中，\(\Delta_{3}\) 为非负且分量和为1的三维权重集合，\(m_{v}\) 为第 \(v\) 炉的样本数。该约束最小二乘问题采用SLSQP求解。预测列分别取各算法的全局输出或单炉专家均值，形成两类Stacking候选。式(5-57)外层验证炉为v，目标与预测列均采用同一v下标。组合的加权RMSE较最佳单算法降低超过1\%时启用，否则使用该分支的兼容全局预测。
+其中，\(\Delta_{3}\) 为非负且分量和为1的三维权重集合，\(m_{v}\) 为第 \(v\) 炉的样本数。该约束最小二乘问题采用SLSQP求解。预测列分别取各算法的全局输出或单炉专家均值，形成两类Stacking候选。\hyperlink{eq-5-46}{式(5-46)}外层验证炉为v，目标与预测列均采用同一v下标。组合的加权RMSE较最佳单算法降低超过1\%时启用，否则使用该分支的兼容全局预测。
 
 \textbf{（3）训练内选择与组合求解}
 
 采用嵌套留一炉次法求解。外层留出第 \(h_{0}\) 炉，其余九炉构成 \(\mathcal{H}_{- h_{0}}\)。内层轮换使用八炉训练、一炉验证。对候选策略 \(a\)，以逐炉标准化误差的均值评分：
 
+\hypertarget{eq-5-47}{}
 \[
 J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathcal H_{-h_0}\setminus\{v\})}{\sigma_{\mathcal H_{-h_0}\setminus\{v\}}}
-\tag{5-58}
+\tag{5-47}
 \]
 
 每个内层训练集合均重新计算标准化参数、专家误差、工况锚点和组合权重。按 \(J\) 分别确定全局候选 \(G\) 与组合候选 \(E\)。组合候选池包括专家加权、分组、全局协同、算法组合及其兼容全局模型。其中G是在全部既定全局候选池内选择的global\_best；Global Fusion只在融合子池内选择，是另一个报告策略。E是融合上下文内选候选，其候选池也含兼容全局项，故E并不必然执行专家加权。最终预测为
 
+\hypertarget{eq-5-48}{}
 \[
 \widehat C^{\mathrm{Final}}(t+\tau_p)=\begin{cases}\widehat C^E(t+\tau_p),&J_{h_0}(E)<J_{h_0}(G),\\\widehat C^G(t+\tau_p),&J_{h_0}(E)\ge J_{h_0}(G).\end{cases}
-\tag{5-59}
+\tag{5-48}
 \]
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-15}]{figures/paper_q3_workflow.pdf}}
-\par\small Figure 5-15. Nested heat-wise selection of G or E and refitting before held-out prediction. E may itself be global.
+\hypertarget{fig-5-8}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-8}]{figures/paper_q3_workflow.pdf}}
+\par\small Figure 5-8. Nested heat-wise selection of G or E and refitting before held-out prediction. E may itself be global.
 \end{figure}
 
 训练炉内完成候选比较和策略选择，重建模型后对外层留出炉预测。
@@ -1301,27 +1018,25 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 
 采用留一炉次法检验模型。每次选取九炉进行模型选择与训练，预测剩余一炉。十炉依次作为测试炉，评价指标按炉次等权平均。
 
-十炉CO、CO\textsubscript{2}的预测曲线分别如图5-16、图5-17所示。CO预测曲线能够反映流量的上升和平台变化，CO\textsubscript{2}预测曲线能够跟踪主要阶段变化。零提前量下，两种气体的平均RMSE分别为6.5995、2.3240 m\textsuperscript{3}/s，平均MAE分别为5.022、1.910 m\textsuperscript{3}/s，平均R\textsuperscript{2}分别为0.832、0.507。与时间趋势模型相比，平均RMSE分别降低22.85\%、39.10\%。这两个数是十炉RMSE均值之比；先逐炉计算相对改善再平均，得到20.31\%、41.15\%。两种汇总口径不同，后文跨度对照使用逐炉配对均值。
+十炉CO、CO\textsubscript{2}的预测曲线分别如\hyperlink{fig-5-9}{图5-9}、\hyperlink{fig-C-6}{图C-6}所示。CO预测曲线能够反映流量的上升和平台变化，CO\textsubscript{2}预测曲线能够跟踪主要阶段变化。零提前量下，两种气体的平均RMSE分别为6.5995、2.3240 m\textsuperscript{3}/s，平均MAE分别为5.022、1.910 m\textsuperscript{3}/s，平均R\textsuperscript{2}分别为0.832、0.507。与时间趋势模型相比，平均RMSE分别降低22.85\%、39.10\%。这两个数是十炉RMSE均值之比；先逐炉计算相对改善再平均，得到20.31\%、41.15\%。两种汇总口径不同，后文跨度对照使用逐炉配对均值。
 
 \begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-16}]{figures/phase8_03_all_heat_co.pdf}}
-\par\small Figure 5-16. Unsmoothened zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy.
+\hypertarget{fig-5-9}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-9}]{figures/phase8_03_all_heat_co.pdf}}
+\par\small Figure 5-9. Unsmoothened zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy.
 \end{figure}
 
-\begin{figure}[!htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-17}]{figures/phase8_04_all_heat_co2.pdf}}
-\par\small Figure 5-17. Unsmoothened zero-lead CO2 predictions under the same common-support protocol.
-\end{figure}
+完整图示见\hyperlink{app-C}{附录C}的\hyperlink{fig-C-6}{图C-6}。
 
 不同炉次的预测精度有所差异。6C02059的两种气体RMSE分别为3.8171、0.9982 m\textsuperscript{3}/s，预测曲线与实测曲线较为接近。6B03205的CO预测在高平台处偏低。6C02057存在阶段性偏差，两种气体的RMSE分别为11.3304、4.8510 m\textsuperscript{3}/s，为十炉最高。结合曲线可见，模型能够描述主要变化趋势，高平台和阶段转折处的偏差较为突出。
 
 \textbf{（2）模型对比与关键机制检验}
 
-各预测策略在相同评价范围内的十炉平均RMSE见表5-13。
+各预测策略在相同评价范围内的十炉平均RMSE见\hyperlink{tab-5-7}{表5-7}。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\textbf{Table 5-13. Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
+\caption*{\hypertarget{tab-5-7}{}\textbf{Table 5-7. Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -1340,76 +1055,29 @@ Final training-selected policy & 6.5995 & 2.3240 \\
 \end{longtable}
 }
 
-由表5-13可知，工艺与融合策略的误差均低于纯光谱策略。CO的最低RMSE为6.3478 m\textsuperscript{3}/s，由候选E获得；CO\textsubscript{2}的最低RMSE为2.2247 m\textsuperscript{3}/s，由融合策略获得。两种气体的最佳策略不同，表明不同策略的外层泛化表现存在气体差异。Final执行预先锁定的G/E训练内决策，不能读取外层误差后改选表中最优项。全部60项决策中55项选G、5项选E；零跨度下18/20项选G，另外两项为25\%局部协同。Final在本次外层测试中未优于全部比较策略，这一结果应与模型定义一起报告。
+由\hyperlink{tab-5-7}{表5-7}可知，工艺与融合策略的误差均低于纯光谱策略。CO的最低RMSE为6.3478 m\textsuperscript{3}/s，由候选E获得；CO\textsubscript{2}的最低RMSE为2.2247 m\textsuperscript{3}/s，由融合策略获得。两种气体的最佳策略不同，表明不同策略的外层泛化表现存在气体差异。Final执行预先锁定的G/E训练内决策，不能读取外层误差后改选表中最优项。全部60项决策中55项选G、5项选E；零跨度下18/20项选G，另外两项为25\%局部协同。Final在本次外层测试中未优于全部比较策略，这一结果应与模型定义一起报告。
 
 为检验历史信息的作用，在固定模型下比较单帧输入与历史输入。加入光谱历史后，CO的RMSE由12.9164降至11.0436 m\textsuperscript{3}/s，CO\textsubscript{2}由4.3350降至4.0089 m\textsuperscript{3}/s，降幅分别为14.5\%、7.5\%。历史信息能够补充光谱的变化趋势，提高预测精度。
 
 固定家族的输入消融结果如下。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\textbf{Table 5-14. Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
-\toprule\noalign{}
-Configuration & CO & CO\textsubscript{2} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-Optical model without history & 12.9164 & 4.3350 \\
-Optical model with history & 11.0436 & 4.0089 \\
-Process LightGBM with differences & 6.2150 & 2.1097 \\
-Process LightGBM without differences & 5.7717 & 1.9575 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-C}{附录C}的\hyperlink{tab-C-4}{表C-4}。
 
-工艺特征消融采用固定LightGBM。删除氧耗差分后，CO、CO\textsubscript{2}的RMSE分别由6.2150、2.1097降至5.7717、1.9575 m\textsuperscript{3}/s。该组试验中，保留时间与累计耗氧的五维工艺特征取得了更低误差。该固定LightGBM对照与表5-13的纯工艺内选策略采用不同选择规则，不能互相替代。固定hist5-Ridge时，添加工艺可使CO\textsubscript{2}逐炉配对改善26.84\%，而以工艺Ridge为基线再加入光谱，CO\textsubscript{2}仅改善4.12\%，区间跨零。光谱贡献因基线强度而变化，详细域条件和历史控制见附录C。
+工艺特征消融采用固定LightGBM。删除氧耗差分后，CO、CO\textsubscript{2}的RMSE分别由6.2150、2.1097降至5.7717、1.9575 m\textsuperscript{3}/s。该组试验中，保留时间与累计耗氧的五维工艺特征取得了更低误差。该固定LightGBM对照与\hyperlink{tab-5-7}{表5-7}的纯工艺内选策略采用不同选择规则，不能互相替代。固定hist5-Ridge时，添加工艺可使CO\textsubscript{2}逐炉配对改善26.84\%，而以工艺Ridge为基线再加入光谱，CO\textsubscript{2}仅改善4.12\%，区间跨零。光谱贡献因基线强度而变化，详细域条件和历史控制见\hyperlink{app-C}{附录C}。
 
-进一步检验模型组合的效果。以各输入条件下的兼容全局模型为基准，计算逐炉误差改善率，并采用2000次整炉配对Bootstrap计算区间，结果见表5-15。
+进一步检验模型组合的效果。以各输入条件下的兼容全局模型为基准，计算逐炉误差改善率，并采用2000次整炉配对Bootstrap计算区间，结果见\hyperlink{tab-C-5}{表C-5}。
 
-{\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table 5-15. Paired context-selection gains over compatible global models at zero lead.}}\\
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Input
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Mean gain (\%)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Descriptive 95\% interval (\%)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Improved heats
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endfoot
-\bottomrule\noalign{}
-\endlastfoot
-Optical & CO & 4.32 & {[}0.69, 8.74{]} & 7/10 \\
-Optical & CO\textsubscript{2} & -0.64 & {[}-3.13, 1.63{]} & 3/10 \\
-Fusion & CO & 3.24 & {[}-0.57, 7.00{]} & 7/10 \\
-Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
-\end{longtable}
-}
+逐项结果列于\hyperlink{app-C}{附录C}的\hyperlink{tab-C-5}{表C-5}。
 
 纯光谱CO的组合效果最为明确。十炉中有7炉误差下降，平均改善4.32\%，区间为{[}0.69\%，8.74\%{]}。融合条件下，CO、CO\textsubscript{2}的平均改善率分别为3.24\%、0.89\%，区间均跨零。由此可见，组合效果随气体和输入条件而变化，不能由一种组合方式统一描述。
 
 \textbf{（3）预测跨度与动态响应检验}
 
-将预测跨度分别设为0、15、30 s，结果见表5-16。各跨度均与对应的时间趋势模型比较，改善率按逐炉结果平均。
+将预测跨度分别设为0、15、30 s，结果见\hyperlink{tab-5-8}{表5-8}。各跨度均与对应的时间趋势模型比较，改善率按逐炉结果平均。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrr@{}}
-\caption*{\textbf{Table 5-16. Forecast leads, errors and paired gains.}}\\
+\caption*{\hypertarget{tab-5-8}{}\textbf{Table 5-8. Forecast leads, errors and paired gains.}}\\
 \toprule\noalign{}
 Gas & Lead (s) & Time RMSE & Final RMSE & Paired gain (\%) \\
 \midrule\noalign{}
@@ -1450,42 +1118,71 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 \clearpage\section*{参考文献}\label{ux53c2ux8003ux6587ux732e}
 \addcontentsline{toc}{section}{参考文献}
 
+\hypertarget{ref-1}{}
+
 {[}1{]} Zhao B, Zhao J, Wu W, Zhang F, Yao T. Research on prediction model of converter temperature and carbon content based on spectral feature extraction. Scientific Reports, 2023, 13: 14409. \url{https://doi.org/10.1038/s41598-023-41751-9}.
+
+\hypertarget{ref-2}{}
 
 {[}2{]} Ocean Optics, Inc.~USB4000 Fiber Optic Spectrometer Installation and Operation Manual. Document 211-00000-000-02-201604, 2016. \url{https://www.oceanoptics.com/wp-content/uploads/2024/12/USB4000-Operating-Instructions.pdf}.
 
+\hypertarget{ref-3}{}
+
 {[}3{]} Candès E J, Li X, Ma Y, Wright J. Robust principal component analysis? Journal of the ACM, 2011, 58(3): Article 11. \url{https://doi.org/10.1145/1970392.1970395}.
+
+\hypertarget{ref-4}{}
 
 {[}4{]} Mazumder R, Hastie T, Tibshirani R. Spectral regularization algorithms for learning large incomplete matrices. Journal of Machine Learning Research, 2010, 11: 2287--2322. \url{https://jmlr.org/papers/v11/mazumder10a.html}.
 
+\hypertarget{ref-5}{}
+
 {[}5{]} Huber P J. Robust estimation of a location parameter. Annals of Mathematical Statistics, 1964, 35(1): 73--101. \url{https://doi.org/10.1214/aoms/1177703732}.
+
+\hypertarget{ref-6}{}
 
 {[}6{]} SciPy Developers. scipy.special.huber: Huber loss function. \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.huber.html}. Verified 2026-11-26.
 
+\hypertarget{ref-7}{}
+
 {[}7{]} SciPy Developers. RegularGridInterpolator. \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RegularGridInterpolator.html}. Verified 2026-11-26.
+
+\hypertarget{ref-8}{}
 
 {[}8{]} Hampel F R. The influence curve and its role in robust estimation. Journal of the American Statistical Association, 1974, 69(346): 383--393. \url{https://doi.org/10.1080/01621459.1974.10482962}.
 
+\hypertarget{ref-9}{}
+
 {[}9{]} Fritsch F N, Butland J. A method for constructing local monotone piecewise cubic interpolants. SIAM Journal on Scientific and Statistical Computing, 1984, 5(2): 300--304. \url{https://doi.org/10.1137/0905021}.
+
+\hypertarget{ref-10}{}
 
 {[}10{]} Savitzky A, Golay M J E. Smoothing and differentiation of data by simplified least squares procedures. Analytical Chemistry, 1964, 36(8): 1627--1639. \url{https://doi.org/10.1021/ac60214a047}.
 
+\hypertarget{ref-11}{}
+
 {[}11{]} Gao X, Dong B, Wu Y, Han Y. Dynamic prediction of flue gas information driven by converter mouth flame spectral information. Ironmaking \& Steelmaking, 2026, 53(2): 232--240. \url{https://doi.org/10.1177/03019233241273473}.
+
+\hypertarget{ref-12}{}
 
 {[}12{]} Bai S, Kolter J Z, Koltun V. An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. 2018. \url{https://arxiv.org/abs/1803.01271}.
 
+\hypertarget{ref-13}{}
+
 {[}13{]} Ni R, Lin Z, Wang S, Fanti G. Mixture-of-linear-experts for long-term time series forecasting. Proceedings of Machine Learning Research, 2024, 238: 4672--4680. \url{https://proceedings.mlr.press/v238/ni24a.html}.
+
+\hypertarget{ref-14}{}
 
 {[}14{]} Jin H, Chen X, Yang J, et al.~Multi-model adaptive soft sensor modeling method using local learning and online support vector regression for nonlinear time-variant batch processes. Chemical Engineering Science, 2015, 131: 282--303. \url{https://doi.org/10.1016/j.ces.2015.03.038}.
 
-\clearpage\section*{附录A 第一问：计算参数、补充结果与核心程序}\label{ux9644ux5f55a-ux7b2cux4e00ux95eeux8ba1ux7b97ux53c2ux6570ux8865ux5145ux7ed3ux679cux4e0eux6838ux5fc3ux7a0bux5e8f}
+\clearpage\hypertarget{app-A}{}
+\section*{附录A 第一问：计算参数、补充结果与核心程序}\label{ux9644ux5f55a-ux7b2cux4e00ux95eeux8ba1ux7b97ux53c2ux6570ux8865ux5145ux7ed3ux679cux4e0eux6838ux5fc3ux7a0bux5e8f}
 \addcontentsline{toc}{section}{附录A 第一问：计算参数、补充结果与核心程序}
 
-正文保留全部核心修复结果与十炉曲面，本附录补充低秩依据、实现参数、连续检验及稳定性结果。各表均继承冻结实验，不重新计算或合并不同协议。
+正文保留核心修复指标与十炉曲面，本附录集中放置逐炉明细、完整评分定义、实现参数和补充诊断。各表均继承冻结实验，不重新计算或合并不同协议。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrr@{}}
-\caption*{\textbf{Table A-1. Raw spectral statistics and rank-four energy.}}\\
+\caption*{\hypertarget{tab-A-1}{}\textbf{Table A-1. Raw spectral statistics and rank-four energy.}}\\
 \toprule\noalign{}
 Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 \midrule\noalign{}
@@ -1511,7 +1208,7 @@ Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lr@{}}
-\caption*{\textbf{Table A-2. Implementation and solver parameters.}}\\
+\caption*{\hypertarget{tab-A-2}{}\textbf{Table A-2. Implementation and solver parameters.}}\\
 \toprule\noalign{}
 Parameter & Value \\
 \midrule\noalign{}
@@ -1539,7 +1236,7 @@ Core / halo & 96 x 192 / 8 x 16 \\
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
-\caption*{\textbf{Table A-3. Independent interpolation validation.}}\\
+\caption*{\hypertarget{tab-A-3}{}\textbf{Table A-3. Independent interpolation validation.}}\\
 \toprule\noalign{}
 Sampling & Bilinear & PCHIP & Cubic / tensor \\
 \midrule\noalign{}
@@ -1564,7 +1261,7 @@ RMSE/counts。三次样条与零平滑张量B样条在该边界设置下数值�
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
-\caption*{\textbf{Table A-4. Eleven local missing-data scenarios.}}\\
+\caption*{\hypertarget{tab-A-4}{}\textbf{Table A-4. Eleven local missing-data scenarios.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Mask scenario
@@ -1599,7 +1296,7 @@ Wave 32 channels & 199.33 ± 69.86 & \textbf{190.13 ± 70.77} & 190.28 ± 70.76 
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrcrrc@{}}
-\caption*{\textbf{Table A-5. Four high-evidence repair cases.}}\\
+\caption*{\hypertarget{tab-A-5}{}\textbf{Table A-5. Four high-evidence repair cases.}}\\
 \toprule\noalign{}
 Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fallback \\
 \midrule\noalign{}
@@ -1619,7 +1316,7 @@ Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fal
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrrc@{}}
-\caption*{\textbf{Table A-6. Saved iterations and output stability.}}\\
+\caption*{\hypertarget{tab-A-6}{}\textbf{Table A-6. Saved iterations and output stability.}}\\
 \toprule\noalign{}
 Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
 \midrule\noalign{}
@@ -1645,7 +1342,7 @@ Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
-\caption*{\textbf{Table A-7. Released-pipeline confirmation on the same cases.}}\\
+\caption*{\hypertarget{tab-A-7}{}\textbf{Table A-7. Released-pipeline confirmation on the same cases.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Configuration
@@ -1681,14 +1378,16 @@ Released 600/1200 & 2359.80 & 195.80 & 66.68 & 17 & 238/240 \\
 \subsection*{A.2 输出稳定性与实际修复诊断}\label{a.2-ux8f93ux51faux7a33ux5b9aux6027ux4e0eux5b9eux9645ux4feeux590dux8bcaux65ad}
 \addcontentsline{toc}{subsection}{A.2 输出稳定性与实际修复诊断}
 
-相同原网格中不同迭代预算的变化见图A-1；高亮及近顶码点仍可出现明显预算依赖，正文因此保留稳定性回退。图A-2将全部实际修复位置放回各炉的时间与波长范围，并区分稳定性回退子集，补充正文的逐炉计数。
+相同原网格中不同迭代预算的变化见\hyperlink{fig-A-1}{图A-1}；高亮及近顶码点仍可出现明显预算依赖，正文因此保留稳定性回退。\hyperlink{fig-A-2}{图A-2}将全部实际修复位置放回各炉的时间与波长范围，并区分稳定性回退子集，补充正文的逐炉计数。
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-A-1}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-1}]{figures/publication_v4_B01_solver_stability.pdf}}
 \par\small Figure A-1. Saved-iteration stability and numerical fallback diagnostics.
 \end{figure}
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-A-2}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-2}]{figures/publication_v4_F06_actual_repair_results.pdf}}
 \par\small Figure A-2. Spatial distribution, magnitudes and numerical-fallback subsets of all actual repairs.
 \end{figure}
@@ -1698,20 +1397,22 @@ Released 600/1200 & 2359.80 & 195.80 & 66.68 & 17 & 238/240 \\
 
 记录尺度结果在 \(\Omega_s\) 上取 \(D_{ij}=U\)，同时保存截顶和不可辨识标记。在上量程截顶机制成立的条件下，潜在强度满足 \(F(t_i,\lambda_j)\geq U\)，因而另设条件性估计矩阵。采用带边界扩展的局部块，对归一化变量 \(X\) 求解
 
+\hypertarget{eq-A-1}{}
 \[
 \min_X\ \frac12\|\mathcal P_{\Omega_v}(X-Z^o)\|_F^2+\tau\|X\|_*,
 \qquad X_{ij}\geq1\quad((i,j)\in\Omega_s),\quad\tau=0.01.
 \tag{A-1}
 \]
 
-核范数 \(\|X\|_*=\sum_k\sigma_k(X)\) 鼓励局部共同结构，下界约束使截顶记录在每一步求解中作为受限观测参与估计。各块以 \(96\times192\) 为核心区，并向时间、波长方向分别扩展8和16个节点；估计结果仅在核心区的截顶位置回填。该分支采用核范数凸模型，普通异常点修复仍采用式(5-15)的固定秩模型。
+核范数 \(\|X\|_*=\sum_k\sigma_k(X)\) 鼓励局部共同结构，下界约束使截顶记录在每一步求解中作为受限观测参与估计。各块以 \(96\times192\) 为核心区，并向时间、波长方向分别扩展8和16个节点；估计结果仅在核心区的截顶位置回填。该分支采用核范数凸模型，普通异常点修复仍采用\hyperlink{eq-5-4}{式(5-4)}的固定秩模型。
 
 最终分别保存记录曲面与条件性估计：前者表达仪器记录尺度上的光谱，后者表达截顶假设下、由邻域与低秩先验支持的潜在强度。两种输出共享实际坐标和质量掩码，超量程估计以模型估计标识保存。
 
-式(5-15)采用投影梯度法。首先，仅使用 \(\Omega_v\) 上的数值，分别沿时间与波长作实际坐标线性填充；两方向均可用时取均值，单方向可用时采用该方向结果，均不可用时采用可见记录的中位数。保留节点在初始化填充中取原值，再对归一化结果作秩4投影得到 \(L^{(0)}\)。
+\hyperlink{eq-5-4}{式(5-4)}采用投影梯度法。首先，仅使用 \(\Omega_v\) 上的数值，分别沿时间与波长作实际坐标线性填充；两方向均可用时取均值，单方向可用时采用该方向结果，均不可用时采用可见记录的中位数。保留节点在初始化填充中取原值，再对归一化结果作秩4投影得到 \(L^{(0)}\)。
 
 Huber损失的导数为 \(h'_\eta(u)=\operatorname{clip}(u,-\eta,\eta)\)，故梯度为
 
+\hypertarget{eq-A-2}{}
 \[
 G^{(k)}=\mathcal P_{\Omega_v}\left[\operatorname{clip}(L^{(k)}-Z^o,-\eta,\eta)\right].
 \tag{A-2}
@@ -1719,6 +1420,7 @@ G^{(k)}=\mathcal P_{\Omega_v}\left[\operatorname{clip}(L^{(k)}-Z^o,-\eta,\eta)\r
 
 对步长 \(\alpha_k\)，先沿负梯度移动，再投影回秩4集合：
 
+\hypertarget{eq-A-3}{}
 \[
 L^{(k+1)}=\mathcal P_4(L^{(k)}-\alpha_kG^{(k)}),\qquad
 \mathcal P_4(A)=U_4\Sigma_4V_4^{\mathsf T}.
@@ -1729,6 +1431,7 @@ L^{(k+1)}=\mathcal P_4(L^{(k)}-\alpha_kG^{(k)}),\qquad
 
 相对迭代变化率定义为
 
+\hypertarget{eq-A-4}{}
 \[
 \delta_k=\frac{\|L^{(k+1)}-L^{(k)}\|_F}{\max\{\|L^{(k)}\|_F,10^{-12}\}},\qquad\delta_k<10^{-4}.
 \tag{A-4}
@@ -1736,8 +1439,9 @@ L^{(k+1)}=\mathcal P_4(L^{(k)}-\alpha_kG^{(k)}),\qquad
 
 完整炉次计算保存第600和1200步的估计，并在固定迭代及时间预算内检查输出稳定性。对两个检查点先作观测保真和局部支撑投影，得到 \(D^{[600]},D^{[1200]}\)。当待修复位置满足 \(|D^{[1200]}_{ij}-D^{[600]}_{ij}|>65.535\) counts时，采用仅依赖可见记录和保留顶码的双向线性估计作为该位置的数值回退；若预算内未形成第600步检查点，也按此规则回退。随后保留对应质量标记。这个局部回退在节点输出阶段执行，使固定预算下的正式结果具有明确的稳定性处理。
 
-对于式(A-1)，引入 \(X=H\)，令 \(H\) 承担核范数项，\(V\) 为缩放对偶变量，\(M\) 为可见集合的0--1矩阵。ADMM迭代为
+对于\hyperlink{eq-A-1}{式(A-1)}，引入 \(X=H\)，令 \(H\) 承担核范数项，\(V\) 为缩放对偶变量，\(M\) 为可见集合的0--1矩阵。ADMM迭代为
 
+\hypertarget{eq-A-5}{}
 \[
 \begin{aligned}
 X^{(k+1)}&=\frac{M\odot Z^o+\rho(H^{(k)}-V^{(k)})}{M+\rho},\\
@@ -1755,20 +1459,20 @@ V^{(k+1)}&=V^{(k)}+X^{(k+1)}-H^{(k+1)},
 \begin{lstlisting}
 输入：原始矩阵Y，实际时间t及波长λ，固定参数表
 1  检查坐标及数值，标记疑似顶码Ωs，生成检测工作矩阵Z
-2  按式(5-3)–(5-8)计算双向证据、低秩证据及综合评分
+2  按式(A-6)–(5-8)计算双向证据、低秩证据及综合评分
 3  对评分候选作连通分析和局部复核，形成修复集合A与可见集Ωv
 4  以Ωv上的数据双向填充，截断SVD得到初值L(0)
 5  重复：计算Huber梯度 → 回溯步长 → 秩4投影 → 保存目标及变化率
 6  保存600/1200步检查点；对待修复节点作局部支撑及稳定性处理
 7  在Ωo保留原值，输出非负修复矩阵D及各类质量标记
 8  对含顶码局部块执行ADMM，另存条件性估计与下界检查结果
-9  按式(5-21)构造连续函数，保存十炉节点、坐标及曲面
+9  按式(5-10)构造连续函数，保存十炉节点、坐标及曲面
 输出：D，连续光谱函数，分类掩码及条件性估计
 \end{lstlisting}
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}llll@{}}
-\caption*{\textbf{Table A-8. Detection and repair parameters.}}\\
+\caption*{\hypertarget{tab-A-8}{}\textbf{Table A-8. Detection and repair parameters.}}\\
 \toprule\noalign{}
 Module & Parameter & Value & Basis \\
 \midrule\noalign{}
@@ -1791,7 +1495,7 @@ Continuous & Interpolation & Bilinear & Held-out / convex hull \\
 \subsection*{A.4 核心低秩求解程序}\label{a.4-ux6838ux5fc3ux4f4eux79e9ux6c42ux89e3ux7a0bux5e8f}
 \addcontentsline{toc}{subsection}{A.4 核心低秩求解程序}
 
-下列程序与支撑材料 \nolinkurl{paper/code/q1_solver.py} 完全相同，依赖和原始完整实现见附录D。直接运行的合成检查验证核心模块，不生成或替代本文实验结果。
+下列程序与支撑材料 \nolinkurl{paper/code/q1_solver.py} 完全相同，依赖和原始完整实现见\hyperlink{app-D}{附录D}。直接运行的合成检查验证核心模块，不生成或替代本文实验结果。
 
 \begin{lstlisting}[language=Python]
 """Core Q1 solver; run from the extracted support directory."""
@@ -1839,6 +1543,233 @@ if __name__ == '__main__':
     print('Q1 core solver: finite rank-four completion verified.')
 \end{lstlisting}
 
+\subsection*{A.5 异常评分与鲁棒补全的完整定义}\label{a.5-ux5f02ux5e38ux8bc4ux5206ux4e0eux9c81ux68d2ux8865ux5168ux7684ux5b8cux6574ux5b9aux4e49}
+\addcontentsline{toc}{subsection}{A.5 异常评分与鲁棒补全的完整定义}
+
+局部异常与真实谱峰均可能表现为强度突增，但二者的邻域结构不同。孤立异常通常同时偏离相邻时刻和相邻波长的变化趋势。真实谱峰虽然在波长方向较为尖锐，却往往具有时间持续性。因此，异常识别应同时考察节点的偏离程度与谱峰的连续结构。
+
+本文融合时间预测、波长预测和低秩背景三类证据，建立自适应异常评分。通过局部连通筛选与谱线复核确定修复集合，再采用 Huber 鲁棒低秩模型补全异常位置。
+
+\textbf{（1）双向局部预测与稳健尺度估计}
+
+以单炉光谱为研究对象，以下省略炉次下标。将65535单独标为疑似上量程记录\hyperlink{ref-1}{[1–2]}，对其及数值无效位置作双向填充，得到检测工作矩阵 \(Z\)。利用当前节点两侧的观测，分别构造时间与波长方向的局部线性预测：
+
+\hypertarget{eq-A-6}{}
+\[
+R^t_{ij}=(1-a_i)Z_{i-1,j}+a_iZ_{i+1,j}
+\tag{A-6}
+\]
+
+\hypertarget{eq-A-7}{}
+\[
+R^\lambda_{ij}=(1-b_j)Z_{i,j-1}+b_jZ_{i,j+1}
+\tag{A-7}
+\]
+
+其中，\(a_{i} = \frac{t_{i} - t_{i - 1}}{t_{i + 1} - t_{i - 1}}\)，\(b_{j} = \frac{\lambda_{j} - \lambda_{j - 1}}{\lambda_{j + 1} - \lambda_{j - 1}}\)。权重由实际坐标间距确定，适用于非均匀波长网格。当前节点不参与自身预测，使参考值由周围观测独立给出。
+
+记双向预测残差为 \(e_{ij}^{t} = Z_{ij} - R_{ij}^{t}\)、\(e_{ij}^{\lambda} = Z_{ij} - R_{ij}^{\lambda}\)。时间残差反映当前强度对前后变化趋势的偏离，波长残差反映当前节点对局部谱形的偏离。二者从不同方向描述异常，为后续联合判断提供互补信息。
+
+光谱不同区域的背景水平和波动幅度存在差异。相同幅度的残差，在平稳区域和强波动区域具有不同含义。为此，采用邻域绝对残差的中位数估计局部尺度。取偏移集合 K=\{−4,−3,−2,2,3,4\}，定义：
+
+\hypertarget{eq-A-8}{}
+\[
+s^t_{ij}=\max\{25,1.4826\operatorname{med}_{k\in K}|e^t_{i+k,j}|\}
+\tag{A-8}
+\]
+
+\hypertarget{eq-A-9}{}
+\[
+s^\lambda_{ij}=\max\{25,1.4826\operatorname{med}_{k\in K}|e^\lambda_{i,j+k}|\}
+\tag{A-9}
+\]
+
+其中，med表示中位数，1.4826为尺度校准系数，尺度下限为25 counts。中位数可降低少量极端残差的影响。偏移集合跳过当前点及紧邻位置，减轻异常向相邻预测残差传播的影响。尺度下限则保证低波动区域的计算稳定。
+
+据此定义标准化偏离指标：
+
+\hypertarget{eq-A-10}{}
+\[
+z^t_{ij}=|e^t_{ij}|/s^t_{ij}
+\tag{A-10}
+\]
+
+\hypertarget{eq-A-11}{}
+\[
+z^\lambda_{ij}=|e^\lambda_{ij}|/s^\lambda_{ij}
+\tag{A-11}
+\]
+
+标准化后，两项指标均以局部波动为参照。平稳区域的突出偏离得分较高，强波动区域的判别尺度相应增大，使异常评分适应不同波段的变化。
+
+\textbf{（2）异常评分模型与判定准则}
+
+双向预测侧重局部邻域，低秩背景则描述整炉光谱的共同变化。依据5.1.1的分析，采用秩4结构构造背景参考。先以窗口宽度5、阈值6的双向中位数绝对偏差（MAD）方法初筛，再对候选位置填充并作秩4投影，得到背景矩阵 \(B\)。
+
+令低秩残差为 \(Q = Z - B\)。以 \(\mathcal{M}_{9}\) 表示9×9邻域中位数算子，定义局部残差中心：
+
+\hypertarget{eq-A-12}{}
+\[
+m^L=\mathcal M_9(Q)
+\tag{A-12}
+\]
+
+进一步计算稳健尺度：
+
+\hypertarget{eq-A-13}{}
+\[
+s^L=\max\{50,1.4826\mathcal M_9(|Q-m^L|)\}
+\tag{A-13}
+\]
+
+得到低秩标准化偏离指标：
+
+\hypertarget{eq-A-14}{}
+\[
+z^L=|Q-m^L|/s^L
+\tag{A-14}
+\]
+
+上述运算均按元素进行，尺度下限为50 counts。局部中心用于扣除背景近似产生的缓慢偏差，使 \(z^{L}\) 主要反映节点相对于共同结构的突出偏离。至此，形成时间、波长与低秩背景三类证据。
+
+真实窄谱峰也可能产生较大的波长残差，其时间持续性是重要的区分依据。令谱线显著性为 \(p_{ij} = Z_{ij} - {\mathcal{M}_{\lambda,5}(Z)}_{ij}\)，其中 \(\mathcal{M}_{\lambda,5}\) 为5通道中位数算子。统计前后两帧中同号且幅度相近的响应：
+
+\hypertarget{eq-A-15}{}
+\[
+P_{ij}=\sum_{k\in\{-2,-1,1,2\}}\boldsymbol1\{p_{i+k,j}p_{ij}>0,\ |p_{i+k,j}|\ge\tfrac12|p_{ij}|\}
+\tag{A-15}
+\]
+
+其中，\(\boldsymbol1\{\cdot\}\)为示性函数，\(P_{ij}\) 的取值范围为0---4。持续响应越多，谱峰的时间连贯性越强。因此，按\(1+P_{ij}\)衰减波长异常证据，以保留持续存在的尖锐谱形。
+
+此外，局部曲率和快速变化会使双向预测产生分歧。定义参考一致性权重：
+
+\hypertarget{eq-A-16}{}
+\[
+c_{ij}=\left[1+\frac{|R^t_{ij}-R^\lambda_{ij}|}{\max\{50,0.2|R^t_{ij}|\}+s^t_{ij}+s^\lambda_{ij}}\right]^{-1}
+\tag{A-16}
+\]
+
+两种预测接近时，\(c_{ij}\) 接近1；分歧增大时，权重连续减小。将三类证据与上述权重结合，建立综合评分：
+
+核心模型见正文\hyperlink{eq-5-3}{式（5-3）}。
+
+\hyperlink{eq-5-3}{式（5-3）}以时间偏离为基础，结合波长形状和低秩背景计算评分。孤立异常同时偏离局部趋势与共同结构时，评分升高。持续性修正则降低持续谱峰的波长证据贡献。
+
+取\(S_{ij}\ge4\)的节点作为候选，并进行8连通区域分析。自动修复范围限定为时间跨度不超过3帧、波长跨度不超过7通道的局部区域。矩阵边缘4行、4列及65535记录的3×3邻域予以保护。最后结合邻域曲线纳入复核异常点，并剔除持续谱线保护点，得到修复集合 \(\mathcal A\)。这一处理将修复对象集中于局部污染，同时保留较大范围的过程变化。
+
+\textbf{（3）Huber 鲁棒低秩补全与修复}
+
+将 \(\mathcal A\) 内的节点设为待补全位置，其余非顶码观测组成可见集 \(\Omega_{v}\)。低秩结构使不同时间与波长的观测相互关联，可利用整炉共同信息估计异常位置。令U=65535，取 \(\Omega_s=\{(i,j):Y_{ij}=U\}\)，以 \(\Omega_v=\{Y_{ij}\text{有限且非负}\}\setminus(\mathcal A\cup\Omega_s)\) 为拟合可见集。对记录强度归一化，建立鲁棒补全模型\hyperlink{ref-3}{[3–6]}：
+
+核心模型见正文\hyperlink{eq-5-4}{式（5-4）}。
+
+其中，\(L\) 为归一化低秩矩阵。Huber损失定义为：
+
+核心模型见正文\hyperlink{eq-5-5}{式（5-5）}。
+
+小残差采用二次惩罚，用于拟合主要观测；大残差采用线性惩罚，以降低残留偏离对共同结构的影响。异常掩码确定待估计位置，Huber损失控制可见数据中的大残差，二者共同作用于修复过程。
+
+采用投影梯度法求解。以可见观测的双向填充结果初始化，每次沿负梯度更新，再通过截断奇异值分解保留前四阶成分。步长通过回溯确定，使目标函数随迭代下降。
+
+将低秩估计还原至记录尺度，再施加局部支撑约束。沿时间和波长方向寻找最近的保留观测，以最小值和最大值确定强度区间，下界取非负值。最后将估计值投影到该区间，保持与周围观测的一致性。
+
+进一步对节点输出进行稳定性检查。在固定迭代与时间预算内，保存第600步与第1200步检查点；只有可用检查点形成后才作配对比较。投影后的估计变化超过65.535 counts时，该节点改用保留观测给出的双向局部线性估计；未形成比较检查点时同样采用该估计。记最终选定的修复值为 \(\widetilde Y_{ij}\)，构成修复矩阵：
+
+核心模型见正文\hyperlink{eq-5-6}{式（5-6）}。
+
+该矩阵在异常位置采用补全估计，在其余位置保留原始记录。低秩模型提供共同结构，局部约束控制修复幅度，原值保留则维持有效谱线细节。所得矩阵 \(D\) 作为连续重构的输入。全部14,805个疑似顶码保留在记录尺度结果中；若另行估计超量程强度，采用带下界约束的核范数模型，并输出独立质量标记。该条件性估计不替换记录曲面，模型及求解见\hyperlink{app-A}{附录A}。
+
+\subsection*{A.6 数据结构与连续重构补充图表}\label{a.6-ux6570ux636eux7ed3ux6784ux4e0eux8fdeux7eedux91cdux6784ux8865ux5145ux56feux8868}
+\addcontentsline{toc}{subsection}{A.6 数据结构与连续重构补充图表}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-A-3}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-3}]{figures/publication_v4_F01_data_structure.pdf}}
+\par\small Figure A-3. Spectral structure and rank-four evidence.
+\end{figure}
+
+（a）组内各炉时间中位谱与10\%---90\%分位曲线的平均；（b）抽样矩阵的未解释能量 \(1 - E_{h}(r)\)；（c）、（d）暗、亮各15\%帧的局部平均谱形。
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-A-4}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-4}]{figures/publication_v4_F04_continuous_reconstruction.pdf}}
+\par\small Figure A-4. Continuous reconstruction on actual sampling coordinates.
+\end{figure}
+
+（a）时间采样间隔为1.0、1.5、2.0 s；（b）波长按通道步长2、3采样。纵轴为十炉次留出节点的平均RMSE。本次设置下，三次样条与零平滑张量B样条结果一致，合并显示。
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\caption*{\hypertarget{tab-A-9}{}\textbf{Table A-9. Data structure and quality characteristics.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Heat
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Frames
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Time (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+65535 records
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median (counts)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Time corr.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Wave corr.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+6B03205 & 1,479 & 739 & 0 & 2504 & 0.8538 & 0.999529 \\
+6B03206 & 1,311 & 655 & 13 & 4917 & 0.8539 & 0.999648 \\
+6B03270 & 1,413 & 706 & 0 & 4364 & 0.8448 & 0.999633 \\
+6B03271 & 1,420 & 709.5 & 10 & 4705 & 0.8506 & 0.999607 \\
+6C02057 & 775 & 387 & 4,168 & 7724 & 0.7482 & 0.999706 \\
+6C02058 & 1,343 & 671 & 5,805 & 3112 & 0.5945 & 0.999799 \\
+6C02059 & 1,555 & 777 & 100 & 6569 & 0.8560 & 0.999677 \\
+6C02060 & 1,373 & 686 & 326 & 6938 & 0.8173 & 0.999683 \\
+6C02107 & 1,459 & 729 & 2,110 & 7015 & 0.7658 & 0.999630 \\
+6C02108 & 1,461 & 730 & 2,273 & 7783 & 0.8391 & 0.999653 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrr@{}}
+\caption*{\hypertarget{tab-A-10}{}\textbf{Table A-10. Actual repairs and numerical fallback subsets.}}\\
+\toprule\noalign{}
+Heat & Repaired & Rate (ppm) & Downward & Upward & Fallback subset \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+6B03205 & 11 & 3.63 & 8 & 3 & 0 \\
+6B03206 & 12 & 4.47 & 5 & 7 & 0 \\
+6B03270 & 13 & 4.49 & 7 & 6 & 0 \\
+6B03271 & 10 & 3.44 & 10 & 0 & 0 \\
+6C02057 & 245 & 154.44 & 184 & 61 & 107 \\
+6C02058 & 477 & 173.51 & 387 & 90 & 282 \\
+6C02059 & 65 & 20.42 & 53 & 12 & 0 \\
+6C02060 & 17 & 6.05 & 8 & 9 & 0 \\
+6C02107 & 51 & 17.08 & 22 & 29 & 4 \\
+6C02108 & 142 & 47.48 & 113 & 29 & 72 \\
+Total & 1,043 & 37.50 & 797 & 246 & 465 \\
+\end{longtable}
+}
+
+\hypertarget{app-B}{}
 \section*{附录B 第二问：验证条件与详细统计}\label{ux9644ux5f55b-ux7b2cux4e8cux95eeux9a8cux8bc1ux6761ux4ef6ux4e0eux8be6ux7ec6ux7edfux8ba1}
 \addcontentsline{toc}{section}{附录B 第二问：验证条件与详细统计}
 
@@ -1846,7 +1777,7 @@ if __name__ == '__main__':
 
 异常检测召回率来自十炉、三信号、三随机种子的90组孤立尖峰注入。短烟气响应试验向十炉背景注入宽2 s、峰高为原序列全程标准差0.5倍的三角响应，施加0.01 m\textsuperscript{3}/s存储网格后比较清洗前后的峰值；强尖峰对照则向每炉、每种气体加入一个幅度为原序列标准差10倍的孤立记录尖峰。峰值保留统计为中位数，召回率统计为试验平均值。
 
-正文表6-2的峰值保留试验在十炉原始背景上加入4 s三角流量脉冲，幅值取各炉流量中位数，先积分成累计量，再施加0.01 m\textsuperscript{3}存储网格并完成重构。恒定流量对照以5 m\textsuperscript{3}/s真流量和各炉记录的非零更新时刻构造保持输入，伪波动为估计流量标准差与真流量之比。记录更新时刻仅用于构造保持假设，不据此认定仪表更新机制。
+正文\hyperlink{tab-5-4}{表5-4}的峰值保留试验在十炉原始背景上加入4 s三角流量脉冲，幅值取各炉流量中位数，先积分成累计量，再施加0.01 m\textsuperscript{3}存储网格并完成重构。恒定流量对照以5 m\textsuperscript{3}/s真流量和各炉记录的非零更新时刻构造保持输入，伪波动为估计流量标准差与真流量之比。记录更新时刻仅用于构造保持假设，不据此认定仪表更新机制。
 
 第5.2.4节的1200组配对条件覆盖十炉、两种气体、30个固定种子及15/30 s已知迟延。两入口使用相同供氧脉冲与烟气注入、清洗结果；正确恢复要求通过局部互相关筛选且迟延误差不超过1 s。累计量入口将已知流量先积分，再加到原始累计耗氧量并经过Hampel、PCHIP和31点SG。条件共享抽样背景，不代表1200个独立物理事件。完整数值见测量链注入结果（支撑材料：\nolinkurl{problem2/research/measurement_chain/results/background_trials.csv}）。
 
@@ -1857,7 +1788,7 @@ if __name__ == '__main__':
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table B-1. Multiscale increment correlations.}}\\
+\caption*{\hypertarget{tab-B-1}{}\textbf{Table B-1. Multiscale increment correlations.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -1891,7 +1822,7 @@ Oxygen vs CO2 emission & 15 & 0.5958 & 0.2179 & -0.184--0.789 \\
 \end{longtable}
 }
 
-相应完整结果已列于正文表5-6，附录不重复排表。
+相应完整结果已列于正文\hyperlink{tab-B-5}{表B-5}，附录不重复排表。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
@@ -1901,7 +1832,7 @@ Oxygen vs CO2 emission & 15 & 0.5958 & 0.2179 & -0.184--0.789 \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption*{\textbf{Table B-2. Flow reintegration and window sensitivity.}}\\
+\caption*{\hypertarget{tab-B-2}{}\textbf{Table B-2. Flow reintegration and window sensitivity.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -1941,7 +1872,7 @@ Total difference (\%)
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption*{\textbf{Table B-3. Detrended cumulative correlations.}}\\
+\caption*{\hypertarget{tab-B-3}{}\textbf{Table B-3. Detrended cumulative correlations.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2010,7 +1941,7 @@ Spearman raw / detrended
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
   >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
   >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
-\caption*{\textbf{Table B-4. Detrended oxygen and emission increments.}}\\
+\caption*{\hypertarget{tab-B-4}{}\textbf{Table B-4. Detrended oxygen and emission increments.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2087,14 +2018,16 @@ Spearman conditional 95\% interval
 \subsection*{B.1 短时动态保留与时滞窗口诊断}\label{b.1-ux77edux65f6ux52a8ux6001ux4fddux7559ux4e0eux65f6ux6edeux7a97ux53e3ux8bcaux65ad}
 \addcontentsline{toc}{subsection}{B.1 短时动态保留与时滞窗口诊断}
 
-图B-1比较已知脉冲从采集到累计量重构后的形状变化，与正文的平滑窗口对照共同说明短峰保留和伪波动之间的取舍。图B-2展示一个接受窗口中的动态分量与完整相关曲线；接受窗口仍不能单独确认物理事件身份。
+\hyperlink{fig-B-1}{图B-1}比较已知脉冲从采集到累计量重构后的形状变化，与正文的平滑窗口对照共同说明短峰保留和伪波动之间的取舍。\hyperlink{fig-B-2}{图B-2}展示一个接受窗口中的动态分量与完整相关曲线；接受窗口仍不能单独确认物理事件身份。
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-B-1}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-1}]{figures/results_source_waveforms.pdf}}
 \par\small Figure B-1. Known short-pulse shapes through the observation and reconstruction chain.
 \end{figure}
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-B-2}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-2}]{figures/delay_audit_window_6C02058_co_0085.pdf}}
 \par\small Figure B-2. A retained CO window at source center 42.5 s: dynamic traces and the full correlation curve.
 \end{figure}
@@ -2102,7 +2035,7 @@ Spearman conditional 95\% interval
 \subsection*{B.2 工艺微积分核心程序}\label{b.2-ux5de5ux827aux5faeux79efux5206ux6838ux5fc3ux7a0bux5e8f}
 \addcontentsline{toc}{subsection}{B.2 工艺微积分核心程序}
 
-下列程序与支撑材料 \nolinkurl{paper/code/q2_process.py} 完全相同，依赖和原始完整实现见附录D。直接运行的合成检查验证核心模块，不生成或替代本文实验结果。
+下列程序与支撑材料 \nolinkurl{paper/code/q2_process.py} 完全相同，依赖和原始完整实现见\hyperlink{app-D}{附录D}。直接运行的合成检查验证核心模块，不生成或替代本文实验结果。
 
 \begin{lstlisting}[language=Python]
 """Core Q2 signal processing from the frozen implementation."""
@@ -2175,6 +2108,177 @@ if __name__ == '__main__':
     print('Q2 derivative and cumulative emission verified.')
 \end{lstlisting}
 
+\subsection*{B.3 工艺关系与耗氧分区完整结果}\label{b.3-ux5de5ux827aux5173ux7cfbux4e0eux8017ux6c27ux5206ux533aux5b8cux6574ux7ed3ux679c}
+\addcontentsline{toc}{subsection}{B.3 工艺关系与耗氧分区完整结果}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-B-3}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-3}]{figures/paper_q2_progress_fits.pdf}}
+\par\small Figure B-3. Equal-heat linear and quadratic trends on oxygen progress; descriptive fits, not physical laws.
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-B-4}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-4}]{figures/final_oxygen_trend_diagnostics.pdf}}
+\par\small Figure B-4. Original, detrended and multiscale increment correlations.
+\end{figure}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption*{\hypertarget{tab-B-5}{}\textbf{Table B-5. Equal-heat linear and quadratic coefficients.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Relationship
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Degree
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\textsubscript{0}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\textsubscript{1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+c\textsubscript{2}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+Oxygen vs CO flow & 1 & 5.324 & 49.59 & 0 \\
+Oxygen vs CO flow & 2 & -9.945 & 151.9 & -105.6 \\
+Oxygen vs CO2 flow & 1 & 13.11 & 1.12 & 0 \\
+Oxygen vs CO2 flow & 2 & 6.833 & 43.2 & -43.43 \\
+Oxygen vs CO emission & 1 & -3294 & 2.133e+04 & 0 \\
+Oxygen vs CO emission & 2 & -725.3 & 4119 & 1.776e+04 \\
+Oxygen vs CO2 emission & 1 & -214.5 & 9959 & 0 \\
+Oxygen vs CO2 emission & 2 & -566.6 & 1.232e+04 & -2435 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption*{\hypertarget{tab-B-6}{}\textbf{Table B-6. Heat sizes, oxygen increments and total gas emissions.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Heat
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Frames
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Duration (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Oxygen (m\textsuperscript{3})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CO (m\textsuperscript{3})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+CO\textsubscript{2} (m\textsuperscript{3})
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+6B03205 & 1479 & 739 & 3391 & 2.487e+04 & 9350 \\
+6B03206 & 1311 & 655 & 3319 & 1.698e+04 & 9634 \\
+6B03270 & 1413 & 706 & 3329 & 2.339e+04 & 1.003e+04 \\
+6B03271 & 1420 & 709.5 & 3425 & 1.861e+04 & 1.054e+04 \\
+6C02057 & 775 & 387 & 3537 & 1.103e+04 & 4843 \\
+6C02058 & 1343 & 671 & 3339 & 2.044e+04 & 8385 \\
+6C02059 & 1555 & 777 & 3601 & 2.024e+04 & 9858 \\
+6C02060 & 1373 & 686 & 3307 & 2.137e+04 & 9035 \\
+6C02107 & 1459 & 729 & 3405 & 2.141e+04 & 1.099e+04 \\
+6C02108 & 1461 & 730 & 3488 & 1.93e+04 & 1.035e+04 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption*{\hypertarget{tab-B-7}{}\textbf{Table B-7. Gas flow by oxygen-progress stage.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Gas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Oxygen stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median flow (m\textsuperscript{3}/s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+95\% heat-bootstrap interval
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Emission / oxygen (m\textsuperscript{3}/m\textsuperscript{3})
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+CO & 1 & 2.105 & {[}1.516, 2.928{]} & 0.5679 \\
+CO & 2 & 21.7 & {[}16.726, 27.044{]} & 4.292 \\
+CO & 3 & 42.61 & {[}40.889, 47.041{]} & 8.446 \\
+CO & 4 & 43.33 & {[}39.721, 45.517{]} & 8.361 \\
+CO & 5 & 42.86 & {[}37.973, 44.977{]} & 8.19 \\
+CO2 & 1 & 9.503 & {[}8.771, 10.255{]} & 2.249 \\
+CO2 & 2 & 19.58 & {[}17.862, 21.568{]} & 3.908 \\
+CO2 & 3 & 15.11 & {[}13.225, 15.929{]} & 3.034 \\
+CO2 & 4 & 13.96 & {[}12.844, 15.079{]} & 2.709 \\
+CO2 & 5 & 12.2 & {[}9.923, 13.660{]} & 2.359 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption*{\hypertarget{tab-B-8}{}\textbf{Table B-8. Trend fits and leave-one-heat-out validation.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Relationship
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Degree
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+LOHO mean MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+LOHO mean R\textsuperscript{2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Heats with R\textsuperscript{2} \textgreater{} 0
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+Oxygen vs CO flow & 1 & 8.923 & 0.5956 & 10 \\
+Oxygen vs CO flow & 2 & 6.204 & 0.7915 & 10 \\
+Oxygen vs CO2 flow & 1 & 4.212 & -0.04367 & 2 \\
+Oxygen vs CO2 flow & 2 & 3.726 & 0.3087 & 9 \\
+Oxygen vs CO emission & 1 & 2043 & 0.7664 & 9 \\
+Oxygen vs CO emission & 2 & 1424 & 0.8076 & 9 \\
+Oxygen vs CO2 emission & 1 & 769.1 & 0.5675 & 9 \\
+Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
+\end{longtable}
+}
+
+\hypertarget{app-C}{}
 \section*{附录C 第三问：求解配置与完整预测结果}\label{ux9644ux5f55c-ux7b2cux4e09ux95eeux6c42ux89e3ux914dux7f6eux4e0eux5b8cux6574ux9884ux6d4bux7ed3ux679c}
 \addcontentsline{toc}{section}{附录C 第三问：求解配置与完整预测结果}
 
@@ -2189,7 +2293,7 @@ GRU、MLP等神经候选采用AdamW、学习率0.001、批量512，最多80轮�
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\textbf{Table C-1. Per-heat zero-lead RMSE and MAE (m\textsuperscript{3}/s).}}\\
+\caption*{\hypertarget{tab-C-1}{}\textbf{Table C-1. Per-heat zero-lead RMSE and MAE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2221,11 +2325,11 @@ CO\textsubscript{2} MAE
 \end{longtable}
 }
 
-相应完整结果已列于正文表5-16，附录不重复排表。
+相应完整结果已列于正文\hyperlink{tab-5-8}{表5-8}，附录不重复排表。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\textbf{Table C-2. Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
+\caption*{\hypertarget{tab-C-2}{}\textbf{Table C-2. Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -2251,14 +2355,16 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 \subsection*{C.2 跨炉迁移与专家组合诊断}\label{c.2-ux8de8ux7089ux8fc1ux79fbux4e0eux4e13ux5bb6ux7ec4ux5408ux8bcaux65ad}
 \addcontentsline{toc}{subsection}{C.2 跨炉迁移与专家组合诊断}
 
-图C-1逐对保留单炉专家在其他炉上的迁移误差，用于检查共享映射与局部映射的适用范围；图C-2保留专家组合的逐炉对照。矩阵单元与重叠训练折并非独立样本，图只作描述性机制证据。
+\hyperlink{fig-C-1}{图C-1}逐对保留单炉专家在其他炉上的迁移误差，用于检查共享映射与局部映射的适用范围；\hyperlink{fig-C-2}{图C-2}保留专家组合的逐炉对照。矩阵单元与重叠训练折并非独立样本，图只作描述性机制证据。
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-C-1}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-1}]{figures/phase8_A2_cross_heat_transfer.pdf}}
 \par\small Figure C-1. Pairwise cross-heat transfer errors of single-heat models; rows and columns are heats.
 \end{figure}
 
 \begin{figure}[!htbp]\centering
+\hypertarget{fig-C-2}{}
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-2}]{figures/phase8_A5_expert_combinations.pdf}}
 \par\small Figure C-2. Global, grouped, equal-weight and adaptive expert predictions on matched inputs.
 \end{figure}
@@ -2266,11 +2372,11 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 \subsection*{C.3 域条件与固定输入的信息贡献}\label{c.3-ux57dfux6761ux4ef6ux4e0eux56faux5b9aux8f93ux5165ux7684ux4fe1ux606fux8d21ux732e}
 \addcontentsline{toc}{subsection}{C.3 域条件与固定输入的信息贡献}
 
-\textbf{域内共享程度。} 原始波长数组定义可观测域d，用于建立硬域映射\(\hat y=[f_d(x)]_+\)及部分共享变体\(\hat y=[[f_G(x)]_++\gamma\delta_d(x)]_+\)，\(\gamma\in\{0,0.25,0.5,1\}\)。δ拟合训练炉整炉OOF残差，γ与正则仅在训练内选择。表7-4固定hist5和Ridge：硬域CO平均RMSE下降3.14\%，8/10炉改善，CO\textsubscript{2}则上升，体现共享样本量与域内映射一致性的气体差异。
+\textbf{域内共享程度。} 原始波长数组定义可观测域d，用于建立硬域映射\(\hat y=[f_d(x)]_+\)及部分共享变体\(\hat y=[[f_G(x)]_++\gamma\delta_d(x)]_+\)，\(\gamma\in\{0,0.25,0.5,1\}\)。δ拟合训练炉整炉OOF残差，γ与正则仅在训练内选择。\hyperlink{tab-C-3}{表C-3}固定hist5和Ridge：硬域CO平均RMSE下降3.14\%，8/10炉改善，CO\textsubscript{2}则上升，体现共享样本量与域内映射一致性的气体差异。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\textbf{Table C-3. Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
+\caption*{\hypertarget{tab-C-3}{}\textbf{Table C-3. Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Mapping or input & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -2290,6 +2396,7 @@ Fixed hist5 plus time and oxygen & 9.5202 & 3.3903 \\
 
 A3的总体误差较A0高。令\(e=y-[f_G]_+\)，截断前的修正满足
 
+\hypertarget{eq-C-1}{}
 \[
 \mathrm{MSE}(e-\gamma\delta)-\mathrm{MSE}(e)
 =-2\gamma\mathbb E[e\delta]+\gamma^2\mathbb E[\delta^2].
@@ -2298,9 +2405,9 @@ A3的总体误差较A0高。令\(e=y-[f_G]_+\)，截断前的修正满足
 
 第一项是方向对齐的收益，第二项是幅度代价；正向关联仍需足够收缩。CO硬域的宏观改善3.14\%为\(100(1-\overline R_{A2}/\overline R_{A0})\)，逐炉配对改善3.52\%为\(10^{-1}\sum_{i=1}^{10}100(1-R_{A2,i}/R_{A0,i})\)，其中\(R_{a,i}\)为策略a在炉i的RMSE，\(\overline R_a\)为其十炉等权均值。前者比较十炉RMSE均值，后者对每炉相对变化等权；各炉基线误差不同，使两者数值有所区别。逐炉配对改善在删去任意一炉后仍为正，描述性区间为{[}−2.88\%,9.81\%{]}；硬域映射因此定位为CO条件下的改进。网格域同时携带采集和生产批次信息，实验解释为联合条件下的映射差异。
 
-\textbf{条件信息贡献。} 相较于固定hist5输入的Ridge光谱基线，保持全部光谱列不变并加入五维工艺状态pTO后，两气体各9/10炉改善，CO\textsubscript{2}平均配对RMSE改善为26.84\%，区间{[}17.51\%,35.44\%{]}。这一基线对应表7-4的A0，与表7-1的多家族光谱内选策略分别评价。反过来，以五维pTO-Ridge为基线添加相同hist5光谱，CO为−19.05\%、CO\textsubscript{2}为+4.12\%，后者区间{[}−12.42\%,14.77\%{]}。强工艺LightGBM之上的交叉拟合残差门控只触发两个CO\textsubscript{2}输出，总体误差1.9575→1.9587。光谱补充作用因此随气体与基线强度改变。
+\textbf{条件信息贡献。} 相较于固定hist5输入的Ridge光谱基线，保持全部光谱列不变并加入五维工艺状态pTO后，两气体各9/10炉改善，CO\textsubscript{2}平均配对RMSE改善为26.84\%，区间{[}17.51\%,35.44\%{]}。这一基线对应\hyperlink{tab-C-3}{表C-3}的A0，与\hyperlink{tab-5-7}{表5-7}的多家族光谱内选策略分别评价。反过来，以五维pTO-Ridge为基线添加相同hist5光谱，CO为−19.05\%、CO\textsubscript{2}为+4.12\%，后者区间{[}−12.42\%,14.77\%{]}。强工艺LightGBM之上的交叉拟合残差门控只触发两个CO\textsubscript{2}输出，总体误差1.9575→1.9587。光谱补充作用因此随气体与基线强度改变。
 
-继承20组SIMPLS投影的VIP分析呈现气体相关的波长贡献，CO/CO\textsubscript{2}跨折排序相关中位数为0.8574/0.9250，跨气体中位曲线相关为0.2694。回顾性H0---H3进一步控制同气体历史：添加工艺后CO\textsubscript{2}在15/30秒的平均配对改善为5.37\%/11.66\%，各9/10炉；再加入光谱为−2.04\%/−3.91\%。该诊断只有采样时钟、没有测量到达记录，单独列于附录C，区别于实时Final。
+继承20组SIMPLS投影的VIP分析呈现气体相关的波长贡献，CO/CO\textsubscript{2}跨折排序相关中位数为0.8574/0.9250，跨气体中位曲线相关为0.2694。回顾性H0---H3进一步控制同气体历史：添加工艺后CO\textsubscript{2}在15/30秒的平均配对改善为5.37\%/11.66\%，各9/10炉；再加入光谱为−2.04\%/−3.91\%。该诊断只有采样时钟、没有测量到达记录，单独列于\hyperlink{app-C}{附录C}，区别于实时Final。
 
 固定输入与历史控制中，光谱增益在控制工艺后减弱，与两类输入对过程状态的共同表征相一致。VIP与统计时差分别用于描述波长贡献和时间关系。综合十炉验证，工艺状态是当前跨炉烟气预测的主要信息基础；历史光谱及局部结构的补充收益取决于气体、预测跨度和比较基线。跨炉组合需要匹配专家映射的一致性与修正幅度，单纯增加专家数量不保证泛化改善。第三问据此按气体和跨度建立训练内选择策略，以独立留出炉评价预测表现，并通过固定输入和域条件对照解释不同策略的适用范围。
 
@@ -2329,16 +2436,95 @@ if __name__ == '__main__':
     print('Q3 nonnegative OOF sum-one weights verified.')
 \end{lstlisting}
 
+\subsection*{C.5 特征构建与完整预测补充结果}\label{c.5-ux7279ux5f81ux6784ux5efaux4e0eux5b8cux6574ux9884ux6d4bux8865ux5145ux7ed3ux679c}
+\addcontentsline{toc}{subsection}{C.5 特征构建与完整预测补充结果}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-C-3}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-3}]{figures/paper_q3_band_association.pdf}}
+\par\small Figure C-3. Zero-lag optical/gas associations; heat-median raw and detrended correlations.
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-C-4}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-4}]{figures/paper_q3_history_features.pdf}}
+\par\small Figure C-4. Single-frame optical features and causal history encodings.
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-C-5}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-5}]{figures/paper_q3_fusion_features.pdf}}
+\par\small Figure C-5. Causal process and optical features for candidate predictors.
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\hypertarget{fig-C-6}{}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-6}]{figures/phase8_04_all_heat_co2.pdf}}
+\par\small Figure C-6. Unsmoothened zero-lead CO2 predictions under the same common-support protocol.
+\end{figure}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
+\caption*{\hypertarget{tab-C-4}{}\textbf{Table C-4. Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
+\toprule\noalign{}
+Configuration & CO & CO\textsubscript{2} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+Optical model without history & 12.9164 & 4.3350 \\
+Optical model with history & 11.0436 & 4.0089 \\
+Process LightGBM with differences & 6.2150 & 2.1097 \\
+Process LightGBM without differences & 5.7717 & 1.9575 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{table} % do not increment counter
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption*{\hypertarget{tab-C-5}{}\textbf{Table C-5. Paired context-selection gains over compatible global models at zero lead.}}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Gas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean gain (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Descriptive 95\% interval (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Improved heats
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
+\endlastfoot
+Optical & CO & 4.32 & {[}0.69, 8.74{]} & 7/10 \\
+Optical & CO\textsubscript{2} & -0.64 & {[}-3.13, 1.63{]} & 3/10 \\
+Fusion & CO & 3.24 & {[}-0.57, 7.00{]} & 7/10 \\
+Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
+\end{longtable}
+}
+
+\hypertarget{app-D}{}
 \section*{附录D 支撑材料文件清单}\label{ux9644ux5f55d-ux652fux6491ux6750ux6599ux6587ux4ef6ux6e05ux5355}
 \addcontentsline{toc}{section}{附录D 支撑材料文件清单}
 
-附录是论文PDF内的补充章节；支撑材料为单独上传的 \nolinkurl{supporting_materials.zip}。压缩包按原相对目录保存三问程序、固定配置和必要结果表，不包含赛题原始数据、承诺书、字体或身份信息。附录A---C所列核心程序在包内各保留相同的一份。
+附录是论文PDF内的补充章节；支撑材料为单独上传的 \nolinkurl{supporting_materials.zip}。压缩包按原相对目录保存三问程序、固定配置和必要结果表，不包含赛题原始数据、承诺书、字体或身份信息。\hyperlink{app-A}{附录A}---C所列核心程序在包内各保留相同的一份。
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption*{\textbf{Table D-1. Contents of the separate supporting-material archive.}}\\
+\caption*{\hypertarget{tab-D-1}{}\textbf{Table D-1. Contents of the separate supporting-material archive.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Path

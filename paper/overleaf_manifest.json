@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "314d26e319812de858f14e5b09c17efb7e9cb864b48e90a31e52af42336378f9",
+  "sha256": "704b3539718fe659adc57d268b8571699d4e132466f5a71859dd61bd03be657e",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -12,27 +12,24 @@
   "ccc_modified": false,
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
-  "pdf_pages": 56,
-  "pdf_sha256": "346176873816c42744f2d975575abb4337e487c23e98e85edb3d71f3b0b003a0",
-  "source_sha256": "409259abb8b4cb7208807c9042122eed51a5e8390eed708270e9de6f22f90ee0",
+  "pdf_pages": 57,
+  "pdf_sha256": "1ecea81e5a9ce800bbd0e51965cf234685f50b323cf45f201a0ba9be0aa5b275",
+  "source_sha256": "5a8ce41b709278ef5bd36bcffd74d3f18d78d2924e11d9df016b044bc2d1c8d8",
   "online_compile": "success",
   "online_errors": 0,
-  "english_flowcharts": [
-    {
-      "figure": "5-1",
-      "page": 7,
-      "pixels_identical_to_supplied_original": true
-    },
-    {
-      "figure": "5-7",
-      "page": 18,
-      "pixels_identical_to_supplied_original": true
-    },
-    {
-      "figure": "5-15",
-      "page": 33,
-      "pixels_identical_to_supplied_original": true
-    }
-  ],
-  "rejected_redraw_uploaded": false
+  "online_source_matches_local": true,
+  "main_page_budget": {
+    "from": "Introduction",
+    "through": "References",
+    "pages": 27,
+    "physical_first_page": 4,
+    "physical_last_page": 30
+  },
+  "cross_references": {
+    "internal_links": 215,
+    "named_destinations": 140,
+    "all_targets_resolve": true,
+    "visible_link_borders": false
+  },
+  "hidden_link_borders": true
 }

@@ -17,21 +17,21 @@
     {
       "question": 1,
       "section": "5.1",
-      "tables": 5,
-      "display_equations": 22,
+      "tables": 3,
+      "display_equations": 11,
       "basis": "Colleague outline and prose reviewed against frozen results"
     },
     {
       "question": 2,
       "section": "5.2",
-      "tables": 8,
+      "tables": 3,
       "display_equations": 20,
       "basis": "Colleague outline and prose reviewed against frozen results"
     },
     {
       "question": 3,
       "section": "5.3",
-      "tables": 4,
+      "tables": 2,
       "display_equations": 17,
       "basis": "Colleague outline and prose reviewed against frozen results"
     }
@@ -55,8 +55,8 @@
   ],
   "numeric_result_tables_preserved": 32,
   "equation_numbering": {
-    "5": 59,
-    "A": 5,
+    "5": 48,
+    "A": 16,
     "C": 1
   },
   "original_supplied_figures_preserved": [
@@ -68,9 +68,9 @@
   ],
   "table_continuation_rules": "Every continued page has a bottom rule; no table-level float barrier",
   "appendix_figures": {
-    "A": 2,
-    "B": 2,
-    "C": 2
+    "A": 4,
+    "B": 4,
+    "C": 6
   },
   "code_checks": [
     "Q1 core solver: finite rank-four completion verified.",
@@ -91,21 +91,34 @@
     ],
     "code_is_identical_to_pdf_appendix": true
   },
+  "main_page_budget": {
+    "from": "Introduction",
+    "through": "References",
+    "pages": 27,
+    "physical_first_page": 4,
+    "physical_last_page": 30
+  },
+  "cross_references": {
+    "internal_links": 215,
+    "named_destinations": 140,
+    "all_targets_resolve": true,
+    "visible_link_borders": false
+  },
   "framework_status": "Complete: shared coordinates with explicit offline/causal input boundary",
   "notation_status": "Complete: heat h, prediction lead tau_p, response delay tau defined separately",
   "pdf": {
-    "pages": 56,
+    "pages": 57,
     "figures": 24,
     "references": 14,
     "ascii_span_fonts": {
-      "TimesNewRomanPSMT": 32710,
-      "TimesNewRomanPS-BoldMT": 2987,
-      "TimesNewRomanPS-ItalicMT": 1449,
-      "CMEX10": 95,
+      "TimesNewRomanPSMT": 32720,
+      "TimesNewRomanPS-BoldMT": 2806,
+      "TimesNewRomanPS-ItalicMT": 1474,
+      "CMEX10": 96,
       "CMSY9": 3,
       "CMEX9": 3,
       "MSBM10": 4,
-      "CMSY10": 35,
+      "CMSY10": 36,
       "CMSY7": 26,
       "CMEX7": 2
     },
@@ -123,10 +136,10 @@
   },
   "preview_pages": [
     5,
-    15,
-    23,
-    41,
-    49,
-    53
+    12,
+    20,
+    33,
+    46,
+    52
   ]
 }

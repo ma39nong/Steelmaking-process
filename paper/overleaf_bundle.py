@@ -41,6 +41,28 @@ def main():
     if not pandoc:
         import pypandoc
         pandoc=pypandoc.get_pandoc_path()
+    # Link prose references while leaving formulas, code, captions and tables intact.
+    def link_prose(value):
+        value=re.sub(r'(图|表)\s*([1-7ABC]-\d+)(?!\d)',lambda m:r'\hyperlink{'+('fig-' if m[1]=='图' else 'tab-')+m[2]+'}{'+m[0]+'}',value)
+        value=re.sub(r'式[（(]([5AC]-\d+)[）)]',lambda m:r'\hyperlink{eq-'+m[1]+'}{'+m[0]+'}',value)
+        value=re.sub(r'附录([ABCD])',lambda m:r'\hyperlink{app-'+m[1]+'}{'+m[0]+'}',value)
+        def cite(m):
+            numbers=list(map(int,re.findall(r'\d+',m[1])))
+            if not numbers or max(numbers)>14 or min(numbers)<1:return m[0]
+            return r'\hyperlink{ref-'+str(numbers[0])+'}{'+m[0]+'}'
+        return re.sub(r'\[([\d–—,\-]+)\]',cite,value)
+    lines=[];in_code=False;in_display=False
+    for line in body.splitlines():
+        if line.startswith('```'):in_code=not in_code;lines.append(line);continue
+        if line.strip()=='$$':in_display=not in_display;lines.append(line);continue
+        bibliography_item=re.match(r'^\[(\d+)\] ',line)
+        if bibliography_item:
+            line=r'\hypertarget{ref-'+bibliography_item[1]+'}{}'+line
+        elif not in_code and not in_display and not line.startswith(('#','|','![','*Figure','**Table')):
+            parts=re.split(r'(\$[^$]*\$)',line)
+            line=''.join(part if i%2 else link_prose(part) for i,part in enumerate(parts))
+        lines.append(line)
+    body='\n'.join(lines)
     latex=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris-implicit_figures','-t','latex','--listings','--wrap=none'],input=body,text=True,check=True,capture_output=True).stdout
     latex=latex.replace(r'\def\LTcaptype{none}',r'\def\LTcaptype{table}')
     latex=latex.replace(r'\begin{longtable}',r'\small\setlength{\tabcolsep}{3pt}\begin{longtable}')
@@ -54,7 +76,7 @@ def main():
     latex=latex.replace(r'\endhead',r'\endhead'+'\n'+r'\bottomrule\noalign{}'+'\n'+r'\endfoot')
     # Preserve established widths when changing Markdown column alignment.
     # Pandoc otherwise derives different widths from colon markers alone.
-    table_widths={'4-1': ['0.18', '0.64', '0.18'], '5-1': ['0.1111', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481'], '5-5': ['0.2000', '0.2667', '0.2667', '0.2667'], '5-6': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-7': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], '5-9': ['0.2500', '0.2500', '0.2500', '0.2500'], '5-10': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-11': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-12': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], '5-15': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'A-4': ['0.2000', '0.2667', '0.2667', '0.2667'], 'A-7': ['0.1304', '0.1739', '0.1739', '0.1739', '0.1739', '0.1739'], 'B-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-2': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], 'B-3': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-4': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'D-1': ['0.5000', '0.5000']}
+    table_widths={'4-1': ['0.18', '0.64', '0.18'], 'A-9': ['0.1111', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481'], '5-3': ['0.2000', '0.2667', '0.2667', '0.2667'], 'B-5': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-6': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], '5-5': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-7': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-8': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-6': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-5': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'A-4': ['0.2000', '0.2667', '0.2667', '0.2667'], 'A-7': ['0.1304', '0.1739', '0.1739', '0.1739', '0.1739', '0.1739'], 'B-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-2': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], 'B-3': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-4': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'D-1': ['0.5000', '0.5000']}
     def align_table_widths(match):
         block=match[0];caption=re.search(r'Table ([\w-]+)\.',block)
         if caption and caption[1] in table_widths:
@@ -62,6 +84,14 @@ def main():
             block=re.sub(r'\\real\{[\d.]+\}',lambda m:r'\real{'+next(widths)+'}',block)
         return block
     latex=re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}',align_table_widths,latex,flags=re.S)
+    # Stable destinations do not depend on figure/table counters or page numbers.
+    latex=re.sub(r'(\\begin\{figure\}\[!htbp\]\\centering)(.*?)(\\end\{figure\})',lambda m:m[1]+'\n'+r'\hypertarget{fig-'+re.search(r'Figure ([1-7ABC]-\d+)\.',m[2])[1]+'}{}'+m[2]+m[3],latex,flags=re.S)
+    latex=re.sub(r'\\caption\*\{\\textbf\{Table ([1-7ABCD]-\d+)\.',lambda m:r'\caption*{\hypertarget{tab-'+m[1]+'}{}'+r'\textbf{Table '+m[1]+'.',latex)
+    def equation_target(m):
+        tag=re.search(r'\\tag\{([^}]+)\}',m[1])
+        return (r'\hypertarget{eq-'+tag[1]+'}{}'+'\n' if tag else '')+m[0]
+    latex=re.sub(r'\\\[(.*?)\\\]',equation_target,latex,flags=re.S)
+    latex=re.sub(r'(\\section\*\{附录([ABCD])[^}]*\})',lambda m:r'\hypertarget{app-'+m[2]+'}{}'+'\n'+m[1],latex)
     abstract=md.split('## 摘要',1)[1].split('**关键词：**',1)[0].strip()
     abstract=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris','-t','latex','--wrap=none'],input=abstract,text=True,check=True,capture_output=True).stdout
     title=md.splitlines()[0].removeprefix('# ')
@@ -71,6 +101,7 @@ def main():
 \PassOptionsToPackage{no-math}{fontspec}
 \documentclass{apmcmthesis}
 \usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins,caption}
+\hypersetup{hidelinks,pdfborder={0 0 0}}
 \newcommand{\passthrough}[1]{#1}
 \setmonofont{Times New Roman}
 \setsansfont{Times New Roman}
