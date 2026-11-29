@@ -1,4 +1,4 @@
-"""Paper figures from frozen evidence: six main figures and readable appendices."""
+"""Paper figures from frozen evidence: five main figures and evidence appendices."""
 import importlib.util
 import json
 import os
@@ -38,6 +38,7 @@ class Figures:
         self.d = PlotData(); self.entries = []; self.font_checks = []
 
     def save(self, fig, number, name, caption, placement='正文', sources=None):
+        if number.startswith('A'): placement='附录'
         fig.canvas.draw()
         # All normal text, including digits, must resolve to the actual TNR face.
         for artist in fig.findobj(mpl.text.Text):
@@ -67,40 +68,92 @@ class Figures:
         handles = [Line2D([], [], color=color, lw=1.35, ls=ls, label=label) for label, color, ls in items]
         fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.5, y), ncol=ncol or len(items), frameon=False, handlelength=2)
 
-    def framework(self):
-        fig = plt.figure(figsize=(7.2, 5.9)); gs=fig.add_gridspec(3, 1, height_ratios=[1.15, 1, 1.5], hspace=.35)
-        axes=[fig.add_subplot(gs[i]) for i in range(3)]
-        for ax in axes: ax.set(xlim=(0, 12), ylim=(0, 3)); ax.axis('off')
-        def box(ax,x,y,w,h,t,edge='#6C777D',fill='white',size=8.5):
-            ax.add_patch(Rectangle((x,y),w,h,facecolor=fill,edgecolor=edge,lw=.7));ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=size)
-        def arrow(ax,a,b): ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='->',color='#69767C',lw=.8))
-        ax=axes[0];ax.set_title('(a) Observable inputs and causal representation',pad=12)
-        box(ax,.1,1.85,2.9,.75,'2047-channel spectrum\nRaw wavelength metadata')
-        box(ax,4.1,1.85,3.6,.75,'Common wavelength grid\nShape + brightness + history')
-        box(ax,8.8,1.85,3.1,.75,'Optical input\nCurrent / past frames',edge=C['pure'])
-        arrow(ax,(3,2.23),(4.1,2.23));arrow(ax,(7.7,2.23),(8.8,2.23))
-        box(ax,.1,.35,2.9,.75,'Elapsed time\nCumulative oxygen')
-        box(ax,4.1,.35,3.6,.75,'Time / counter powers\nPast-only counter differences')
-        box(ax,8.8,.35,3.1,.75,'Process input\nAvailable at prediction time',edge=C['process'])
-        arrow(ax,(3,.73),(4.1,.73));arrow(ax,(7.7,.73),(8.8,.73))
-        ax=axes[1];ax.set_title('(b) Prediction tasks and separately evaluated extensions',pad=12)
-        for x,t,col in [(.1,'Optical only\nRidge / PLS / neural models',C['pure']), (4.1,'Process only\nRegression / tree models',C['process']), (8.1,'Optical + process\nGlobal / grouped / heat experts',C['final'])]:
-            box(ax,x,1.75,3.8,1,t,edge=col)
-        ax.plot([.2,11.8],[1.2,1.2],ls='--',lw=.65,color='#A4ADB1')
-        ax.text(6,.68,'Separate matched-input controls: grid-domain mapping and spectral residual shrinkage',ha='center',fontsize=8.5)
-        ax=axes[2];ax.set_title('(c) Nested leave-one-heat-out prediction',pad=12)
-        # The ten cells explicitly show the independent unit and the held-out boundary.
-        for i in range(10):
-            x=.1+i*1.19;box(ax,x,2.25,1.04,.52,f'H{i+1}',fill='#E6E8EB' if i==9 else 'white',edge='#535E65')
-        ax.plot([.1,10.66],[2.05,2.05],color='#77848A',lw=.7)
-        ax.text(5.38,1.83,'Nine training heats: inner 8-fit / 1-validation',ha='center',fontsize=8.5)
-        ax.text(11.33,1.83,'Test heat',ha='center',fontsize=8.5)
-        box(ax,.1,.7,4.3,.7,'Inner selection\nFeatures, model family, expert weights')
-        box(ax,5.2,.7,3.1,.7,'Refit on nine heats\nPredict the held-out heat')
-        box(ax,9.1,.7,2.8,.7,'Repeat ten outer folds\nEqual-heat evaluation')
-        arrow(ax,(4.4,1.05),(5.2,1.05));arrow(ax,(8.3,1.05),(9.1,1.05))
-        fig.subplots_adjust(left=.035,right=.985,top=.95,bottom=.025)
-        self.save(fig,'1','01_prediction_framework','Observable inputs, three prediction tasks and nested leave-one-heat-out validation. Grid-domain mapping and conditional residual correction are matched-input studies evaluated separately from the primary prediction strategy.')
+    @staticmethod
+    def box(ax, x, y, w, h, text, color='#617078', fill='white', size=8.5):
+        ax.add_patch(Rectangle((x,y),w,h,facecolor=fill,edgecolor=color,lw=.8))
+        ax.text(x+w/2,y+h/2,text,ha='center',va='center',fontsize=size,linespacing=1.35)
+
+    @staticmethod
+    def arrow(ax, points, color='#65747B', dashed=False):
+        for a,b in zip(points[:-2],points[1:-1]):
+            ax.plot([a[0],b[0]],[a[1],b[1]],color=color,lw=.85,ls='--' if dashed else '-')
+        ax.annotate('',xy=points[-1],xytext=points[-2],arrowprops=dict(arrowstyle='->',color=color,lw=.85,ls='--' if dashed else '-'))
+
+    def temporal(self):
+        fig,ax=plt.subplots(figsize=(7.2,5.5));ax.set(xlim=(0,102),ylim=(0,100));ax.axis('off')
+        fig.subplots_adjust(left=.025,right=.99,bottom=.025,top=.98)
+        cut=70; xx=lambda sec:cut+sec*.86
+        ax.axvspan(0,cut,ymin=.27,ymax=.97,color='#F3F7F8',zorder=-3)
+        ax.axvspan(cut,101,ymin=.27,ymax=.97,color='#FCF7EF',zorder=-3)
+        ax.text(34,96,'Available optical observations',ha='center',fontsize=10)
+        ax.text(85.5,96,'Target observations',ha='center',fontsize=10)
+        ax.plot([cut,cut],[29,91],ls='--',color='#414E56',lw=1)
+        ax.text(cut,91,'Input cutoff t',ha='center',va='bottom',fontsize=9)
+        rows=[(81,60,'Phase2_H60: 60 frames / 29.5 s',C['domain']),
+              (70,20,'hist20: 20 frames / 9.5 s / 264-D',C['pure']),
+              (59,5,'hist5: 5 frames / 2 s / 264-D',C['pure'])]
+        for y,L,label,col in rows:
+            ax.text(2,y+2,label,va='center',fontsize=8.5)
+            ax.plot([xx(-(L-1)*.5),cut],[y-3,y-3],lw=4,color=col,solid_capstyle='butt')
+            ax.plot([xx(-(L-1)*.5)]*2,[y-5,y-1],color=col,lw=.8)
+        ax.text(2,85.5,'History control; 32 / 64 / 112-D; not selected by best',fontsize=7.7,color=C['domain'])
+        ax.text(2,47,'Current spectrum: 2047 channels; shape + brightness: 66-D',fontsize=8.5)
+        ax.scatter(cut,46,s=27,color=C['pure'],zorder=3)
+        # Actual time scale; label h=0 separately so it is never mistaken for an input.
+        ax.plot([xx(-30),xx(30)],[34,34],color='#7C8589',lw=.7)
+        for h in [0,15,30]:
+            x=xx(h);ax.scatter(x,34,s=32,color=C['process'],zorder=4)
+            ax.text(x,40,f't + {h} s',ha='center',fontsize=8.5,bbox=dict(facecolor='#FCF7EF',edgecolor='none',pad=1))
+            ax.text(x,29,'h = '+str(h)+' s',ha='center',va='top',fontsize=8)
+        ax.text(2,35,'Sampling interval: 0.5 s',fontsize=8.5)
+        ax.text(86,52,'CO and CO'+r'$_2$'+' flow\nLabels only',ha='center',fontsize=9,linespacing=1.4)
+        self.box(ax,1,10,48,13,'Process at t: elapsed time + raw oxygen counter\npTO: 5-D; pP: + past-only differences, 7-D',color=C['process'],size=8.5)
+        self.box(ax,53,10,48,13,'Candidate inputs: optical / process / fusion\nCurrent fusion: 73-D; historical fusion: 271-D',color=C['final'],size=8.5)
+        ax.text(51,3,'Common support starts at frame 60 (29.5 s); input length is candidate-specific.',ha='center',fontsize=8.5)
+        self.save(fig,'1','01_temporal_mapping','Causal observations and prediction targets on the measurement clock. Bars show actual past-only window spans. Phase2_H60 is an inherited history candidate with fold-dependent 32, 64 or 112 features; it won 27 traditional-subset decisions but no overall best decisions. The 60-frame common evaluation start is a separate support condition. Targets are raw CO and CO2 observations at h = 0, 15 and 30 s; Q2 statistical lags do not shift these labels.')
+
+    def solver(self):
+        fig,ax=plt.subplots(figsize=(7.2,7.4));ax.set(xlim=(0,102),ylim=(0,103));ax.axis('off')
+        fig.subplots_adjust(left=.02,right=.99,bottom=.02,top=.985)
+        ax.add_patch(Rectangle((1,64),99,38,fc='#F3F7F8',ec='#9AA9AF',lw=.8))
+        ax.text(50.5,99,'Training only: 9 heats; inner LOHO = 8 fit + 1 validation',ha='center',fontsize=10)
+        self.box(ax,3,80,36,14,'G: global_best\nOptical / process / fusion candidates\nPooled training; score J(G)',color=C['pure'])
+        self.box(ax,43,80,55,14,'E: Phase 4 Fusion-Context Selected Candidate\nglobal / equal / reliability / distance / hybrid\ngroup / blend / algorithm stacking; score J(E)',color=C['final'],size=8.3)
+        self.box(ax,18,66,65,10,r'$\eta=1\{J(E)<J(G)\}$'+'; ties retain G\nSelect independently for each gas and lead',color='#5F6C73',size=9)
+        self.arrow(ax,[(21,80),(21,76)]);self.arrow(ax,[(71,80),(71,76)])
+        self.box(ax,18,57,65,6,'Refit chosen models and training-state summaries on 9 heats',size=8.3)
+        self.arrow(ax,[(50,66),(50,63)])
+        ax.text(50,54.2,'Held-out heat: current observations enter frozen prediction rules',ha='center',fontsize=9)
+        self.box(ax,1,35,19,11,'Current input\n'+r'$x_i(t),\ s_i(t)$',color=C['process'])
+        self.box(ax,28,45,18,7,'Global prediction G',color=C['pure'],size=8)
+        self.box(ax,28,31,18,9,'Expert predictions\n'+r'$f_m(x_i(t))$',color=C['pure'],size=8.5)
+        self.box(ax,28,13,18,11,'State distances\n'+r'$D_m(t)=\min_r$'+'\n'+r'$|\!|s_i(t)-b_{mr}|\!|^2/d$',size=8)
+        self.box(ax,51,13,19,11,'Training reliability\n'+r'$E_{m,g,h}$',color=C['domain'],size=8.5)
+        self.box(ax,51,31,19,9,'Current weights: softmax(u)\n'+r'$u_m=-(D_m+E_m)/\theta$',color=C['domain'],size=7.9)
+        self.box(ax,76,31,24,9,'Selected E output\nWeighted experts or other\nlocked context candidate',color=C['final'],size=8)
+        self.box(ax,76,45,24,7,r'Final: $(1-\eta)G+\eta E$',color=C['final'],size=8.5)
+        # Current observations feed both prediction and state routing.
+        self.arrow(ax,[(20,40),(24,40),(24,48.5),(28,48.5)],color=C['process'])
+        self.arrow(ax,[(20,38),(24,38),(24,35.5),(28,35.5)],color=C['process'])
+        self.arrow(ax,[(20,36),(23,36),(23,18.5),(28,18.5)],color=C['process'])
+        self.arrow(ax,[(46,18.5),(48.5,18.5),(48.5,35.5),(51,35.5)])
+        self.arrow(ax,[(60.5,24),(60.5,31)])
+        self.arrow(ax,[(70,35.5),(76,35.5)])
+        self.arrow(ax,[(37,40),(37,42),(81,42),(81,40)])
+        self.arrow(ax,[(46,48.5),(76,48.5)])
+        self.arrow(ax,[(94,40),(94,45)])
+        # Training summaries supply expert reliability, anchors and fixed predictors.
+        self.arrow(ax,[(36,57),(36,52)],dashed=True)
+        self.arrow(ax,[(47,57),(47,26),(37,26),(37,24)],dashed=True)
+        self.arrow(ax,[(47,35.5),(46,35.5)],dashed=True)
+        self.arrow(ax,[(72,57),(72,18.5),(70,18.5)],dashed=True)
+        ax.text(5,9,'Live inputs: no gas labels; no test-heat fitting',fontsize=8.5,color=C['process'])
+        self.box(ax,76,2,24,7,'Held-out labels\n'+r'$y_i(t+h)$',color='#7D8589',size=8.5)
+        self.box(ax,76,14,24,7,'Test evaluation only',color='#7D8589',size=8.5)
+        self.arrow(ax,[(88,9),(88,14)])
+        self.arrow(ax,[(100,48.5),(101,48.5),(101,17.5),(100,17.5)])
+        ax.text(2,1.5,'Dashed arrows: fitted models / training-state summaries',fontsize=8,color='#62737A')
+        self.save(fig,'2','02_combination_solver','Training-only optimization and held-out inference. G denotes global_best; E is the Phase 4 Fusion-Context Selected Candidate and may itself be global. Current observations feed both expert predictions and state distances; training summaries supply anchors and reliability. The displayed dynamic weighting is one candidate mechanism, not a mandatory operation of every E. Held-out gas labels connect only to final evaluation.')
 
     def spectra(self):
         examples=self.d.spectral_examples();fig=plt.figure(figsize=(7.2,5.35))
@@ -126,7 +179,7 @@ class Figures:
             ax.set(xlabel='Wavelength (nm)',ylabel=ylabel,xlim=(lo,hi));ax.set_title(title,pad=9);self.clean(ax)
             ax.legend(frameon=False,loc='upper right',fontsize=8)
         fig.subplots_adjust(left=.1,right=.98,top=.93,bottom=.1)
-        self.save(fig,'2','02_spectral_structure','Original wavelength coverage and two same-frame spectra selected by observable time/oxygen proximity to the heat-equal pooled state center. Absolute intensity is separated from aligned relative spectral shape; vertical guides mark 64 fixed bands. This descriptive comparison uses no gas labels.')
+        self.save(fig,'A1','A1_spectral_structure','Original wavelength coverage and two same-frame spectra selected by observable time/oxygen proximity to the heat-equal pooled state center. Absolute intensity is separated from aligned relative spectral shape; vertical guides mark 64 fixed bands. This descriptive comparison uses no gas labels.')
 
     def transfer(self):
         fig=plt.figure(figsize=(7.2,8.0));gs=fig.add_gridspec(4,2,height_ratios=[1,1,1,.045],hspace=.34,wspace=.38)
@@ -146,7 +199,7 @@ class Figures:
         fig.subplots_adjust(left=.13,right=.985,bottom=.09,top=.955)
         fig.text(.018,.55,'Training source heat',rotation=90,va='center',fontsize=9)
         fig.text(.55,.012,'Prediction target heat',ha='center',fontsize=9)
-        self.save(fig,'3','03_cross_heat_transfer','Zero-lead single-source optical transfer. Rows show Ridge, ExtraTrees and LightGBM; each gas uses one full-range color scale shared across model families. Heat IDs identify source and target; dashed lines separate the four 6B heats from the six 6C heats. White diagonal cells are excluded from transfer evaluation.')
+        self.save(fig,'A2','A2_cross_heat_transfer','Zero-lead single-source optical transfer. Rows show Ridge, ExtraTrees and LightGBM; each gas uses one full-range color scale shared across model families. Heat IDs identify source and target; dashed lines separate the four 6B heats from the six 6C heats. White diagonal cells are excluded from transfer evaluation.')
 
     def controlled(self):
         fig,axs=plt.subplots(2,2,figsize=(7.2,6.15));fig.subplots_adjust(left=.1,right=.98,bottom=.14,top=.93,hspace=.5,wspace=.3)
@@ -169,7 +222,7 @@ class Figures:
                 ax.text(.98,.96,f'{improved}/10 heats improved',transform=ax.transAxes,ha='right',va='top',fontsize=8)
                 self.clean(ax)
         fig.legend(handles=[Line2D([],[],color=C['final'],label='Lower error',lw=1),Line2D([],[],color=C['worse'],label='Higher error',lw=1),Line2D([],[],color='#242424',marker='D',ms=4,label='Equal-heat mean',lw=1.5)],ncol=3,loc='lower center',bbox_to_anchor=(.5,.015),frameon=False)
-        self.save(fig,'4','04_domain_process_pairs','Paired errors of all ten held-out heats with hist5, Ridge and matched support. Upper panels compare global and hard grid-domain mappings; lower panels keep all optical columns fixed while adding time and cumulative oxygen. Each thin line is one heat; diamonds mark equal-heat mean RMSE. Improvement counts compare the last arm with the first.')
+        self.save(fig,'A3','A3_domain_process_pairs','Paired errors of all ten held-out heats with hist5, Ridge and matched support. Upper panels compare global and hard grid-domain mappings; lower panels keep all optical columns fixed while adding time and cumulative oxygen. Each thin line is one heat; diamonds mark equal-heat mean RMSE. Improvement counts compare the last arm with the first.')
 
     def representative(self):
         cases=self.d.representative_cases();fig=plt.figure(figsize=(7.2,7.25));gs=fig.add_gridspec(2,2,hspace=.48,wspace=.3)
@@ -189,57 +242,51 @@ class Figures:
                 ax.set_xlim(z.time_s.min(),z.time_s.max());self.clean(ax);self.clean(err)
         fig.subplots_adjust(left=.09,right=.985,bottom=.075,top=.89)
         self.legend(fig,[('Observed',C['observed'],'-'),('Final policy',C['final'],'-'),('Fixed process LightGBM',C['process'],'--')],y=.99)
-        self.save(fig,'5','05_representative_predictions','Zero-lead dynamic predictions and signed residuals on common primary support. For each gas, cases are rank 5 (lower median) and rank 10 (maximum) of the final-policy held-out RMSE, with heat ID breaking ties. The fixed no-difference process LightGBM is a separately registered baseline, not a replacement final strategy. No temporal smoothing is applied.')
-
-    def lead_and_experts(self):
-        fig,axs=plt.subplots(3,2,figsize=(7.2,7.8),gridspec_kw={'height_ratios':[1,1,1.3]})
-        fig.subplots_adjust(left=.13,right=.98,bottom=.075,top=.9,hspace=.72,wspace=.36)
-        methods=[('time','Time trend',C['time']),('process','Process policy',C['process']),('pure','Optical policy',C['pure']),('final','Final policy',C['final'])]
-        forest=[]
-        for c,gas in enumerate(['co','co2']):
-            ax=axs[0,c]
-            for m,(key,label,col) in enumerate(methods):
-                z=self.d.macro.query('gas == @gas and candidate == @key and evaluation_label == "y"').sort_values('horizon_s')
-                ax.scatter(np.arange(3)+(m-1.5)*.11,z.macro_rmse,s=24,color=col,zorder=4)
-            ax.set(xticks=range(3),xticklabels=['0','15','30'],xlabel='Prediction lead (s)',ylabel=ERROR)
-            ax.set_title(f'({chr(97+c)}) '+GAS[gas]+' / prediction tasks',pad=8);self.clean(ax)
-            ax=axs[1,c];z=self.d.paired.query('gas == @gas and candidate == "final" and baseline == "process"').sort_values('horizon_s')
-            ax.errorbar(range(3),z.mean_paired_gain_percent,yerr=[z.mean_paired_gain_percent-z.ci_low,z.ci_high-z.mean_paired_gain_percent],fmt='o',ms=4,color=C['final'],capsize=3,lw=1)
-            ax.axhline(0,color='#555555',lw=.7);ax.set(xticks=range(3),xticklabels=['0','15','30'],xlim=(-.5,2.5),xlabel='Prediction lead (s)',ylabel='Paired gain (%)')
-            ax.set_title(f'({chr(99+c)}) '+GAS[gas]+' / final vs process policy',pad=8);self.clean(ax)
-            ax=axs[2,c];rows=['global','equal','group_soft_2','hybrid_1.0','selected'];labels=['Global reference','Equal experts','Grouped experts','Adaptive experts','Inner-selected']
-            colors=[C['time'],C['pure'],C['domain'],C['process'],C['final']]
-            for k,(key,col) in enumerate(zip(rows,colors)):
-                z=self.d.ensemble.query('scenario == "fusion" and gas == @gas and candidate == @key').set_index('heat').loc[HEATS]
-                vals=z.gain_percent.to_numpy();rng=np.random.default_rng(42);boot=vals[rng.integers(0,10,(2000,10))].mean(1);low,high=np.quantile(boot,[.025,.975]);mean=vals.mean()
-                if key=='selected':
-                    p=self.d.paired.query('gas == @gas and candidate == "fusion_ensemble_selected" and horizon_s == 0').iloc[0]
-                    low,high=p.ci_low,p.ci_high
-                    assert np.isclose(mean,p.mean_paired_gain_percent)
-                ax.scatter(vals,np.full(10,k)+np.linspace(-.10,.10,10),s=8,color=col,alpha=.28,zorder=2)
-                ax.errorbar(mean,k,xerr=[[mean-low],[high-mean]],fmt='D',ms=3.6,color=col,capsize=2,lw=1,zorder=5)
-                forest.append(dict(scenario='fusion',gas=gas,method=key,mean_gain=mean,ci_low=low,ci_high=high,positive_heats=int((vals>0).sum()),bootstrap_seed=42))
-            ax.axvline(0,color='#555555',lw=.7);ax.set(yticks=range(5),yticklabels=labels,xlabel='Gain over compatible global (%)');ax.invert_yaxis();ax.grid(axis='x',color=C['grid'],lw=.5);ax.set_title(f'({chr(101+c)}) '+GAS[gas]+' / expert combinations at 0 s',pad=8)
-        fig.legend(handles=[Line2D([],[],color=col,marker='o',ls='None',ms=4,label=label) for _,label,col in methods],
-                   ncol=4,loc='upper center',bbox_to_anchor=(.5,.995),frameon=False)
-        pd.DataFrame(forest).to_csv(P/'tables/plot_main_expert_forest.csv',index=False)
-        self.save(fig,'6','06_leads_and_experts','Discrete prediction-lead tasks (upper panels), paired final-policy gains over the process policy (middle panels), and zero-lead fusion-expert gains over compatible global models (lower panels). Dots represent individual heats in the forest panels; diamonds and error bars show equal-heat means and descriptive 95% heat-bootstrap intervals. The three rows use the baselines stated in their panel titles.')
+        self.save(fig,'A4','A4_representative_predictions','Zero-lead dynamic predictions and signed residuals on common primary support. For each gas, cases are rank 5 (lower median) and rank 10 (maximum) of the final-policy held-out RMSE, with heat ID breaking ties. The fixed no-difference process LightGBM is a separately registered baseline, not a replacement final strategy. No temporal smoothing is applied.')
 
     def all_heat_curves(self):
-        for g,gas in enumerate(['co','co2']):
-            for page in range(2):
-                fig,axs=plt.subplots(2,3,figsize=(7.2,5.2));fig.subplots_adjust(left=.075,right=.985,bottom=.11,top=.9,wspace=.36,hspace=.55)
-                for k,heat in enumerate(HEATS[page*5:page*5+5]):
-                    ax=axs.flat[k];z=self.d.curve(heat,gas,full=True);end=z.loc[z.primary_support,'time_s'].max()
-                    ax.axvspan(end,z.time_s.max(),color='#E7E7E7',zorder=0)
-                    for key,col,ls in [('observed',C['observed'],'-'),('optical',C['pure'],'-'),('process_fixed',C['process'],'--'),('final',C['final'],'-')]:ax.plot(z.time_s,z[key],color=col,ls=ls,lw=.75)
-                    ax.set_title(f'({chr(97+k)}) {heat}',pad=7);ax.set(xlabel='Time (s)',ylabel=FLOW,xlim=(z.time_s.min(),z.time_s.max()));self.clean(ax)
-                ax=axs.flat[-1];ax.axis('off')
-                handles=[Line2D([],[],color=C[key],ls=ls,lw=1.2,label=label) for key,label,ls in [('observed','Observed','-'),('pure','Optical policy','-'),('final','Final policy','-'),('process','Fixed process LightGBM','--')]]
-                ax.legend(handles=handles,loc='upper left',frameon=False,fontsize=8.5,handlelength=2)
-                ax.text(.05,.25,'Gray tail: outside primary support.\nFixed baseline shown only within\nits registered primary support.\nAll curves are unsmoothed.',transform=ax.transAxes,fontsize=8.5,va='center',linespacing=1.6)
-                n=g*2+page+1
-                self.save(fig,'A'+str(n),f'A{n}_all_heat_{gas}_{page+1}',f'All held-out {"CO" if gas=="co" else "CO₂"} predictions for heats {page*5+1} to {page*5+5}. Gray tails extend beyond the primary evaluation support; final and optical predictions use recorded packet replay. The fixed process LightGBM is shown on its registered primary support.',placement='附录')
+        for k,gas in enumerate(['co','co2']):
+            fig,axs=plt.subplots(5,2,figsize=(7.2,8.7),sharex=True,sharey=True)
+            curves=[self.d.curve(h,gas) for h in HEATS]
+            ymax=max(max(z.observed.max(),z.final.max()) for z in curves)*1.16
+            xmax=max(z.time_s.max() for z in curves)
+            for n,(heat,z) in enumerate(zip(HEATS,curves)):
+                ax=axs.flat[n];ax.plot(z.time_s,z.observed,color=C['observed'],lw=.85)
+                ax.plot(z.time_s,z.final,color=C['final'],lw=.9)
+                rmse=np.sqrt(np.mean(z.final_residual**2))
+                ax.set_title(f'({chr(97+n)}) {heat}',pad=7)
+                ax.text(.97,.92,f'RMSE {rmse:.2f}',transform=ax.transAxes,ha='right',va='top',fontsize=7.8)
+                ax.set(xlim=(0,xmax),ylim=(0,ymax));self.clean(ax)
+                if n%2==0:ax.set_ylabel(FLOW)
+                if n>=8:ax.set_xlabel('Time (s)')
+                # Full-replay values remain cached for appendix support checks.
+                self.d.curve(heat,gas,full=True)
+            fig.subplots_adjust(left=.085,right=.985,bottom=.065,top=.93,hspace=.55,wspace=.16)
+            self.legend(fig,[('Observed',C['observed'],'-'),('Final policy',C['final'],'-')],y=.99)
+            self.save(fig,str(3+k),f'0{3+k}_all_heat_{gas}',f'All ten held-out {"CO" if gas=="co" else "CO2"} trajectories at zero lead, in fixed heat order. Only observed and Final-policy outputs are drawn, without smoothing. Panels share the same gas-specific flow scale. Each RMSE uses the same primary source support as the main comparison table.')
+
+    def combination_comparison(self):
+        fig,axs=plt.subplots(1,2,figsize=(7.2,3.6));records=[]
+        keys=['global_best','fusion_global_compatible','fusion_group','fusion_adaptive','fusion_ensemble_selected','final']
+        labels=['G: global best','Compatible global','Grouped context','Adaptive context','E: context-selected','Final rule']
+        colors=[C['pure'],C['time'],C['domain'],C['process'],C['final'],'#244B49']
+        for c,gas in enumerate(['co','co2']):
+            ax=axs[c]
+            for n,(key,col) in enumerate(zip(keys,colors)):
+                z=self.d.primary.query('candidate == @key and gas == @gas and horizon_s == 0 and evaluation_label == "y"').set_index('outer').loc[HEATS]
+                vals=z.rmse.to_numpy();mean=vals.mean()
+                ax.scatter(vals,np.full(10,n)+np.linspace(-.13,.13,10),s=13,color=col,alpha=.38)
+                ax.scatter(mean,n,s=30,marker='D',color=col,edgecolor='white',lw=.5,zorder=5)
+                ax.annotate(f'{mean:.3f}',(mean,n),xytext=(5,-3),textcoords='offset points',fontsize=8)
+                records.extend(dict(gas=gas,candidate=key,heat=h,rmse=float(v),macro_rmse=float(mean)) for h,v in zip(HEATS,vals))
+            ax.set(yticks=range(len(keys)),yticklabels=labels,xlabel=ERROR);ax.invert_yaxis()
+            ax.set_xlim(0,max(self.d.primary.query('gas == @gas and horizon_s == 0 and evaluation_label == "y" and candidate in @keys').rmse)*1.12)
+            ax.set_title(f'({chr(97+c)}) '+GAS[gas]+' / global and context strategies',pad=10)
+            ax.grid(axis='x',color=C['grid'],lw=.5);ax.set_axisbelow(True)
+            ax.tick_params(axis='y',length=0,labelsize=8)
+        fig.subplots_adjust(left=.19,right=.97,top=.87,bottom=.16,wspace=.85)
+        pd.DataFrame(records).to_csv(P/'tables/plot_main_combinations.csv',index=False)
+        self.save(fig,'5','05_combination_comparison','Global, grouped, adaptive, context-selected and Final policies under identical zero-lead support. Faint dots retain all ten heat errors; diamonds and labels show equal-heat means. G and the compatible global are different model pools. E may select a global candidate; Final applies the registered training-only branch decision.')
 
     def expert_appendix(self):
         fig,axs=plt.subplots(2,2,figsize=(7.2,6.6));fig.subplots_adjust(left=.16,right=.985,bottom=.09,top=.94,hspace=.37,wspace=.68)
@@ -303,16 +350,14 @@ class Figures:
             if path.is_file() and (path.name=='layout_preview.png' or (path.suffix in ['.png','.svg','.pdf'] and path.stem not in valid)):path.unlink()
         for path in previews.glob('*.png'):
             if path.stem not in valid:path.unlink()
-        review_status = ('**状态：当前十二图目录。** 题目、模型与图表的重组决定见[对应审查](题目模型与图表证据对应审查.md)；四张核心图为待实施方案，下列为现存草稿图集。\n\n'
-                         if (P/'notes/题目模型与图表证据对应审查.md').exists() else '')
-        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n'+review_status+'正文六图，附录六图。正文采用科研方法图、实测光谱、迁移热图、逐炉配对、预测与残差、提前量与专家区间六种表达。所有图在本阶段维护唯一正式输出；历史研究图保持原样。\n\n'+
+        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n当前正文四小节、五图，附录六图。图1定义输入时钟，图2解释训练内选择与实时路由，图3—4呈现全部十炉，图5比较全局与组合策略。图内英文及数字统一真实Times New Roman，整图图题保留在可编辑正文。\n\n'+
             '\n\n'.join(f"## Figure {r['figure']}\n\n{r['caption']}\n\n位置：{r['placement']}；[PNG](../{r['png']})；[SVG](../{r['png'][:-4]}.svg)；[PDF](../{r['png'][:-4]}.pdf)。" for r in self.entries)+
-            '\n\n数据来源及本机绘图数据见[绘图数据清单](../audit/figure_data_manifest.json)。包含原始观测的绘图数据仅保留在本地缓存，模型指标不变。\n')
-        print('Six main figures and six appendix figures exported with embedded Times New Roman')
+            '\n\nVIP与H图复用[补充研究图集](../../research/reference_supplement/figures/)，不复制数值或图片。数据来源与本机绘图CSV见[绘图数据清单](../audit/figure_data_manifest.json)。全部十炉原始观测与逐帧绘图值仅存本地缓存，未上传Git。\n')
+        print('Five main figures and six appendix figures exported with embedded Times New Roman')
 
 
 def run():
-    f=Figures();f.framework();f.spectra();f.transfer();f.controlled();f.representative();f.lead_and_experts();f.all_heat_curves();f.expert_appendix();f.residual_appendix();f.finish()
+    f=Figures();f.temporal();f.solver();f.all_heat_curves();f.combination_comparison();f.spectra();f.transfer();f.controlled();f.representative();f.expert_appendix();f.residual_appendix();f.finish()
 
 
 if __name__=='__main__':run()

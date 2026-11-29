@@ -19,6 +19,9 @@ def run():
     before = json.loads((P/'audit/frozen_before_phase8.json').read_text())
     for row in before['files']:
         check(sha(ROOT/row['path']) == row['sha256'], 'frozen_tracked_files')
+    current_frozen=json.loads((P/'audit/revision_frozen_sources.json').read_text())
+    for row in current_frozen['files']:
+        check(sha(ROOT/row['path']) == row['sha256'], 'revision_frozen_scientific_evidence')
     for row in json.loads((P/'audit/source_manifest.json').read_text()):
         check(sha(ROOT/row['path']) == row['sha256'], 'result_source_hashes')
     from problem3.continuous.src.common import fingerprint_sources
@@ -41,10 +44,10 @@ def run():
 
     paper = P/'paper/第三问论文正文.md'
     text = paper.read_text()
-    check(len(re.findall(r'^## [1-7] ', text, re.M)) == 7, 'seven_paper_sections')
-    check(len(re.findall(r'^\*\*Table \d\.', text, re.M)) == 5, 'five_manuscript_tables')
-    check(len(re.findall(r'!\[', text)) == 12, 'six_main_and_six_appendix_figures')
-    check(re.findall(r'^\*Figure ([1-6])\.',text,re.M)==list('123456'), 'main_figure_order')
+    check(re.findall(r'^## (3\.[1-4]) ', text, re.M)==['3.1','3.2','3.3','3.4'], 'four_paper_subsections')
+    check(len(re.findall(r'^\*\*Table \d\.', text, re.M)) == 4, 'four_main_manuscript_tables')
+    check(len(re.findall(r'!\[', text)) == 13, 'five_main_six_appendix_two_inherited_figures')
+    check(re.findall(r'^\*Figure ([1-5])\.',text,re.M)==list('12345'), 'main_figure_order')
     check(text.count(r'\[') == text.count(r'\]'), 'display_math_delimiters')
     for md in P.rglob('*.md'):
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', md.read_text()):
@@ -56,8 +59,47 @@ def run():
                 for line in block.strip().splitlines()]
         check(rows[0] == table['headers'] and rows[2:] == table['rows'], 'numeric_markdown_table_rows')
 
+    for table in json.loads((P/'audit/supplement_table_bindings.json').read_text()):
+        block=re.search(r'<!-- '+table['slot']+r' -->\n(.*?)\n<!-- END_'+table['slot']+r' -->',text,re.S)[1]
+        rows=[[c.strip() for c in line.strip().strip('|').split('|')] for line in block.strip().splitlines()]
+        check(rows[0]==table['headers'] and rows[2:]==table['rows'], 'supplement_tables_bound_to_existing_results')
+    check('placeholder' not in text and 'Phase 4 Fusion-Context Selected Candidate' in text, 'complete_manuscript_and_E_identity')
+    dim=pd.read_csv(P/'tables/review_history_dimensions.csv')
+    check(len(dim)==60 and dim.history_feature_dim.value_counts().to_dict()=={112:33,32:24,64:3}, 'H60_actual_feature_dimensions')
+    check(dim.history_frames.eq(60).all() and dim.span_s.eq(29.5).all(), 'H60_input_is_distinct_from_common_support')
+    model_bindings=json.loads((P/'audit/revision_model_bindings.json').read_text())
+    for row in model_bindings['sources']:
+        check(sha(ROOT/row['path'])==row['sha256'], 'formula_code_and_result_sources')
+    choices=pd.read_csv(BASE/'phase3/results/choices.csv')
+    check(choices[choices.chosen.eq('Phase2_H60')].groupby('group').size().to_dict()=={'traditional':27}, 'H60_selection_roles')
+    # Independently recompute distances and current weights from saved inputs/contexts.
+    # No Context object or fitting entry point is invoked here.
+    from scipy.special import softmax
+    from pathlib import Path
+    datafolder=Path(json.loads((BASE/'research/cache/continuous/data_current.json').read_text())['folder'])
+    routing_errors=[]
+    for heat in pd.read_csv(BASE/'final/tables/heat_index.csv').heat:
+        context=json.loads((BASE/f'phase4/results/{heat}_fusion_context.json').read_text())
+        check(heat not in context['train'] and len(context['train'])==9, 'routing_uses_training_only_context')
+        with np.load(datafolder/f'{heat}.npz') as d:
+            state=(d['fusion'][d['idx']]-np.array(context['mu']))/np.array(context['sd'])
+        anchors=np.array(context['anchors']);E=np.array(context['errors'])
+        D=np.min(np.mean((state[:,None,None,:]-anchors[None,:,:,:])**2,axis=-1),axis=2)
+        with np.load(BASE/f'phase4/results/{heat}_fusion_routing.npz') as saved:
+            check(np.allclose(D,saved['distance'],rtol=1e-6,atol=1e-6), 'diagram_distance_formula_matches_saved_routing')
+            for temperature in [.3,1.,3.]:
+                w=softmax(-(D[:,:,None]+E[None,:,:])/temperature,axis=1)
+                delta=float(np.max(np.abs(w-saved['hybrid_'+str(temperature)])))
+                routing_errors.append(delta)
+                check(delta<1e-6, 'diagram_dynamic_weight_formula_matches_saved_routing')
+                check((w>=0).all() and np.allclose(w.sum(1),1), 'expert_simplex_constraints')
+    # Diagram wording and dependencies are reviewed alongside the actual source bindings.
+    first=(P/'figures/01_temporal_mapping.svg').read_text()
+    second=(P/'figures/02_combination_solver.svg').read_text()
+    check(all(v in first for v in ['Phase2_H60','29.5','hist5','hist20','Common support','Input cutoff']), 'temporal_figure_input_identities')
+    check(all(v in second for v in ['Phase 4 Fusion-Context Selected Candidate','State distances','Training reliability','Current weights','Expert predictions','Test evaluation only']), 'solver_figure_information_flow_labels')
     figures = pd.read_csv(P/'tables/figure_registry.csv')
-    check(len(figures)==12 and figures.placement.eq('正文').sum()==6, 'figure_registry_roles')
+    check(len(figures)==11 and figures.placement.eq('正文').sum()==5, 'figure_registry_roles')
     for row in figures.itertuples():
         check(sha(P/row.png) == row.image_sha256, 'figure_hashes')
         check(sha(BASE/row.data_source) == row.data_sha256, 'plot_source_hashes')
@@ -98,7 +140,7 @@ def run():
         name=fig['name']
         check(Image.open(P/'figures'/(name+'.png')).size==(round(fig['width_inches']*300),round(fig['height_inches']*300)), '300_dpi_paper_width')
         check((P/'figures/previews'/(name+'.png')).exists(), 'one_current_PDF_preview')
-    check(len(list((P/'figures/previews').glob('*.png')))==12 and len(list((P/'figures').glob('*.png')))==12, 'no_superseded_figure_outputs')
+    check(len(list((P/'figures/previews').glob('*.png')))==11 and len(list((P/'figures').glob('*.png')))==11, 'no_superseded_figure_outputs')
 
     primary = pd.read_csv(P/'tables/01_primary_policy.csv')
     claims = []
@@ -132,18 +174,19 @@ def run():
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                 check(node.func.attr not in {'fit', 'fit_transform', 'backward', 'step'}, 'no_training_calls')
+    check(not (P/'tables/plot_main_expert_forest.csv').exists(), 'superseded_mixed_plot_table_removed')
     check(not list(P.rglob('*.docx')), 'Markdown_only_document_format')
     test_log = __import__('pathlib').Path('/tmp/apmcm-phase8-pytest.log')
     if test_log.exists():
         match = re.search(r'(\d+) passed.* in ([\d.]+)s', test_log.read_text())
-        check(match is not None and int(match[1]) == 72, 'problem3_regression_tests')
+        check(match is not None and int(match[1]) == 108, 'problem3_regression_tests')
         tests = dict(passed=int(match[1]), seconds=float(match[2]), command='python -m pytest problem3 -q')
     else:
         tests = dict(status='not run in this environment')
     dump(P/'audit/validation.json', dict(passed=True, checks_by_category=counts,
           frozen_files=len(before['files']), frozen_input_files=len(inputs),
           macro_rows=len(registry), metric_equalities=20830, existing_training_units=actual,
-          new_model_fits=0, main_figures=6, appendix_figures=6, tables=5,
+          new_model_fits=0, protected_revision_files=len(current_frozen['files']), routing_weight_max_abs_difference=max(routing_errors), main_figures=5, appendix_figures=6, inherited_appendix_figures=2, tables=4,
           chinese_characters=sum('\u4e00' <= c <= '\u9fff' for c in text), regression_tests=tests))
     print('Phase8 manuscript, provenance, fonts and frozen-evidence checks passed')
 

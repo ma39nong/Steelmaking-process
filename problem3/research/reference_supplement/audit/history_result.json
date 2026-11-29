@@ -1,0 +1,55 @@
+{
+  "status": "completed",
+  "signature": {
+    "protocol_sha": "3917f300ac548b35aba5bf5dcdd8e0858d0fc5564e283fb20bd14dc8de791bd2",
+    "engine_sha": "8610725e6ddb9f7e826c523f183bd2f8e3766de1cc950b13aaaad06847c5e9b0",
+    "evidence": {
+      "diagnostic_mode": "retrospective_sampling_clock",
+      "raw_past_values_confirmed": true,
+      "raw_history_available": false,
+      "observation_timestamp_is_availability_time": false,
+      "actual_arrival_times_present": false,
+      "source": "User supplementary reply: sampling-time retrospective diagnostic is authorized even without arrival times; strictly separate from Final and real-time deployment",
+      "research_scope": "offline retrospective incremental-information diagnosis only",
+      "input_clock": "0.5*(sequence-sequence0); past raw observations only; actual packet/measurement arrival not recorded"
+    },
+    "inputs": {
+      "problem2/final/data/6B03205_q2_processed.npz": "e3ae760723c9cc1c073814e3f5c9e75b9f88c114baece271b31dd9ef812c9364",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6B03205.npz": "e79c99b7bca623e88301f4f0f2279227c4353e2a7b643fca73c50a817efbcc25",
+      "problem2/final/data/6B03206_q2_processed.npz": "6601d29f2905697fed63d143136b389d96075d61801f0d28b0c985d2ca9f7c05",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6B03206.npz": "6a18ab3d97f4349dd9f5682b69cf0a5ae49c15ae83a1f31abaf0c40aa4c85442",
+      "problem2/final/data/6B03270_q2_processed.npz": "0bea859aa9c1cd3621de9dc2b28d0c2e60e3b7e1a24d10e1e887b595ef8fbd90",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6B03270.npz": "5ce39da76429bc8280a6566df0bad6b01b71b13512230554c58a0439e382129a",
+      "problem2/final/data/6B03271_q2_processed.npz": "e53fb47c4f416d87c9a980b168757b1277d4dd2851e42fd249b44d0456b232ee",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6B03271.npz": "13b1dc3041b06f24bfceaab15637842da1f9036d11126801ea9aa289b1f698e4",
+      "problem2/final/data/6C02057_q2_processed.npz": "1a47b5472a24ed0de7010d6b913c8096979b014e20c2a70e164ed1133731fdba",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02057.npz": "49f59e9cf2af5bc40a20bfb2fcc85f5e2590954a31910f75aaf710c9569c9cba",
+      "problem2/final/data/6C02058_q2_processed.npz": "0b129b93a6edf6680fcdfeaf3b2a915c282a1b4d2c2509f41ffd2a80e24965de",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02058.npz": "a646a7ccf965a1301ec2c6baac96a4d31a5e636e89e264cbd4e0ac4735ed32c2",
+      "problem2/final/data/6C02059_q2_processed.npz": "fb6bf38615e055b2a6f474b26f3dd2800d7c3a8a285c3fa050b7be93c1efcdcc",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02059.npz": "8bee26dc1b78c4e0672dd9cd557ee9e1908e4b52cdfea392d309c081874d0851",
+      "problem2/final/data/6C02060_q2_processed.npz": "be63b3e730ddd526211131fb6eec00295530b8b182e5955c10d0c321b9a3def1",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02060.npz": "a95afd79a810b8aa090962ff6bf992f6126ad41a26c4d844c8bc16face2c9477",
+      "problem2/final/data/6C02107_q2_processed.npz": "b1d701c3526cedef5374c492d1ef117fbec46637131146e1210358751fccc3a3",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02107.npz": "fce8c66c59bf6a570ac7fc61cd6f967d4d83dc361f25a54ba4403f5737f0e69e",
+      "problem2/final/data/6C02108_q2_processed.npz": "25a007fa414d8140c60a47d3297e349136e8bb9c2cb53ad60c1f7b28f3953977",
+      "/home/user/APMCM-B/problem3/research/cache/continuous/data/627b3f811e04c546d6a06a4e/6C02108.npz": "efd026567c7fd4ba795052e7f34fd395e707e19972e7c6dba39f57fc4f3f8bc3"
+    },
+    "lags_frames": [
+      1,
+      2,
+      4,
+      10,
+      20
+    ],
+    "alphas": [
+      0.001,
+      0.1,
+      10.0
+    ]
+  },
+  "fit_sets": 440,
+  "outer_tasks": 240,
+  "predictions_cache": "/home/user/APMCM-B/problem3/research/cache/reference_supplement/history/71f151ca2f5d5fee65817fb7",
+  "seconds": 1.5781792169436812
+}

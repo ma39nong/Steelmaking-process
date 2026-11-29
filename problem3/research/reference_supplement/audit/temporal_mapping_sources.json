@@ -1,0 +1,411 @@
+{
+  "sampling_s": 0.5,
+  "horizons_s": [
+    0,
+    15,
+    30
+  ],
+  "common_history_frames": 60,
+  "common_reserved_future_s": 60,
+  "optical_hist5_span_s": 2.0,
+  "optical_hist20_span_s": 9.5,
+  "common_history_span_s": 29.5,
+  "process_difference_frames": [
+    4,
+    20
+  ],
+  "process_difference_span_s": [
+    2,
+    10
+  ],
+  "selected_neural_history": {
+    "MLP": 1,
+    "MLP_independent": 1,
+    "FFT_MLP": 1,
+    "Poly_MLP": 1,
+    "History_MLP": 1,
+    "CNN": 1,
+    "TCN5": 5,
+    "TCN20": 20,
+    "GRU20": 20,
+    "CNN_TCN20": 20,
+    "Fusion_TCN20": 20,
+    "Process_MLP": 1
+  },
+  "support": [
+    {
+      "heat": "6B03205",
+      "frames": 1479,
+      "valid_samples": 1300,
+      "first_source_s": 29.5,
+      "last_source_s": 679.0,
+      "first_source_index": 59,
+      "last_source_index": 1358,
+      "last_target_s": 709.0
+    },
+    {
+      "heat": "6B03206",
+      "frames": 1311,
+      "valid_samples": 1132,
+      "first_source_s": 29.5,
+      "last_source_s": 595.0,
+      "first_source_index": 59,
+      "last_source_index": 1190,
+      "last_target_s": 625.0
+    },
+    {
+      "heat": "6B03270",
+      "frames": 1413,
+      "valid_samples": 1234,
+      "first_source_s": 29.5,
+      "last_source_s": 646.0,
+      "first_source_index": 59,
+      "last_source_index": 1292,
+      "last_target_s": 676.0
+    },
+    {
+      "heat": "6B03271",
+      "frames": 1420,
+      "valid_samples": 1241,
+      "first_source_s": 29.5,
+      "last_source_s": 649.5,
+      "first_source_index": 59,
+      "last_source_index": 1299,
+      "last_target_s": 679.5
+    },
+    {
+      "heat": "6C02057",
+      "frames": 775,
+      "valid_samples": 596,
+      "first_source_s": 29.5,
+      "last_source_s": 327.0,
+      "first_source_index": 59,
+      "last_source_index": 654,
+      "last_target_s": 357.0
+    },
+    {
+      "heat": "6C02058",
+      "frames": 1343,
+      "valid_samples": 1164,
+      "first_source_s": 29.5,
+      "last_source_s": 611.0,
+      "first_source_index": 59,
+      "last_source_index": 1222,
+      "last_target_s": 641.0
+    },
+    {
+      "heat": "6C02059",
+      "frames": 1555,
+      "valid_samples": 1376,
+      "first_source_s": 29.5,
+      "last_source_s": 717.0,
+      "first_source_index": 59,
+      "last_source_index": 1434,
+      "last_target_s": 747.0
+    },
+    {
+      "heat": "6C02060",
+      "frames": 1373,
+      "valid_samples": 1194,
+      "first_source_s": 29.5,
+      "last_source_s": 626.0,
+      "first_source_index": 59,
+      "last_source_index": 1252,
+      "last_target_s": 656.0
+    },
+    {
+      "heat": "6C02107",
+      "frames": 1459,
+      "valid_samples": 1280,
+      "first_source_s": 29.5,
+      "last_source_s": 669.0,
+      "first_source_index": 59,
+      "last_source_index": 1338,
+      "last_target_s": 699.0
+    },
+    {
+      "heat": "6C02108",
+      "frames": 1461,
+      "valid_samples": 1282,
+      "first_source_s": 29.5,
+      "last_source_s": 670.0,
+      "first_source_index": 59,
+      "last_source_index": 1340,
+      "last_target_s": 700.0
+    }
+  ],
+  "final_counts": [
+    {
+      "horizon_s": 0,
+      "gas": "co",
+      "chosen": "ensemble:blend_0.25",
+      "folds": 1
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co",
+      "chosen": "global:ET_F",
+      "folds": 2
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co",
+      "chosen": "global:Process_MLP",
+      "folds": 4
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co",
+      "chosen": "global:XGB_F",
+      "folds": 3
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co2",
+      "chosen": "ensemble:blend_0.25",
+      "folds": 1
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co2",
+      "chosen": "global:L_P",
+      "folds": 2
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co2",
+      "chosen": "global:Process_MLP",
+      "folds": 1
+    },
+    {
+      "horizon_s": 0,
+      "gas": "co2",
+      "chosen": "global:XGB_F",
+      "folds": 6
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co",
+      "chosen": "global:ET_F",
+      "folds": 1
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co",
+      "chosen": "global:Process_MLP",
+      "folds": 7
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co",
+      "chosen": "global:XGB_F",
+      "folds": 2
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co2",
+      "chosen": "ensemble:algorithm_stack",
+      "folds": 1
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co2",
+      "chosen": "global:L_P",
+      "folds": 2
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co2",
+      "chosen": "global:Process_MLP",
+      "folds": 6
+    },
+    {
+      "horizon_s": 15,
+      "gas": "co2",
+      "chosen": "global:XGB_F",
+      "folds": 1
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co",
+      "chosen": "ensemble:algorithm_equal",
+      "folds": 1
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co",
+      "chosen": "global:ET_F",
+      "folds": 1
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co",
+      "chosen": "global:Process_MLP",
+      "folds": 5
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co",
+      "chosen": "global:XGB_F",
+      "folds": 3
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co2",
+      "chosen": "ensemble:algorithm_stack",
+      "folds": 1
+    },
+    {
+      "horizon_s": 30,
+      "gas": "co2",
+      "chosen": "global:Process_MLP",
+      "folds": 9
+    }
+  ],
+  "global_pool": [
+    "T_a001",
+    "T_a1",
+    "T_a10",
+    "O_a1",
+    "TO_a1",
+    "P_a001",
+    "P_a1",
+    "P_a10",
+    "L_P",
+    "ET_P",
+    "SVR_P",
+    "Process_MLP",
+    "B_a1",
+    "raw_a001",
+    "raw_a1",
+    "raw_a10",
+    "shape_a1",
+    "shape_a10",
+    "logshape_a1",
+    "logshape_a10",
+    "joint_a1",
+    "joint_a10",
+    "hist5_a1",
+    "hist5_a10",
+    "L_S",
+    "PLS4",
+    "PCA16_Ridge",
+    "FFT_Ridge",
+    "FFT_LGBM",
+    "Wavelet_Ridge",
+    "ET_S",
+    "XGB_S",
+    "Cat_S",
+    "SVR_S",
+    "MLP",
+    "MLP_independent",
+    "FFT_MLP",
+    "Poly_MLP",
+    "History_MLP",
+    "CNN",
+    "TCN5",
+    "TCN20",
+    "GRU20",
+    "CNN_TCN20",
+    "Phase2_F0",
+    "Phase2_F1_prior",
+    "Phase2_F2",
+    "Phase2_F3_single",
+    "Phase2_F3_joint",
+    "Phase2_H5",
+    "Phase2_H20",
+    "Phase2_H60",
+    "F_a1",
+    "F_a10",
+    "L_F",
+    "ET_F",
+    "XGB_F",
+    "Cat_F",
+    "SVR_F",
+    "Fusion_TCN20",
+    "TJ_joint_0.001",
+    "TJ_joint_0.1",
+    "TJ_joint_10.0",
+    "TJ_hist5_0.001",
+    "TJ_hist5_0.1",
+    "TJ_hist5_10.0",
+    "TR_0",
+    "TR_05",
+    "TR_1",
+    "PR_0",
+    "PR_05",
+    "PR_1",
+    "L_R"
+  ],
+  "expert_configs": {
+    "spectral": [
+      {
+        "algorithm": "ridge",
+        "feature": "hist5",
+        "alpha": 0.1
+      },
+      {
+        "algorithm": "extra",
+        "feature": "hist5"
+      },
+      {
+        "algorithm": "lgbm",
+        "feature": "hist5"
+      }
+    ],
+    "fusion": [
+      {
+        "algorithm": "ridge",
+        "feature": "fusion",
+        "alpha": 0.1
+      },
+      {
+        "algorithm": "extra",
+        "feature": "fusion_hist"
+      },
+      {
+        "algorithm": "lgbm",
+        "feature": "fusion"
+      }
+    ]
+  },
+  "expert_strategies": [
+    "global",
+    "equal",
+    "reliability_0.3",
+    "reliability_1.0",
+    "reliability_3.0",
+    "group_hard_2",
+    "group_hard_3",
+    "group_soft_2",
+    "group_soft_3",
+    "distance_0.3",
+    "distance_1.0",
+    "distance_3.0",
+    "hybrid_0.3",
+    "hybrid_1.0",
+    "hybrid_3.0",
+    "hybrid_ema",
+    "blend_0.25",
+    "blend_0.5",
+    "blend_1.0",
+    "algorithm_equal",
+    "algorithm_stack",
+    "dual_stack"
+  ],
+  "sources": {
+    "problem3/continuous/src/data.py": "9ba635fecb48fc70bce9f616767471485a58cb91355885c99d3327d7e3e1e054",
+    "problem3/phase2/src/features.py": "8891330c6260ea2ce13ee9a85283357cf2dd1bd41a17eff8fb63b8502652229a",
+    "problem3/phase2/configs/protocol.json": "b8ec4089a48f267ee3d8abc94bdd43163362772ccc8663258e53a34cc6c92b08",
+    "problem3/phase3/configs/neural_candidates.json": "57b41aac15ccbc3264b780d364395bd98f55c9e2f7d8ee22f542e525d070f604",
+    "problem3/phase3/configs/policy_groups.json": "a56f807d86dc9e3d978afbc939b5a0dcef1b01fb951f8aa9c435afbddff65152",
+    "problem3/phase4/src/ensembles.py": "cb7a060581294bc40bfc0a7a1089a53cf8028d2f60b6fc33644597a1d88c9ed1",
+    "problem3/phase5/src/select.py": "0f1b06c038ba8e9faee12752675ba7b716bc926cd032c44afcc1ccf53c10b5c1",
+    "problem3/phase5/src/runtime.py": "183837555c5a1f6cd8a897bbd8c44ce1895fafa716b569dc8b8235f37c33e21d",
+    "problem3/phase8/tables/review_target_time_mapping.csv": "59c924589b8cb797312e0ff3cf3a2a14d2134a3fee96423a18b751c6a74efdc4",
+    "problem3/phase8/tables/review_final_strategy_identity.csv": "766c6002756025387e834edddaa11e374a6ae8d6befd077f0f7d8992c454e45b",
+    "problem3/phase8/tables/review_q2_prior_choices.csv": "a4c1460e9556f381ee2541d47503d16f2e1a316534eb44199c1c6c88928a4624",
+    "problem3/research/cache/continuous/data_current.json": "18ea22aa4215c9eddf139317436b512dceda362582ced2070f4dab88d2bf9200"
+  },
+  "q2_shift_applied": false
+}

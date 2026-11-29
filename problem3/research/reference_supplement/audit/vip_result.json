@@ -1,0 +1,88 @@
+{
+  "status": "completed",
+  "new_regression_fits": 0,
+  "reconstructed_fold_moment_sets": 20,
+  "projection_rebuilds": 0,
+  "folds": 10,
+  "models": 20,
+  "primary_horizon_s": 0,
+  "gas_stats": {
+    "co": {
+      "pairwise_fold_spearman_median": 0.8574168077040715,
+      "pairwise_fold_spearman_range": [
+        0.7800723587474051,
+        0.9940592684586339
+      ],
+      "pairwise_VIPgt1_Jaccard_median": 0.5812133072407045,
+      "stable_intervals": 20,
+      "stable_channels": 249,
+      "coefficient_median_spearman": 0.523543047213342,
+      "fold_unique_high_channels": 35,
+      "median_gt1_channels": 565
+    },
+    "co2": {
+      "pairwise_fold_spearman_median": 0.9250308998725155,
+      "pairwise_fold_spearman_range": [
+        0.7043079253985697,
+        0.9812010973765162
+      ],
+      "pairwise_VIPgt1_Jaccard_median": 0.6742081447963801,
+      "stable_intervals": 14,
+      "stable_channels": 183,
+      "coefficient_median_spearman": 0.4267449288091649,
+      "fold_unique_high_channels": 420,
+      "median_gt1_channels": 358
+    }
+  },
+  "cross_gas": {
+    "median_curve_spearman": 0.26936583538539693,
+    "median_support_Jaccard": 0.4354587869362364,
+    "co_only_channels": 285,
+    "co2_only_channels": 78
+  },
+  "seconds": 2.2242606051731855,
+  "source_sha256": "1bb0e31b5c1c92916f3534ee52e7088f7dd2f20a568905451ed460d81e3e14c2",
+  "inputs": {
+    "problem3/research/cache/phase2/6B03205_raw_spectrum.npy": "3b9e35bc3e3e76da5b302572096ae9499da7e64126c7fc9d1e0c9a147b4578de",
+    "problem3/research/cache/phase2/6B03205_targets.npz": "5ec2fa74f80d578acf623d534754543e64e3f76fbf48babcdaded24838a4b09a",
+    "problem1/final/data/6B03205_interface.npz": "465d091f0b80250ef8416b99785567f45605ae9deecdd01b35eb74d5cc68fee6",
+    "problem2/final/data/6B03205_q2_processed.npz": "e3ae760723c9cc1c073814e3f5c9e75b9f88c114baece271b31dd9ef812c9364",
+    "problem3/research/cache/phase2/6B03206_raw_spectrum.npy": "de87ca79b0e686f70a16732e3a909fbf9ec05afe67c2772b80591245a21fb4ae",
+    "problem3/research/cache/phase2/6B03206_targets.npz": "ab7f5c23910a7f77cc32f630e79428b83a97751287e64783bf8b87118ea0e0a1",
+    "problem1/final/data/6B03206_interface.npz": "a8fc6259597a9d9b2a78dc5597390810b1015c8bafe245fb7d8bf1856a174329",
+    "problem2/final/data/6B03206_q2_processed.npz": "6601d29f2905697fed63d143136b389d96075d61801f0d28b0c985d2ca9f7c05",
+    "problem3/research/cache/phase2/6B03270_raw_spectrum.npy": "7263040bf38e4369eea5210410ce1811d00f5e954e776bd1684f310b78c90f3f",
+    "problem3/research/cache/phase2/6B03270_targets.npz": "86125dc91fcf8c6280995c583fa544873ed8c21909e23f4a6fa6d026245271dc",
+    "problem1/final/data/6B03270_interface.npz": "43278a30d1105869bc75d9ae7639448d89c296104d1b7d67a56b38679d5b345f",
+    "problem2/final/data/6B03270_q2_processed.npz": "0bea859aa9c1cd3621de9dc2b28d0c2e60e3b7e1a24d10e1e887b595ef8fbd90",
+    "problem3/research/cache/phase2/6B03271_raw_spectrum.npy": "16f2c4493cd579374f971f1bbf70af8185f13a19645b83dfd8f1d60e3698e6f3",
+    "problem3/research/cache/phase2/6B03271_targets.npz": "11a21c3d022c0d6ad88c1f07135a95e806d11eb261d8d03888da7ef9e0fc8715",
+    "problem1/final/data/6B03271_interface.npz": "32e13ad2a46ad5406b69ba0de18ea7c5b46d5d58a7d7fe83c1b840e1e5b2797d",
+    "problem2/final/data/6B03271_q2_processed.npz": "e53fb47c4f416d87c9a980b168757b1277d4dd2851e42fd249b44d0456b232ee",
+    "problem3/research/cache/phase2/6C02057_raw_spectrum.npy": "5c30927021c163fc9b47a880a856b91658db6a43df059d8ef9138b5a983f4946",
+    "problem3/research/cache/phase2/6C02057_targets.npz": "3df1c1f5de399c20ed49afd66bca5e191b047a864cac60feb8151bded7493a3f",
+    "problem1/final/data/6C02057_interface.npz": "06ba828ff770e9965df575108b40e11e87885a36e48e8b4f789f3915f37c40b7",
+    "problem2/final/data/6C02057_q2_processed.npz": "1a47b5472a24ed0de7010d6b913c8096979b014e20c2a70e164ed1133731fdba",
+    "problem3/research/cache/phase2/6C02058_raw_spectrum.npy": "6e400bf0847607e76280b4864db3734d4eac296a95a0d315b4d8f9d1d9a1f051",
+    "problem3/research/cache/phase2/6C02058_targets.npz": "7792565107b639849311f3fa9fd3484048def72ca72ccf66061757022941c168",
+    "problem1/final/data/6C02058_interface.npz": "59504be04fea704a8862531396a782c06ad1819b2e6d0f51b168b73413f2fb38",
+    "problem2/final/data/6C02058_q2_processed.npz": "0b129b93a6edf6680fcdfeaf3b2a915c282a1b4d2c2509f41ffd2a80e24965de",
+    "problem3/research/cache/phase2/6C02059_raw_spectrum.npy": "25c3a82d2aaa59794a71577af94d074970cfd915e80e9d8d2e2ab72ce7976e29",
+    "problem3/research/cache/phase2/6C02059_targets.npz": "fead3fc236d64cee376e54fd4696502ace41a7825d7bd55f405b4eee6f7324b3",
+    "problem1/final/data/6C02059_interface.npz": "a1c23f8f875d6e826192a5a7bfd5da17ad9b1f70104c85cf76dd258026f667b3",
+    "problem2/final/data/6C02059_q2_processed.npz": "fb6bf38615e055b2a6f474b26f3dd2800d7c3a8a285c3fa050b7be93c1efcdcc",
+    "problem3/research/cache/phase2/6C02060_raw_spectrum.npy": "22ba879948a12f56fff02857ddf4e228e2499acf57a1a5d9c21f53669e5a184a",
+    "problem3/research/cache/phase2/6C02060_targets.npz": "9bf050bfdd17bf2bf9b0da12d006a97ca9b9bccf466a9c1ccda19a303a99c583",
+    "problem1/final/data/6C02060_interface.npz": "b216961614fec76ca19f24aba5bfed10856c5ae41434e050e153ebfe7d3b9cd4",
+    "problem2/final/data/6C02060_q2_processed.npz": "be63b3e730ddd526211131fb6eec00295530b8b182e5955c10d0c321b9a3def1",
+    "problem3/research/cache/phase2/6C02107_raw_spectrum.npy": "57ddbe09b3bc24f8ab0208757183f3d5cf6914c49cb218937a5f3a060a49648a",
+    "problem3/research/cache/phase2/6C02107_targets.npz": "743484da082d3dc63855fe26127e0cb11a4f796612fe635e7e2b8441ab7c8c57",
+    "problem1/final/data/6C02107_interface.npz": "d3679cab01b84248cc3736abd348d2956a0df5cdb3148072396add6aac3787ca",
+    "problem2/final/data/6C02107_q2_processed.npz": "b1d701c3526cedef5374c492d1ef117fbec46637131146e1210358751fccc3a3",
+    "problem3/research/cache/phase2/6C02108_raw_spectrum.npy": "bda59ffef58328736ed4993e6ceae770e8705136a87c5fdfbd8cba684b709336",
+    "problem3/research/cache/phase2/6C02108_targets.npz": "e3ca51b22663d804bfb16567f5cab7924785f03242578a30e773a86c6f16e097",
+    "problem1/final/data/6C02108_interface.npz": "e605363af3e4ddc43fedf6271a816df75b12ccb0213d70de6e0afb8d02104de9",
+    "problem2/final/data/6C02108_q2_processed.npz": "25a007fa414d8140c60a47d3297e349136e8bb9c2cb53ad60c1f7b28f3953977"
+  },
+  "interpretation": "overlapping training-fold stability; no independent-fold p-values or physical line identification"
+}
