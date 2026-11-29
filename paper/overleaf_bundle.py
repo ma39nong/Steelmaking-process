@@ -96,6 +96,7 @@ def main():
     abstract=md.split('## 摘要',1)[1].split('**关键词：**',1)[0].strip()
     abstract=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris','-t','latex','--wrap=none'],input=abstract,text=True,check=True,capture_output=True).stdout
     title=md.splitlines()[0].removeprefix('# ')
+    keywords=md.split('**关键词：**',1)[1].splitlines()[0].strip().replace('；',r'\enspace ')
     preamble=r'''% Editable Chinese manuscript exported from manuscript.md.
 % Compiler: XeLaTeX. Real Times New Roman must be available.
 % Genuine template typesetting; no embedded preview PDF.
@@ -132,8 +133,7 @@ def main():
 \pagestyle{frontmatterstyle}
 \begin{abstract}
 '''
-    files['main.tex']=(preamble+'\\begin{center}\\Large\\bfseries '+title+'\\end{center}\n'+abstract+r'''
-\keywords{火焰光谱\quad 鲁棒低秩补全\quad 工艺量重构\quad 跨炉次预测}
+    files['main.tex']=(preamble+'\\begin{center}\\Large\\bfseries '+title+'\\end{center}\n'+abstract+'\n'+r'\keywords{'+keywords+'}'+r'''
 \end{abstract}
 \newpage\tableofcontents\newpage
 \pagestyle{mainmatterstyle}\setcounter{page}{1}
