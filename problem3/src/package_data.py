@@ -186,7 +186,7 @@ def run():
     archive_hash=sha256(archive)
     (OUT/'problem3-used-data.zip.sha256').write_text(archive_hash+'  '+archive.name+'\n')
     (OUT/'manifest.json').write_bytes(payload['manifest.json'])
-    (OUT/'README.md').write_text('# 第三问数据交付\n\n本机压缩包：`problem3-used-data.zip`。内容为十炉原始附件、前两问正式接口、当前第三问训练特征和Phase6光谱分量，并附独立读取/校验脚本。\n\n压缩包通过.gitignore保留在本机；仓库只记录打包脚本、来源清单和校验结果。\n\n复建命令：`python -m problem3.src.package_data`（使用既有第三问环境及本机数据）。\n')
+    (OUT/'README.md').write_text('# 第三问数据交付\n\n本机压缩包：`problem3-used-data.zip`。内容为十炉原始附件、前两问正式接口、当前第三问训练特征和Phase6光谱分量，并附独立读取/校验脚本。\n\n已发布版本：[GitHub Release](https://github.com/ma39nong/Steelmaking-process/releases/tag/problem3-used-data-v1)。压缩包以Release附件分发，Git文件历史仅记录打包脚本、来源清单、校验及发布信息。\n\n复建命令：`python -m problem3.src.package_data`（使用既有第三问环境及本机数据）。新构建的精确字节与校验值以本机清单为准，已发布附件信息见`release.json`。\n')
     result=dict(archive=archive.name,bytes=archive.stat().st_size,sha256=archive_hash,archive_members=len(expected),data_files=50,heats=10,raw_frames=manifest['raw_frames'],common_source_samples=manifest['common_source_samples'],all_member_sha256_and_crc_passed=True,training_sample_readback_passed=True,source_fingerprints_unchanged=True)
     (OUT/'verification.json').write_bytes(encoded(result));print(json.dumps(result,indent=2),flush=True)
 
