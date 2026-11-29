@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "0d5972beec0cac0b5ec2a61fc718ec70a31dbe41ac922a82af784bb2703a2cc9",
+  "sha256": "90c31c34b07ca93ac22a1ea69ed19860c3c06b18d58bbb4f7c862f1f923bf822",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,18 +13,9 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 56,
-  "pdf_sha256": "a8d040abe85473a2d50525926e83a061aaec563a95404b603fe718dc614d05fa",
-  "source_sha256": "4d1333638058ca859d242f6abc9ec43c3e5cb046d40107184056f3cf9a880cd1",
+  "pdf_sha256": "1c4b705cbd132c3c908562fd9d6f463e79335b4b0501f7b8ef95115c4923adcf",
+  "source_sha256": "aefb4c3a7e5eb284e07559c930fb472cb487eaed3718009bebea297e4d494370",
   "online_compile": "success",
   "online_errors": 0,
-  "word_figures_restored": [
-    "5-7",
-    "5-13",
-    "5-14"
-  ],
-  "layout_changes": [
-    "Allow following text and tables to fill space beside pending floats",
-    "Continued longtables end with a bottom rule",
-    "Move Figure 5-5 before its result tables"
-  ]
+  "figure_5_2_position": "Printed page 5: after Table 5-1 and before interpretation; SVD and section 5.1.2 continue on printed page 6."
 }
