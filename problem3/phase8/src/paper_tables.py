@@ -23,7 +23,7 @@ def run():
         for key,label in names:
             q=df[df.candidate.eq(key)];rows.append([label]+[f'{float(q[q.gas.eq(g)].macro_rmse.iloc[0]):.4f}' for g in ['co','co2']])
         return rows
-    write(1,['Policy','CO','CO₂'],values(primary,[('time','Time trend'),('pure','Optical policy'),('process','Process policy'),('global_best','G: global best'),('global_fusion','Global Fusion policy'),('fusion_ensemble_selected','E: fusion-context selected'),('final','Final training-selected policy')]),'final/tables/comparison_macro.csv')
+    write(1,['Policy','CO','CO₂'],values(primary,[('time','Time trend'),('pure','Optical policy'),('process','Process-only selected policy'),('global_best','G: global best'),('global_fusion','Global Fusion policy'),('fusion_ensemble_selected','E: fusion-context selected'),('final','Final training-selected policy')]),'final/tables/comparison_macro.csv')
     write(3,['Configuration','CO','CO₂'],values(ablation,[('pure_history_removed42','Optical model without history'),('pure_history_full42','Optical model with history'),('process_lgbm_full','Process LightGBM with differences'),('process_lgbm_no_flow','Process LightGBM without differences')]),'final/tables/ablation_macro.csv')
     write(4,['Mapping or input','CO','CO₂'],values(domain,[('policy_A0','A0 Global optical'),('policy_A1','A1 KMeans grouped optical'),('policy_A2','A2 Hard grid-domain optical'),('policy_A3','A3 Partial-sharing optical'),('policy_C_process_TO','Time and oxygen only'),('policy_C_optical_TO','Fixed hist5 plus time and oxygen')]),'phase7/results/A_macro_metrics.csv')
     paired=pd.read_csv(BASE/'final/tables/paired_comparisons.csv');rows=[]
