@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "701420b225fb8d195a958b9c375829c57061e13d06988f01e217c842ab48eb89",
+  "sha256": "feb38a3ee3d8383573489d3118e8380091875e17f46158019285d8b272bc545d",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,8 +13,8 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 57,
-  "pdf_sha256": "2054f50e31b5343c2fce7ee34a4d58dc628b91b122af5ee6f749c1799410ab5e",
-  "source_sha256": "05e9114635e9846862f0262710ac18d4fb8f7bfeb2810d4d83a5401c70d6dc2c",
+  "pdf_sha256": "d6d0fa8d20a83ce3d7d0d6dfcd61aea0ef7188afd0934ab02d44673a4aa635cd",
+  "source_sha256": "c48f072dc229d5af660db62424889a8f6419b49858e185167e1f5281a783c6ea",
   "hidden_link_borders": true,
   "bold_figure_captions": 24,
   "caption_number_separator": "space, no period",
@@ -44,5 +44,6 @@
     "all_15_references_linked": true,
     "compiled_superscript_checked": true,
     "bibliography_numbering": "normal baseline [1]-[15]"
-  }
+  },
+  "caption_ending_periods": false
 }
