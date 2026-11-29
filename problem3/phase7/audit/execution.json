@@ -1,0 +1,137 @@
+{
+  "created_utc": "2026-11-29T03:42:18.159866+00:00",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/user/.cache/apmcm-b/venv-q3/bin/python",
+  "platform": "Linux-6.8.1-1059-realtime-x86_64-with-glibc2.39",
+  "cpu_workers": 4,
+  "blas_threads_per_worker": 2,
+  "gpu_training": false,
+  "linear_units": 3414,
+  "linear_origins": {
+    "new_fit": 2479,
+    "frozen_reuse": 935
+  },
+  "linear_status": {
+    "completed": 3414
+  },
+  "linear_fit_seconds_sum": 57.61301422608085,
+  "A_contexts": 110,
+  "B_contexts": 55,
+  "A_context_seconds_sum": 50.82197557762265,
+  "B_context_seconds_sum": 72.83300433005206,
+  "B_state_correction_instances": 110,
+  "B_optical_correction_instances": 332,
+  "B_outer_optical_correction_instances": 4,
+  "common_source_samples": 11799,
+  "wavelength_metadata": {
+    "6B03205": {
+      "wavelength_sha256": "a19f726eeaba2ebf55e0d540eaad16f5c9d80e5a311ab1bfd0b305aad9fb3752",
+      "first_nm": 340.535,
+      "last_nm": 1027.963,
+      "channels": 2047
+    },
+    "6B03206": {
+      "wavelength_sha256": "a19f726eeaba2ebf55e0d540eaad16f5c9d80e5a311ab1bfd0b305aad9fb3752",
+      "first_nm": 340.535,
+      "last_nm": 1027.963,
+      "channels": 2047
+    },
+    "6B03270": {
+      "wavelength_sha256": "a19f726eeaba2ebf55e0d540eaad16f5c9d80e5a311ab1bfd0b305aad9fb3752",
+      "first_nm": 340.535,
+      "last_nm": 1027.963,
+      "channels": 2047
+    },
+    "6B03271": {
+      "wavelength_sha256": "a19f726eeaba2ebf55e0d540eaad16f5c9d80e5a311ab1bfd0b305aad9fb3752",
+      "first_nm": 340.535,
+      "last_nm": 1027.963,
+      "channels": 2047
+    },
+    "6C02057": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    },
+    "6C02058": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    },
+    "6C02059": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    },
+    "6C02060": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    },
+    "6C02107": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    },
+    "6C02108": {
+      "wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "channels": 2047
+    }
+  },
+  "logs": [
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/full_tests.log",
+      "sha256": "89b241c4fd120f9fea5b032299001d590f0ff313d62c7063e8cbbd7d11b9a6fe",
+      "bytes": 100
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_A.log",
+      "sha256": "e13a867a89abfcec2d1560298a8c8bf852537411f825cb7d4922f9fcd280a72d",
+      "bytes": 840
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_B.log",
+      "sha256": "f7908579d8bf3757b04f13570663e312f4da74c9ab644b96ad3af71285a307a3",
+      "bytes": 2842
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_all_tests.log",
+      "sha256": "a5de192fe8cc0dfaf87a787e96b89b3afc8f67bcabb51d370a8fe8ad3e1275a9",
+      "bytes": 100
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_end_to_end.log",
+      "sha256": "1abae10294c49ebcb2c372d3b169501cf9b64aac39ce0598c5e272a0239a9ff8",
+      "bytes": 16893
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_figures.log",
+      "sha256": "f31fab7db870a88f47b69eb4f83d1e3aaa9643db5232915ca8681532f9d2256e",
+      "bytes": 17
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_tests.log",
+      "sha256": "aebcb47f2a4f70a759fd3ef74b6ac339ba2d33713aff44e59eeeeb922fe375b4",
+      "bytes": 98
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_validate.log",
+      "sha256": "50dd41be5aafea5a103070d20577c933e735378f8c9f86459d472c9a08d7e18c",
+      "bytes": 32
+    },
+    {
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/phase7/logs/q3_phase7_verify.log",
+      "sha256": "e261b32f86d7ce239f30930f75e0e5c629f58bceb95b5932c401d87daa219ced",
+      "bytes": 166
+    }
+  ],
+  "cache_bytes": 538311404,
+  "resource_note": "CPU only, 4 workers x 2 BLAS threads. Context times are retained build times; summed fits include overlapping work and frozen checkpoint lookup. No GPU allocation or new architecture training. Hardware peak RSS was not sampled during the short fits; no peak-memory estimate is substituted."
+}

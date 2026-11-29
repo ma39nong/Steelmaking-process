@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "alpha": 0.1,
+  "primary_optical_expression": "hist5,264 unchanged columns",
+  "source_heats": 10,
+  "directed_pairs": 90,
+  "gas_horizon_outputs": 6,
+  "variants": {
+    "spectral": "hist5",
+    "spectral_TO": "matched_|hist5|time_oxygen",
+    "spectral_flow": "matched_|hist5|process",
+    "process_TO": "time_oxygen",
+    "process_flow": "process"
+  },
+  "model_family": "Ridge only",
+  "used_for_formal_model_selection": false
+}
