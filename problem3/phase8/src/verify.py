@@ -43,7 +43,8 @@ def run():
     text = paper.read_text()
     check(len(re.findall(r'^## [1-7] ', text, re.M)) == 7, 'seven_paper_sections')
     check(len(re.findall(r'^\*\*Table \d\.', text, re.M)) == 5, 'five_manuscript_tables')
-    check(len(re.findall(r'!\[', text)) == 7, 'five_figures_and_two_appendices')
+    check(len(re.findall(r'!\[', text)) == 12, 'six_main_and_six_appendix_figures')
+    check(re.findall(r'^\*Figure ([1-6])\.',text,re.M)==list('123456'), 'main_figure_order')
     check(text.count(r'\[') == text.count(r'\]'), 'display_math_delimiters')
     for md in P.rglob('*.md'):
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', md.read_text()):
@@ -56,9 +57,36 @@ def run():
         check(rows[0] == table['headers'] and rows[2:] == table['rows'], 'numeric_markdown_table_rows')
 
     figures = pd.read_csv(P/'tables/figure_registry.csv')
+    check(len(figures)==12 and figures.placement.eq('正文').sum()==6, 'figure_registry_roles')
     for row in figures.itertuples():
         check(sha(P/row.png) == row.image_sha256, 'figure_hashes')
         check(sha(BASE/row.data_source) == row.data_sha256, 'plot_source_hashes')
+    plot_manifest=json.loads((P/'audit/figure_data_manifest.json').read_text())
+    for row in plot_manifest['sources']+plot_manifest['local_plot_data']:
+        check(sha(ROOT/row['path'])==row['sha256'], 'frozen_figure_data_sources')
+    check(plot_manifest['original_observations_uploaded'] is False and plot_manifest['new_fits']==0, 'plot_only_scope')
+    cases=pd.read_csv(P/'tables/representative_cases.csv')
+    per_heat=pd.read_csv(BASE/'final/results/comparison_per_heat.csv')
+    for gas in ['co','co2']:
+        ordered=per_heat.query('gas == @gas and candidate == "final" and horizon_s == 0 and evaluation_label == "y"').sort_values(['rmse','outer'])
+        for role,rank in [('median',5),('maximum',10)]:
+            case=cases[cases.gas.eq(gas)&cases.role.eq(role)].iloc[0]
+            check(case.heat==ordered.iloc[rank-1].outer and case['rank']==rank, 'objective_case_selection')
+    from .plot_data import HEATS, LOCAL
+    check(sum(h.startswith('6B') for h in HEATS)==4 and all(h.startswith('6C') for h in HEATS[4:]), 'grid_boundary_identity')
+    for gas in ['co','co2']:
+        for heat in HEATS:
+            curve=pd.read_csv(LOCAL/f'{heat}_{gas}_primary.csv')
+            row=per_heat.query('outer == @heat and gas == @gas and candidate == "final" and horizon_s == 0 and evaluation_label == "y"').iloc[0]
+            check(np.isclose(np.sqrt(np.mean((curve.final-curve.observed)**2)),row.rmse,atol=1e-10), 'unsmoothed_primary_curve_metrics')
+            with np.load(BASE/f'phase5/results/{heat}_ablation_predictions.npz') as z:
+                check(np.allclose(curve.process_fixed,z['process_lgbm_no_flow'][:,['co','co2'].index(gas)],atol=1e-10), 'fixed_baseline_curve_identity')
+            full=pd.read_csv(LOCAL/f'{heat}_{gas}_full.csv')
+            check(full.loc[~full.primary_support,'process_fixed'].isna().all(), 'fixed_baseline_support')
+    rapid=pd.read_csv(P/'tables/plot_rapid_intervals.csv')
+    for row in rapid.itertuples():
+        ref=per_heat.query('outer == @row.heat and gas == @row.gas and candidate == "final" and horizon_s == 0 and evaluation_label == "y"').iloc[0]
+        check(np.isclose(row.rapid_rmse,ref.rapid_rmse) and row.rapid_n==ref.rapid_n, 'rapid_interval_metrics_unchanged')
     fonts = json.loads((P/'audit/figure_fonts.json').read_text())
     for f in fonts['shared_config']['fonts']:
         check(f['family'] == 'Times New Roman' and sha(f['file']) == f['sha256'], 'true_Times_New_Roman')
@@ -66,6 +94,11 @@ def run():
         output = subprocess.check_output(['pdffonts', str(P/'figures'/(fig['name']+'.pdf'))], text=True)
         lines = output.splitlines()[2:]
         check(bool(lines) and all('TimesNewRoman' in line and ' yes ' in line for line in lines), 'embedded_PDF_fonts')
+        from PIL import Image
+        name=fig['name']
+        check(Image.open(P/'figures'/(name+'.png')).size==(round(fig['width_inches']*300),round(fig['height_inches']*300)), '300_dpi_paper_width')
+        check((P/'figures/previews'/(name+'.png')).exists(), 'one_current_PDF_preview')
+    check(len(list((P/'figures/previews').glob('*.png')))==12 and len(list((P/'figures').glob('*.png')))==12, 'no_superseded_figure_outputs')
 
     primary = pd.read_csv(P/'tables/01_primary_policy.csv')
     claims = []
@@ -110,7 +143,7 @@ def run():
     dump(P/'audit/validation.json', dict(passed=True, checks_by_category=counts,
           frozen_files=len(before['files']), frozen_input_files=len(inputs),
           macro_rows=len(registry), metric_equalities=20830, existing_training_units=actual,
-          new_model_fits=0, main_figures=5, appendix_figures=2, tables=5,
+          new_model_fits=0, main_figures=6, appendix_figures=6, tables=5,
           chinese_characters=sum('\u4e00' <= c <= '\u9fff' for c in text), regression_tests=tests))
     print('Phase8 manuscript, provenance, fonts and frozen-evidence checks passed')
 

@@ -30,18 +30,94 @@
         "sha256": "192e1b0d18e90334e999a99f8c32808d6a2e74b3698b8cd90c943c2249a46549"
       }
     ],
-    "special_math_fallback": "STIX explicitly configured; audit figures use plain Latin text and digits",
+    "special_math_fallback": "STIX reserved for special symbols; every exported PDF font face is checked as embedded Times New Roman",
     "intended_width_inches": 7.2,
     "svg_text": "editable; requires installed Times New Roman"
   },
   "new_figures": [
     {
       "name": "01_prediction_framework",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCQEIVN+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFJUJAC+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.9,
+      "dpi": 300
     },
     {
-      "name": "02_controlled_domain_and_process",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDEDNLR+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     29  0\n"
+      "name": "02_spectral_structure",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nWGFXSG+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.35,
+      "dpi": 300
+    },
+    {
+      "name": "03_cross_heat_transfer",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDGXVZW+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     23  0\n",
+      "width_inches": 7.2,
+      "height_inches": 8.0,
+      "dpi": 300
+    },
+    {
+      "name": "04_domain_process_pairs",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFPFXYP+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     55  0\n",
+      "width_inches": 7.2,
+      "height_inches": 6.15,
+      "dpi": 300
+    },
+    {
+      "name": "05_representative_predictions",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBOUNTP+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 7.25,
+      "dpi": 300
+    },
+    {
+      "name": "06_leads_and_experts",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFGVRIY+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     35  0\n",
+      "width_inches": 7.2,
+      "height_inches": 7.8,
+      "dpi": 300
+    },
+    {
+      "name": "A1_all_heat_co_1",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nKNMCGK+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.2,
+      "dpi": 300
+    },
+    {
+      "name": "A2_all_heat_co_2",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDBGNXK+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.2,
+      "dpi": 300
+    },
+    {
+      "name": "A3_all_heat_co2_1",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nKNMCGK+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.2,
+      "dpi": 300
+    },
+    {
+      "name": "A4_all_heat_co2_2",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDBGNXK+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "width_inches": 7.2,
+      "height_inches": 5.2,
+      "dpi": 300
+    },
+    {
+      "name": "A5_expert_combinations",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCIATGQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     43  0\n",
+      "width_inches": 7.2,
+      "height_inches": 6.6,
+      "dpi": 300
+    },
+    {
+      "name": "A6_residual_diagnostics",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nENSUWX+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     35  0\n",
+      "width_inches": 7.2,
+      "height_inches": 6.4,
+      "dpi": 300
     }
   ]
 }
