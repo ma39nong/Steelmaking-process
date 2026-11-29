@@ -60,6 +60,10 @@ def run():
     pair=pd.read_csv(BASE/'phase7/results/paired_comparisons.csv');pair[pair.feature.eq('hist5')&pair.horizon_s.eq(0)].to_csv(P/'tables/06_domain_and_addition_gains.csv',index=False)
     rows=[
       ('P5_FINAL','final','原Final主预测策略','多源预测与全局/专家训练内选择','九炉内部选家族、组合与参数，十炉外层评价','P5_primary_selection','保持正式主策略'),
+      ('P5_GLOBAL_BRANCH','global_best','Final实际全局分支','工艺、光谱、融合及残差候选内选','Phase3 policy_best；与专家分支比较内层NRMSE','P5_primary_selection','与global_fusion及兼容全局分开'),
+      ('P5_COMPATIBLE_GLOBAL','fusion_global_compatible','组合机制的兼容全局参照','Phase4同候选池内选全局模型','训练上下文内Ridge/ExtraTrees/LightGBM家族选择','P5_primary_selection','原专家+3.24%/+0.89%的参照'),
+      ('P5_GROUP','fusion_group','训练内选择的分组策略','KMeans两/三组、硬/软路由','仅用训练炉选择分组及路由策略','P5_primary_selection','与固定group_soft_2显示对照区分'),
+      ('P5_FUSION_EXPERT','fusion_ensemble_selected','融合组合内选策略','等权、分组、自适应、协同及异构组合候选','Phase4全部登记策略内选，可退回global','P5_primary_selection','不是Final，也不是强制等权单炉专家'),
       ('P5_GLOBAL_FUSION','global_fusion','重要全局融合对照策略','全局融合候选的训练内选择','CO:7折XGB_F/3折ET_F；CO2:9折XGB_F/1折ET_F','P5_primary_selection','不是单一固定算法'),
       ('P5_OPTICAL','pure','独立纯光谱预测策略','谱形历史及频域候选与专家选择','每个气体与提前量独立内选','P5_primary_selection','原题光谱预测路径'),
       ('P5_PROCESS','process','工艺内选对照策略','时间、累计氧耗与因果差分','原候选范围内独立内选','P5_primary_selection','与固定无差分LightGBM分开'),

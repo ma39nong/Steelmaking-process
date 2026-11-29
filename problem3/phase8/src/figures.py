@@ -303,7 +303,9 @@ class Figures:
             if path.is_file() and (path.name=='layout_preview.png' or (path.suffix in ['.png','.svg','.pdf'] and path.stem not in valid)):path.unlink()
         for path in previews.glob('*.png'):
             if path.stem not in valid:path.unlink()
-        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n正文六图，附录六图。正文采用科研方法图、实测光谱、迁移热图、逐炉配对、预测与残差、提前量与专家区间六种表达。所有图在本阶段维护唯一正式输出；历史研究图保持原样。\n\n'+
+        review_status = ('**状态：当前十二图目录。** 题目、模型与图表的重组决定见[对应审查](题目模型与图表证据对应审查.md)；四张核心图为待实施方案，下列为现存草稿图集。\n\n'
+                         if (P/'notes/题目模型与图表证据对应审查.md').exists() else '')
+        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n'+review_status+'正文六图，附录六图。正文采用科研方法图、实测光谱、迁移热图、逐炉配对、预测与残差、提前量与专家区间六种表达。所有图在本阶段维护唯一正式输出；历史研究图保持原样。\n\n'+
             '\n\n'.join(f"## Figure {r['figure']}\n\n{r['caption']}\n\n位置：{r['placement']}；[PNG](../{r['png']})；[SVG](../{r['png'][:-4]}.svg)；[PDF](../{r['png'][:-4]}.pdf)。" for r in self.entries)+
             '\n\n数据来源及本机绘图数据见[绘图数据清单](../audit/figure_data_manifest.json)。包含原始观测的绘图数据仅保留在本地缓存，模型指标不变。\n')
         print('Six main figures and six appendix figures exported with embedded Times New Roman')
