@@ -45,12 +45,13 @@ def main():
     latex=latex.replace(r'\def\LTcaptype{none}',r'\def\LTcaptype{table}')
     latex=latex.replace(r'\begin{longtable}',r'\small\setlength{\tabcolsep}{3pt}\begin{longtable}')
     latex=re.sub(r'\\passthrough\{\\lstinline!(.*?)!\}',lambda m:(r'\texttt{'+m[1].replace('/', r'/\allowbreak ').replace(r'\_',r'\_\allowbreak ')+'}') if any(ord(c)>127 for c in m[1]) else r'\nolinkurl{'+m[1].replace(r'\_', '_')+'}',latex)
-    latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\emph\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small '+m[2]+'\n'+r'\end{figure}',latex)
+    latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\emph\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[!htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small '+m[2]+'\n'+r'\end{figure}',latex)
     latex=latex.replace(r'supplement\_v1/results/svd\_conventions.csv',r'\nolinkurl{supplement_v1/results/svd_conventions.csv}')
     latex=latex.replace(r'\section*{参考文献}',r'\clearpage\section*{参考文献}').replace(r'\section*{附录A ',r'\clearpage\section*{附录A ')
-    latex=latex.replace(r'{\def\LTcaptype{table}',r'\FloatBarrier'+'\n'+r'{\def\LTcaptype{table}')
     # Put the editable title inside longtable's header so it cannot be orphaned.
-    latex=re.sub(r'\\textbf\{(Table [^\n]*)\}\n\n(?:\\FloatBarrier\n)?(\{\\def\\LTcaptype\{table\}.*?\\begin\{longtable\}.*?)(\\toprule)',lambda m:r'\FloatBarrier'+'\n'+m[2]+r'\caption*{\textbf{'+m[1]+r'}}\\'+'\n'+m[3],latex,flags=re.S)
+    latex=re.sub(r'\\textbf\{(Table [^\n]*)\}\n\n(?:\\FloatBarrier\n)?(\{\\def\\LTcaptype\{table\}.*?\\begin\{longtable\}.*?)(\\toprule)',lambda m:m[2]+r'\caption*{\textbf{'+m[1]+r'}}\\'+'\n'+m[3],latex,flags=re.S)
+    # Close every continued table at the preceding page bottom.
+    latex=latex.replace(r'\endhead',r'\endhead'+'\n'+r'\bottomrule\noalign{}'+'\n'+r'\endfoot')
     def notation_widths(match):
         block=match[0]
         if 'Symbol\n' in block and 'Definition\n' in block:
@@ -73,9 +74,14 @@ def main():
 \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
 \AtBeginEnvironment{longtable}{\small}
 \pretocmd{\section}{\FloatBarrier}{}{}
-\pretocmd{\subsection}{\FloatBarrier}{}{}
+
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \usepackage{mathspec}
 \setmathsfont(Digits,Latin){Times New Roman}
 \setmathrm{Times New Roman}

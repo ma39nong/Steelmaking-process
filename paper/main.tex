@@ -10,9 +10,14 @@
 \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
 \AtBeginEnvironment{longtable}{\small}
 \pretocmd{\section}{\FloatBarrier}{}{}
-\pretocmd{\subsection}{\FloatBarrier}{}{}
+
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \usepackage{mathspec}
 \setmathsfont(Digits,Latin){Times New Roman}
 \setmathrm{Times New Roman}
@@ -66,7 +71,7 @@
 
 三层之间共享炉号、坐标和变量定义，同时保持各自的信息边界。第一、二问允许双侧邻域的离线分析；第三问从原始观测构造因果输入。第二问的候选时滞未获得独立物理确认，因此第三问保留原始目标时钟，分别评价不同预测跨度。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Overall framework}]{figures/paper_framework.pdf}}
 \par\small Figure 1-1. Overall framework of spectral reconstruction, process analysis and causal cross-heat prediction.
 \end{figure}
@@ -116,7 +121,6 @@
 
 本文以h表示炉次，以\(\tau_p\)表示第三问的预测跨度；第二问的候选响应时滞记为\(\widehat\tau\)，二者含义不同。表中给出跨章节共用符号，局部求解变量在相应公式附近定义。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
@@ -133,6 +137,8 @@ Unit
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 \(h,\mathcal H\) & Heat index and training-heat set & --- \\
@@ -159,7 +165,7 @@ Unit
 
 针对十炉次光谱的异常值与连续重构问题，先分析数据特征，再融合时间、波长预测和低秩背景识别异常。采用 Huber 鲁棒低秩模型修复异常节点，并检查修复值的稳定性。随后，通过双线性插值建立连续函数，绘制十炉次三维光谱，检验处理效果。总体流程如图5-1所示。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-1}]{figures/publication_v4_F02_model_mechanism.pdf}}
 \par\small Figure 5-1. Adaptive anomaly detection, robust completion and continuous reconstruction.
 \end{figure}
@@ -168,7 +174,6 @@ Unit
 
 将附件1---10按时间与波长整理，记第\(h\)炉光谱矩阵为\(Y_{h} = (Y_{ij}^{(h)}) \in \mathbb{R}^{n_{h} \times 2047}\)。其中，\(n_{h}\)为采样帧数，\(Y_{ij}^{(h)}\)为时刻 \(t_{i}\)、波长 \(\lambda_{j}\) 处的记录光强，单位为 counts。十炉共包含13,589帧，采样时间间隔为0.5 s。6B、6C两组的波长范围分别为340.535---1027.963 nm和339.390---1023.303 nm。各炉波长间距不均匀，后续计算均采用实际时间与波长坐标。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
@@ -197,6 +202,8 @@ Wave corr.
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & 1,479 & 739 & 0 & 2504 & 0.8538 & 0.999529 \\
@@ -228,7 +235,7 @@ E_h(r)=\frac{\sum_{k=1}^r\sigma_{h,k}^2}{\sum_{k=1}^{p_h}\sigma_{h,k}^2}
 
 其中，\(\sigma_{h,k}\) 为按降序排列的奇异值，\(p_{h}\) 为奇异值个数。由图5-2(b)可知，十炉光谱的前四阶累计能量均超过99.95\%，主要光谱结构集中于少数共同成分。低秩能量用于选择背景结构，不能据此删除低能量但真实的窄谱线。据此，采用秩4模型估计光谱背景，并结合时间、波长两个方向的局部信息，形成后续异常识别与修复的依据。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-2}]{figures/publication_v4_F01_data_structure.pdf}}
 \par\small Figure 5-2. Spectral structure and rank-four evidence.
 \end{figure}
@@ -374,7 +381,7 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 
 图5-3展示了两类典型节点的处理结果。孤立尖峰在时间、波长两个方向均偏离邻域趋势，修复后回到局部变化范围。持续谱峰在相邻时刻和通道中具有连贯响应，处理前后曲线重合。两组对照体现了异常修复与真实谱峰保留的区别。全部修复节点的分布及回退幅度在附录A的诊断图中进一步展示。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-3}]{figures/publication_v4_F03_local_evidence.pdf}}
 \par\small Figure 5-3. Local repair evidence and persistent spectral-line preservation.
 \end{figure}
@@ -417,7 +424,7 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 
 在相同保留节点上比较双线性插值、PCHIP和三次插值，并在留出节点的实际坐标处计算误差。图5-4表明，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下误差较小。结合其连续性、非负性和局部有界性，选用该方法重构十炉光谱。各炉使用自身的时间与波长坐标，定义 \(\mathcal D_h=[0,T_h]\times[\lambda_{h,1},\lambda_{h,2047}]\)，最终函数为 \(\widehat F_h=\operatorname{Bilinear}(t_h,\lambda_h,D_h)\)。查询与绘图共用同一组节点参数，仅在观测定义域内插值。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-4}]{figures/publication_v4_F04_continuous_reconstruction.pdf}}
 \par\small Figure 5-4. Continuous reconstruction on actual sampling coordinates.
 \end{figure}
@@ -430,7 +437,6 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 
 对十炉次光谱完成异常识别与修复，共修复1043个节点，占全部27,816,683个记录的0.00375\%。其中，797点的强度下调，246点的强度上调。修复集合外的记录保持原值，全部采样帧予以保留。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrr@{}}
 \caption*{\textbf{Table 5-2. Actual repairs and numerical fallback subsets.}}\\
@@ -438,6 +444,8 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 Heat & Repaired & Rate (ppm) & Downward & Upward & Fallback subset \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & 11 & 3.63 & 8 & 3 & 0 \\
@@ -483,7 +491,11 @@ Total & 1,043 & 37.50 & 797 & 246 & 465 \\
 
 其中，\(Q\)为评分节点集合，\({\widehat{Y}}_{ij}\)为恢复值，\({Y^{ref}}_{ij}\)为参考记录。识别指标由全部检验案例的计数汇总计算。恢复误差先在炉内平均，再对十炉等权平均。各识别策略统一采用300步补全上限，结果见表5-3。
 
-\FloatBarrier
+\begin{figure}[!htbp]\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-5}]{figures/publication_v4_F05_joint_validation.pdf}}
+\par\small Figure 5-5. Controlled contamination and end-to-end recovery; solver budgets are reported separately.
+\end{figure}
+
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
 \caption*{\textbf{Table 5-3. Detection performance and introduced peaks.}}\\
@@ -491,6 +503,8 @@ Total & 1,043 & 37.50 & 797 & 246 & 465 \\
 Strategy & Precision ↑ & Recall ↑ & F1 ↑ & New peaks ↓ \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Retain all & ---* & 0.000 & 0.000 & \textbf{0} \\
@@ -501,7 +515,6 @@ Adaptive S=6 & 0.961 & 0.517 & 0.672 & 17 \\
 \end{longtable}
 }
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
 \caption*{\textbf{Table 5-4. Recovery errors under matched contamination.}}\\
@@ -509,6 +522,8 @@ Adaptive S=6 & 0.961 & 0.517 & 0.672 & 17 \\
 Strategy & Polluted RMSE ↓ & Overall RMSE ↓ & Unpolluted RMSE ↓ \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Retain all & 6510.69 & 454.95 & \textbf{0.00} \\
@@ -523,14 +538,8 @@ Adaptive S=6 & 3440.22 & 250.51 & 25.85 \\
 
 数值恢复结果与识别结果相一致。自适应策略的污染区RMSE由处理前的6510.69 counts降至2390.39 counts，降低约63.3\%；全部节点的RMSE由454.95 counts降至198.50 counts。异常定位的改善进一步转化为修复误差的下降。正式流程在同一确认案例上采用600/1200步与稳定性回退，污染区RMSE为2359.80 counts，降低63.76\%；整体与未污染区RMSE分别为195.80、66.68 counts，新增峰17个。300步的策略比较与正式流程确认使用不同求解预算，63.3\%与63.76\%分别报告。
 
-\begin{figure}[htbp]\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-5}]{figures/publication_v4_F05_joint_validation.pdf}}
-\par\small Figure 5-5. Controlled contamination and end-to-end recovery; solver budgets are reported separately.
-\end{figure}
-
 普通缺失检验另采用96×192独立局部片段，对隐藏后不可见的节点评分。结果如下，不能与污染恢复混合统计。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
@@ -551,6 +560,8 @@ Rank-4 Huber
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Random 5\% & 1728.93 ± 629.76 & \textbf{710.22 ± 270.12} & 716.86 ± 291.45 \\
 Time 4 frames & 3858.21 ± 1486.07 & \textbf{3855.30 ± 1485.43} & 3855.39 ± 1485.47 \\
@@ -564,7 +575,7 @@ Wave 8 channels & 211.27 ± 76.94 & 201.29 ± 78.49 & \textbf{201.19 ± 78.16} \
 
 由图5-4可见，双线性插值在1.5 s、2.0 s时间间隔及两种波长降采样条件下均取得较小误差。波长每隔2个通道采样时，其RMSE为188.77 counts，低于PCHIP的192.12 counts和三次插值的216.23 counts。该方法兼顾误差、非负性和局部有界性，适合十炉离散光谱的连续重构。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-6}]{figures/publication_v4_F07_ten_heat_surfaces.pdf}}
 \par\small Figure 5-6. Continuous record-scale spectral surfaces for all ten heats.
 \end{figure}
@@ -575,7 +586,7 @@ Wave 8 channels & 211.27 ± 76.94 & 201.29 ± 78.49 & \textbf{201.19 ± 78.16} \
 
 结合相关分析、等耗氧进度统计与多项式回归研究耗氧---排放关系，以整炉Bootstrap和留一炉次法检验。进一步通过滑动窗口互相关估计不同氧枪流量下的候选时滞。求解流程如图5-7所示。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-7}]{figures/paper_q2_workflow.pdf}}
 \par\small Figure 5-7. Process reconstruction, oxygen-progress analysis and candidate-delay validation.
 \end{figure}
@@ -723,14 +734,13 @@ f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
 
 权重 \(\frac{1}{n_{h}}\) 使每炉在目标函数中的总权重相等，避免记录较长的炉次主导拟合。对四类响应分别求解，得到耗氧进度与烟气变量的回归关系，如图5-8所示。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-8}]{figures/paper_q2_progress_fits.pdf}}
 \par\small Figure 5-8. Equal-heat linear and quadratic trends on oxygen progress; descriptive fits, not physical laws.
 \end{figure}
 
 图5-8中，赭色虚线与蓝色实线分别为等炉次权重的线性、二次拟合。二次项刻画了CO\textsubscript{2}瞬时流量的先升后降。CO累计排放曲率明显，CO\textsubscript{2}累计排放的两类拟合较接近。累计排放总量由式（5-29）确定，线性及二次模型系数见表5-6。这些拟合允许局部出现负预测，用于进度区间内的趋势描述，不替代非负流量重构与数值积分，也不用于需要读取未来总耗氧量的实时预测。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -753,6 +763,8 @@ c\textsubscript{2}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Oxygen vs CO flow & 1 & 5.324 & 49.59 & 0 \\
@@ -810,7 +822,6 @@ z_i=x_i-x_{i-1}-\operatorname{median}_{j\in\mathcal J_i}(x_j-x_{j-1})
 
 十炉次六类连续工艺曲线如图5-9所示。累计氧耗随供氧进程增长，两种烟气的累计排放量由各自瞬时流量积分得到。记录期间，CO累计排放量为 \(1.103 \times 10^{4}\)---\(2.487 \times 10^{4}\ m^{3}\)，CO\textsubscript{2}为 \(4.843 \times 10^{3}\)---\(1.099 \times 10^{4}\ m^{3}\)，各炉CO总量均高于CO\textsubscript{2}。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -837,6 +848,8 @@ CO\textsubscript{2} (m\textsuperscript{3})
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 6B03205 & 1479 & 739 & 3391 & 2.487e+04 & 9350 \\
 6B03206 & 1311 & 655 & 3319 & 1.698e+04 & 9634 \\
@@ -851,7 +864,7 @@ CO\textsubscript{2} (m\textsuperscript{3})
 \end{longtable}
 }
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-9}]{figures/final_ten_heats_six_process_curves.pdf}}
 \par\small Figure 5-9. Six reconstructed process curves for all ten heats.
 \end{figure}
@@ -860,7 +873,6 @@ CO\textsubscript{2}在供氧初期迅速升高，随后回落；CO主要在较�
 
 两种平滑窗口的受控对照见下表。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
 \caption*{\textbf{Table 5-8. Short-pulse preservation and spurious flow fluctuations.}}\\
@@ -868,6 +880,8 @@ CO\textsubscript{2}在供氧初期迅速升高，随后回落；CO主要在较�
 Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 31-point SG & 35.0 & 1.6 \\
@@ -881,7 +895,6 @@ Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
 
 相关系数及恒定排放对照如下。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -902,6 +915,8 @@ Constant-emission Pearson
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Oxygen vs CO flow & 0.537--0.930 & 0.474--0.917 & N/A \\
 Oxygen vs CO2 flow & -0.199--0.249 & -0.325--0.080 & N/A \\
@@ -914,7 +929,6 @@ CO瞬时流量与累计氧耗的Pearson系数为0.537---0.930，CO\textsubscript
 
 五个阶段的统计量及不确定性如下。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -938,6 +952,8 @@ Emission / oxygen (m\textsuperscript{3}/m\textsuperscript{3})
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 CO & 1 & 2.105 & {[}1.516, 2.928{]} & 0.5679 \\
 CO & 2 & 21.7 & {[}16.726, 27.044{]} & 4.292 \\
@@ -956,7 +972,7 @@ CO2 & 5 & 12.2 & {[}9.923, 13.660{]} & 2.359 \\
 
 CO\textsubscript{2}相应为9.50（8.77---10.26）、19.58（17.86---21.57）、15.11（13.23---15.93）、13.96（12.84---15.08）、12.20（9.92---13.66）m\textsuperscript{3}/s，括号内为95\%区间。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-10}]{figures/final_oxygen_trend_diagnostics.pdf}}
 \par\small Figure 5-10. Original, detrended and multiscale increment correlations.
 \end{figure}
@@ -965,7 +981,6 @@ CO\textsubscript{2}相应为9.50（8.77---10.26）、19.58（17.86---21.57）、
 
 图5-10(b)中，10、20 s去趋势增量相关的炉间中位数分别为CO 0.177、0.179，CO\textsubscript{2} 0.565、0.644；两个尺度均有9炉的CO\textsubscript{2}系数高于CO。CO更突出全程耗氧进度特征，CO\textsubscript{2}在10---20 s尺度上具有更强的同段增量关联。圆点表示各炉系数，细线连接同一炉次，粗横线表示十炉中位数。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -989,6 +1004,8 @@ Heats with R\textsuperscript{2} \textgreater{} 0
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Oxygen vs CO flow & 1 & 8.923 & 0.5956 & 10 \\
 Oxygen vs CO flow & 2 & 6.204 & 0.7915 & 10 \\
@@ -1005,7 +1022,6 @@ Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
 
 十炉共有2241个候选中心，CO和CO\textsubscript{2}分别有13、11个窗口通过筛选，比例为0.58\%、0.49\%。低、中、高流量区间分别为{[}1.988, 4.652)、{[}4.652, 5.199)、{[}5.199, 15.090{]} m\textsuperscript{3}/s，各含747个候选中心。通过筛选的窗口分布如图5-11所示；逐层的覆盖炉数与范围同时列出。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
@@ -1035,6 +1051,8 @@ Heats
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Low & {[}1.988, 4.652) & CO & 27.5 & 6.0--35.0 & 11 & 5 \\
 Low & {[}1.988, 4.652) & CO2 & 7.5 & 7.5--7.5 & 4 & 2 \\
@@ -1045,7 +1063,7 @@ High & {[}5.199, 15.090{]} & CO2 & 36.5 & 7.5--36.5 & 5 & 1 \\
 \end{longtable}
 }
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-11}]{figures/paper_q2_delay_strata.pdf}}
 \par\small Figure 5-11. Accepted candidate delays by oxygen-flow stratum; overlapping windows are not independent events.
 \end{figure}
@@ -1073,7 +1091,7 @@ CO在三个流量层的候选时滞中位数依次为27.5、7.5、40.0 s，CO\te
 
 分别计算原始序列和线性去趋势序列的相关系数。原值相关反映整体变化联系，去趋势相关用于考察线性时间趋势之外的关联。图5-12展示七个波段在零偏移下的结果。各项指标先逐炉计算，再以十炉中位数汇总。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-12}]{figures/paper_q3_band_association.pdf}}
 \par\small Figure 5-12. Zero-lag optical/gas associations; heat-median raw and detrended correlations.
 \end{figure}
@@ -1123,7 +1141,7 @@ z_{h,L}(t)=[\phi_h(t),\overline\phi_{h,L}(t),\sigma_{h,L}(t),\dot\phi_{h,L}(t)]\
 
 历史信息采用两种编码。回归与树模型接收264维历史统计，单向GRU接收20帧66维特征。GRU输入按训练折标准化并截断到{[}−10,10{]}，按时间顺序更新32维隐藏状态，每个窗口从零初态开始。末状态依次经过32维GELU隐藏层和线性输出层，得到两种气体在三个跨度下的六项输出。由此比较历史统计与序列递推的预测效果。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-13}]{figures/paper_q3_history_features.pdf}}
 \par\small Figure 5-13. Single-frame optical features and causal history encodings.
 \end{figure}
@@ -1152,7 +1170,7 @@ q^\leftarrow_{h,a}(t)=\begin{cases}\dfrac{\max\{O_h^{\mathrm{obs}}(t)-O_h^{\math
 
 将 \(\mathbf{p}_{h}(t)\) 与单帧光谱向量拼接，得到73维当前融合输入；与 \(\mathbf{z}_{h,20}(t)\) 拼接，得到271维历史融合输入。纯工艺预测器使用 \(\mathbf{p}_{h}(t)\)，纯光谱预测器使用相应光谱表征。预测跨度记为 \(\tau_{p} \in \{ 0,15,30\}\ s\)，监督目标取原始烟气观测 \(C_{g,h}^{obs}(t + \tau _{p})\)。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-14}]{figures/paper_q3_fusion_features.pdf}}
 \par\small Figure 5-14. Causal process and optical features for candidate predictors.
 \end{figure}
@@ -1268,7 +1286,7 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 \tag{5-59}
 \]
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-15}]{figures/phase8_02_combination_solver.pdf}}
 \par\small Figure 5-15. Nested heat-wise selection of G or E and refitting before held-out prediction. E may itself be global.
 \end{figure}
@@ -1285,12 +1303,12 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 
 十炉CO、CO\textsubscript{2}的预测曲线分别如图5-16、图5-17所示。CO预测曲线能够反映流量的上升和平台变化，CO\textsubscript{2}预测曲线能够跟踪主要阶段变化。零提前量下，两种气体的平均RMSE分别为6.5995、2.3240 m\textsuperscript{3}/s，平均MAE分别为5.022、1.910 m\textsuperscript{3}/s，平均R\textsuperscript{2}分别为0.832、0.507。与时间趋势模型相比，平均RMSE分别降低22.85\%、39.10\%。这两个数是十炉RMSE均值之比；先逐炉计算相对改善再平均，得到20.31\%、41.15\%。两种汇总口径不同，后文跨度对照使用逐炉配对均值。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-16}]{figures/phase8_03_all_heat_co.pdf}}
 \par\small Figure 5-16. Unsmoothened zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy.
 \end{figure}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5-17}]{figures/phase8_04_all_heat_co2.pdf}}
 \par\small Figure 5-17. Unsmoothened zero-lead CO2 predictions under the same common-support protocol.
 \end{figure}
@@ -1301,7 +1319,6 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 
 各预测策略在相同评价范围内的十炉平均RMSE见表5-13。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
 \caption*{\textbf{Table 5-13. Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
@@ -1309,6 +1326,8 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Time trend & 8.5542 & 3.8158 \\
@@ -1327,7 +1346,6 @@ Final training-selected policy & 6.5995 & 2.3240 \\
 
 固定家族的输入消融结果如下。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
 \caption*{\textbf{Table 5-14. Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
@@ -1335,6 +1353,8 @@ Final training-selected policy & 6.5995 & 2.3240 \\
 Configuration & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Optical model without history & 12.9164 & 4.3350 \\
@@ -1348,7 +1368,6 @@ Process LightGBM without differences & 5.7717 & 1.9575 \\
 
 进一步检验模型组合的效果。以各输入条件下的兼容全局模型为基准，计算逐炉误差改善率，并采用2000次整炉配对Bootstrap计算区间，结果见表5-15。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -1372,6 +1391,8 @@ Improved heats
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Optical & CO & 4.32 & {[}0.69, 8.74{]} & 7/10 \\
 Optical & CO\textsubscript{2} & -0.64 & {[}-3.13, 1.63{]} & 3/10 \\
@@ -1386,7 +1407,6 @@ Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
 
 将预测跨度分别设为0、15、30 s，结果见表5-16。各跨度均与对应的时间趋势模型比较，改善率按逐炉结果平均。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lllll@{}}
 \caption*{\textbf{Table 5-16. Forecast leads, errors and paired gains.}}\\
@@ -1394,6 +1414,8 @@ Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
 Gas & Lead (s) & Time RMSE & Final RMSE & Paired gain (\%) \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 CO & 0 & 8.5542 & 6.5995 & 20.31 \\
@@ -1461,7 +1483,6 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 
 正文保留全部核心修复结果与十炉曲面，本附录补充低秩依据、实现参数、连续检验及稳定性结果。各表均继承冻结实验，不重新计算或合并不同协议。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
 \caption*{\textbf{Table A-1. Raw spectral statistics and rank-four energy.}}\\
@@ -1469,6 +1490,8 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & 17315 & 99.952402 & 0.047598 \\
@@ -1486,7 +1509,6 @@ Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 
 原始矩阵每8帧抽样；未中心化。中心化口径另见\nolinkurl{supplement_v1/results/svd_conventions.csv}。原始完整统计保留于data/A1\_full\_data\_statistics.csv。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lr@{}}
 \caption*{\textbf{Table A-2. Implementation and solver parameters.}}\\
@@ -1494,6 +1516,8 @@ Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 Parameter & Value \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Iteration budget & 1200 \\
@@ -1513,7 +1537,6 @@ Core / halo & 96 x 192 / 8 x 16 \\
 
 所有数值来自既有配置与实现；JSON源配置完整保留。随机种子、数据协议及图像参数见各源协议，不能因省略正文工程列而删除配置。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
 \caption*{\textbf{Table A-3. Independent interpolation validation.}}\\
@@ -1521,6 +1544,8 @@ Core / halo & 96 x 192 / 8 x 16 \\
 Sampling & Bilinear & PCHIP & Cubic / tensor \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Time 1.0 s & 3352.53 & \textbf{3299.81} & 3388.28 \\
@@ -1533,7 +1558,6 @@ Wave stride 3 & \textbf{206.65} & 214.64 & 231.40 \\
 
 RMSE/counts。三次样条与零平滑张量B样条在该边界设置下数值等价；合为一列。1.0 s的PCHIP最优，其余按源CSV呈现。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
@@ -1554,6 +1578,8 @@ Rank-4 Huber
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Random 1\% & 1694.15 ± 642.44 & \textbf{631.59 ± 284.37} & 641.50 ± 325.80 \\
 Random 5\% & 1728.93 ± 629.76 & \textbf{710.22 ± 270.12} & 716.86 ± 291.45 \\
@@ -1571,7 +1597,6 @@ Wave 32 channels & 199.33 ± 69.86 & \textbf{190.13 ± 70.77} & 190.28 ± 70.76 
 
 历史独立局部96×192片段协议，RMSE/counts，均值±炉间SD；随机/时间/波长为不同遮蔽场景。加粗按未舍入均值判最优。Huber在部分场景接近平方损失，正式选择同时考虑污染恢复。全矩阵配对试验另列，不与本表混合。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrrr@{}}
 \caption*{\textbf{Table A-5. Four high-evidence repair cases.}}\\
@@ -1579,6 +1604,8 @@ Wave 32 channels & 199.33 ± 69.86 & \textbf{190.13 ± 70.77} & 190.28 ± 70.76 
 Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fallback \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & 14.5 & 512.659 & 1767 -\textgreater{} 523.87 & -1243.13 & 22.15 & No \\
@@ -1590,7 +1617,6 @@ Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fal
 
 强度及差值单位counts；修复值是模型估计。实际双向参考和持续谱线保留反例见supplement\_v1/results/repair\_reliability\_points.csv。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrrr@{}}
 \caption*{\textbf{Table A-6. Saved iterations and output stability.}}\\
@@ -1598,6 +1624,8 @@ Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fal
 Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6C02057 & 7.094764 & 7.060197 & 7.024439 & 2.07002e-05 & -0.506 & 107 \\
@@ -1609,7 +1637,6 @@ Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
 
 同一正式原网格配置的检查点；目标相对变化为(Φ1200−Φ600)/Φ600。不同炉目标值不用于横向比较；满足变化率标准与局部输出稳定性分开记录。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
@@ -1636,6 +1663,8 @@ Stopped
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 300-step S=4 & 2390.39 & 198.50 & 68.94 & 48 & 240/240 \\
 Released 600/1200 & 2359.80 & 195.80 & 66.68 & 17 & 238/240 \\
@@ -1654,12 +1683,12 @@ Released 600/1200 & 2359.80 & 195.80 & 66.68 & 17 & 238/240 \\
 
 相同原网格中不同迭代预算的变化见图A-1；高亮及近顶码点仍可出现明显预算依赖，正文因此保留稳定性回退。图A-2将全部实际修复位置放回各炉的时间与波长范围，并区分稳定性回退子集，补充正文的逐炉计数。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-1}]{figures/publication_v4_B01_solver_stability.pdf}}
 \par\small Figure A-1. Saved-iteration stability and numerical fallback diagnostics.
 \end{figure}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure A-2}]{figures/publication_v4_F06_actual_repair_results.pdf}}
 \par\small Figure A-2. Spatial distribution, magnitudes and numerical-fallback subsets of all actual repairs.
 \end{figure}
@@ -1737,7 +1766,6 @@ V^{(k+1)}&=V^{(k)}+X^{(k+1)}-H^{(k+1)},
 输出：D，连续光谱函数，分类掩码及条件性估计
 \end{lstlisting}
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
 \caption*{\textbf{Table A-8. Detection and repair parameters.}}\\
@@ -1745,6 +1773,8 @@ V^{(k+1)}&=V^{(k)}+X^{(k+1)}-H^{(k+1)},
 Module & Parameter & Value & Basis \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 Detection & Score threshold & 4 & Development loss \\
@@ -1820,7 +1850,6 @@ if __name__ == '__main__':
 
 第5.2.4节的1200组配对条件覆盖十炉、两种气体、30个固定种子及15/30 s已知迟延。两入口使用相同供氧脉冲与烟气注入、清洗结果；正确恢复要求通过局部互相关筛选且迟延误差不超过1 s。累计量入口将已知流量先积分，再加到原始累计耗氧量并经过Hampel、PCHIP和31点SG。条件共享抽样背景，不代表1200个独立物理事件。完整数值见测量链注入结果（支撑材料：\nolinkurl{problem2/research/measurement_chain/results/background_trials.csv}）。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -1844,6 +1873,8 @@ Pearson range
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 Oxygen vs CO flow & 0.5 & 0.1466 & 0.2108 & -0.334--0.249 \\
 Oxygen vs CO flow & 5 & 0.09163 & 0.1656 & -0.227--0.209 \\
@@ -1862,7 +1893,6 @@ Oxygen vs CO2 emission & 15 & 0.5958 & 0.2179 & -0.184--0.789 \\
 
 相应完整结果已列于正文表5-6，附录不重复排表。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -1889,6 +1919,8 @@ Total difference (\%)
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 6B03205 & 0.5271 & 4.73 & 1.759 & -0.0193 & 0.338 / 0.275 \\
 6B03206 & 0.4832 & 4.75 & 1.928 & 0.03686 & 0.433 / 0.318 \\
@@ -1903,7 +1935,6 @@ Total difference (\%)
 \end{longtable}
 }
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1923,6 +1954,8 @@ Spearman raw / detrended
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & Oxygen vs CO flow & 0.644 → -0.404 & 0.527 → -0.308 \\
@@ -1968,7 +2001,6 @@ Spearman raw / detrended
 \end{longtable}
 }
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
@@ -1997,6 +2029,8 @@ Spearman conditional 95\% interval
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 6B03205 & CO & 10 & 0.547 → 0.217 & 0.115 & {[}-0.102, 0.512{]} & {[}-0.191, 0.553{]} \\
@@ -2055,12 +2089,12 @@ Spearman conditional 95\% interval
 
 图B-1比较已知脉冲从采集到累计量重构后的形状变化，与正文的平滑窗口对照共同说明短峰保留和伪波动之间的取舍。图B-2展示一个接受窗口中的动态分量与完整相关曲线；接受窗口仍不能单独确认物理事件身份。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-1}]{figures/results_source_waveforms.pdf}}
 \par\small Figure B-1. Known short-pulse shapes through the observation and reconstruction chain.
 \end{figure}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure B-2}]{figures/delay_audit_window_6C02058_co_0085.pdf}}
 \par\small Figure B-2. A retained CO window at source center 42.5 s: dynamic traces and the full correlation curve.
 \end{figure}
@@ -2148,7 +2182,6 @@ if __name__ == '__main__':
 
 GRU、MLP等神经候选采用AdamW、学习率0.001、批量512，最多80轮、整炉早停；多种子复核按原配置保留。PLS使用原Phase 2 SIMPLS训练折，潜变量由训练炉内部选择；全谱F0、波段F1、PCA F2、单/双输出PLS F3的比较沿用既有协议。H60维数与选择核对（支撑材料：\nolinkurl{problem3/phase8/tables/review_history_dimensions.csv}）逐折记录33个112维、24个32维、3个64维任务，全部为60帧；264维的同窗统计若以66维φ为输入，应称hist60，与Phase2\_H60分别标识。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -2172,6 +2205,8 @@ CO\textsubscript{2} MAE
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
+\endfoot
+\bottomrule\noalign{}
 \endlastfoot
 6B03205 & 11.0559 & 8.6001 & 3.8638 & 3.0996 \\
 6B03206 & 6.6573 & 5.0848 & 2.6093 & 2.0486 \\
@@ -2188,7 +2223,6 @@ CO\textsubscript{2} MAE
 
 相应完整结果已列于正文表5-16，附录不重复排表。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
 \caption*{\textbf{Table C-2. Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
@@ -2196,6 +2230,8 @@ CO\textsubscript{2} MAE
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 G: global best & 6.5005 & 2.3004 \\
@@ -2217,12 +2253,12 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 
 图C-1逐对保留单炉专家在其他炉上的迁移误差，用于检查共享映射与局部映射的适用范围；图C-2保留专家组合的逐炉对照。矩阵单元与重叠训练折并非独立样本，图只作描述性机制证据。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-1}]{figures/phase8_A2_cross_heat_transfer.pdf}}
 \par\small Figure C-1. Pairwise cross-heat transfer errors of single-heat models; rows and columns are heats.
 \end{figure}
 
-\begin{figure}[htbp]\centering
+\begin{figure}[!htbp]\centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={Figure C-2}]{figures/phase8_A5_expert_combinations.pdf}}
 \par\small Figure C-2. Global, grouped, equal-weight and adaptive expert predictions on matched inputs.
 \end{figure}
@@ -2232,7 +2268,6 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 
 \textbf{域内共享程度。} 原始波长数组定义可观测域d，用于建立硬域映射\(\hat y=[f_d(x)]_+\)及部分共享变体\(\hat y=[[f_G(x)]_++\gamma\delta_d(x)]_+\)，\(\gamma\in\{0,0.25,0.5,1\}\)。δ拟合训练炉整炉OOF残差，γ与正则仅在训练内选择。表7-4固定hist5和Ridge：硬域CO平均RMSE下降3.14\%，8/10炉改善，CO\textsubscript{2}则上升，体现共享样本量与域内映射一致性的气体差异。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
 \caption*{\textbf{Table C-3. Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
@@ -2240,6 +2275,8 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 Mapping or input & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 A0 Global optical & 13.3787 & 4.6053 \\
@@ -2297,7 +2334,6 @@ if __name__ == '__main__':
 
 附录是论文PDF内的补充章节；支撑材料为单独上传的 \nolinkurl{supporting_materials.zip}。压缩包按原相对目录保存三问程序、固定配置和必要结果表，不包含赛题原始数据、承诺书、字体或身份信息。附录A---C所列核心程序在包内各保留相同的一份。
 
-\FloatBarrier
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
@@ -2311,6 +2347,8 @@ Contents
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
+\bottomrule\noalign{}
+\endfoot
 \bottomrule\noalign{}
 \endlastfoot
 \nolinkurl{README_SUPPORT.md} & Environment, input requirements and execution order \\

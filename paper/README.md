@@ -40,3 +40,5 @@ python paper/verify.py
 [APMCM_B_Chinese](https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a)与CCC完全分开。`main.tex` 直接排版可编辑正文；不再嵌入旧PDF。工程只保留统一源稿、模板依赖、图像与说明，编译器使用XeLaTeX。状态见 [overleaf_manifest.json](overleaf_manifest.json)。
 
 图5-7直接采用同事Word中的第二问新流程图（`word/media/image6.png`），按用户要求保留原中文图像，不再用重画的简化版本；来源与逐字节校验值见figure_manifest.json。
+
+图5-13、5-14同样直接采用Word原图image12.png、image13.png。表格前不再强制清空浮动图片，以便后续文字与表格填补页内空间；所有跨页表格的非末页也有底部横线。

@@ -75,12 +75,17 @@ for ax,g,title in zip(axs,['co','co2'],['(a) CO','(b) CO$_2$']):
   z=d[(d.gas==g)&(d['mode']==mode)].set_index('feature');ax.scatter(range(len(bands)),[z.loc[b,'median_r'] for b in bands],color=c,marker=m,s=24,label=l,zorder=3)
  ax.set(title=title,ylabel='Heat-median Pearson r',ylim=(-.3,.55));ax.set_xticks(range(len(bands)),[b.replace('nm','') for b in bands],rotation=45,ha='right');ax.set_xlabel('Wavelength band (nm)');ax.axhline(0,color=grey,lw=.5);ax.legend(frameon=False,fontsize=8);ax.grid(axis='y',alpha=.15)
 save(fig,'q3_band_association',[src])
-fig,ax=canvas(2.55);box(ax,.02,.48,.30,.25,'64 relative bands\n+ mean / log brightness\n66 features per frame',blue)
-box(ax,.40,.66,.57,.22,'Current + mean + SD + slope\n264-dimensional history statistics',blue);box(ax,.40,.14,.57,.24,'20 ordered frames x 66 features\nUnidirectional GRU, hidden size 32',green)
-arrow(ax,(.32,.65),(.40,.77));arrow(ax,(.32,.55),(.40,.26));ax.text(.5,.02,'Both encodings use current and past observations only.',ha='center',fontsize=9);save(fig,'q3_history_features')
-fig,ax=canvas(2.9);box(ax,.02,.70,.40,.20,'Time + cumulative oxygen + left differences\n7 causal process features',orange,8.5);box(ax,.02,.20,.40,.20,'Optical input\n66 current / 264 history features',blue)
-box(ax,.56,.70,.42,.20,'Current fusion: 73 dimensions\nRidge / XGBoost / LightGBM',green);box(ax,.56,.20,.42,.20,'History fusion: 271 dimensions\nExtraTrees and registered controls',green)
-for a,b in [((.42,.8),(.56,.8)),((.42,.3),(.56,.3)),((.42,.72),(.56,.37)),((.42,.38),(.56,.72))]:arrow(ax,a,b)
-ax.text(.5,.02,'Training-fold scaling; nonnegative gas-flow outputs; no future oxygen totals.',ha='center',fontsize=8.5);save(fig,'q3_fusion_features')
+# Preserve the colleague's original Word figure; do not redraw.
+original=OUT/'q3_history_features.png';data=original.read_bytes();im=Image.open(original);w,h=im.size
+im.convert('RGB').save(OUT/'q3_history_features.pdf',resolution=180)
+(OUT/'q3_history_features.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/></svg>\n')
+entries.append({'name': 'q3_history_features', 'sources': [], 'origin': 'User-provided colleague DOCX: word/media/image12.png', 'image_sha256': '4e9d3ab4e634685b7acb2274e30889179b9299094a7c08bb21b696a5fc08b82a', 'rendering': 'Original Word PNG preserved byte-for-byte at user request; PDF/SVG are image containers.'})
+assert hashlib.sha256(data).hexdigest()==entries[-1]['image_sha256']
+# Preserve the colleague's original Word figure; do not redraw.
+original=OUT/'q3_fusion_features.png';data=original.read_bytes();im=Image.open(original);w,h=im.size
+im.convert('RGB').save(OUT/'q3_fusion_features.pdf',resolution=180)
+(OUT/'q3_fusion_features.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/></svg>\n')
+entries.append({'name': 'q3_fusion_features', 'sources': [], 'origin': 'User-provided colleague DOCX: word/media/image13.png', 'image_sha256': 'fa8058eb33e4c5a02b26b37ede69af382f67bf48e8c70694b3aa4a50b7e36c5f', 'rendering': 'Original Word PNG preserved byte-for-byte at user request; PDF/SVG are image containers.'})
+assert hashlib.sha256(data).hexdigest()==entries[-1]['image_sha256']
 (P/'figure_manifest.json').write_text(json.dumps({'font_configuration':font_info,'figures':entries},indent=2)+'\n')
 print(f'{len(entries)} figures exported with embedded Times New Roman')

@@ -73,6 +73,19 @@ def main():
     image_paths=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text)
     assert len(image_paths)==24
     assert all((P/x).is_file() for x in image_paths)
+    original_figures=[]
+    for entry in json.loads((P/'figure_manifest.json').read_text())['figures']:
+        if 'origin' not in entry:continue
+        path=P/'figures'/(entry['name']+'.png')
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['image_sha256'], 'Original Word figure changed'
+        original_figures.append(entry['name'])
+    assert set(original_figures)=={'q2_workflow','q3_history_features','q3_fusion_features'}
+    report['original_word_figures_preserved']=original_figures
+    tex=(P/'main.tex').read_text()
+    assert tex.count(r'\endhead')==tex.count(r'\endfoot')
+    assert r'\endhead'+'\n'+r'\bottomrule\noalign{}'+'\n'+r'\endfoot' in tex
+    assert r'\FloatBarrier'+'\n'+r'{\def\LTcaptype{table}' not in tex
+    report['table_continuation_rules']='Every continued page has a bottom rule; no table-level float barrier'
     appendix_figure_counts={}
     for letter in 'ABC':
         section=text.split('# 附录'+letter,1)[1].split('# 附录',1)[0]

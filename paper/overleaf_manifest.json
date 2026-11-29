@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "cd9d7fcf3ecd5193a8e5950dbc4d0e35e52cc81b78fefd2a2a3e1c1fb5b8b415",
+  "sha256": "0d5972beec0cac0b5ec2a61fc718ec70a31dbe41ac922a82af784bb2703a2cc9",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -12,10 +12,19 @@
   "ccc_modified": false,
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
-  "pdf_pages": 59,
-  "pdf_sha256": "e8d2234f4335813bbe4be55a04928a2c690a3c4535b5e40dc10807e1859f0d7d",
-  "source_sha256": "a75ad45b43f74cfa3c53c52f437a6de1804a202a533f7b2919190b9e8ab04884",
+  "pdf_pages": 56,
+  "pdf_sha256": "a8d040abe85473a2d50525926e83a061aaec563a95404b603fe718dc614d05fa",
+  "source_sha256": "4d1333638058ca859d242f6abc9ec43c3e5cb046d40107184056f3cf9a880cd1",
   "online_compile": "success",
   "online_errors": 0,
-  "figure_5_7": "Original colleague Word image6.png; verified online PDF image dimensions 1226 x 871"
+  "word_figures_restored": [
+    "5-7",
+    "5-13",
+    "5-14"
+  ],
+  "layout_changes": [
+    "Allow following text and tables to fill space beside pending floats",
+    "Continued longtables end with a bottom rule",
+    "Move Figure 5-5 before its result tables"
+  ]
 }
