@@ -49,6 +49,43 @@ def run():
     check(len(re.findall(r'!\[', text)) == 13, 'five_main_six_appendix_two_inherited_figures')
     check(re.findall(r'^\*Figure ([1-5])\.',text,re.M)==list('12345'), 'main_figure_order')
     check(text.count(r'\[') == text.count(r'\]'), 'display_math_delimiters')
+    # Review the saved selection logic, rather than selecting a new outer winner.
+    policy_groups=json.loads((BASE/'phase3/configs/policy_groups.json').read_text())
+    check(set(policy_groups['fusion']) < set(policy_groups['best']), 'fusion_is_a_proper_subset_of_global_candidates')
+    key_columns=['outer','gas','horizon_s']
+    p3_choices=pd.read_csv(BASE/'phase3/results/choices.csv')
+    p4_choices=pd.read_csv(BASE/'phase4/results/choices.csv')
+    g_rows=p3_choices.query('group == "best"').set_index(key_columns).sort_index()
+    f_rows=p3_choices.query('group == "fusion"').set_index(key_columns).reindex(g_rows.index)
+    e_rows=p4_choices.query('scenario == "fusion"').set_index(key_columns).reindex(g_rows.index)
+    selected=pd.read_csv(BASE/'phase5/results/choices.csv').query('task == "final"').set_index(key_columns).reindex(g_rows.index)
+    check(len(g_rows)==60 and not selected.inner_score.isna().any(), 'sixty_original_policy_decisions')
+    selection_review=[]
+    for key in g_rows.index:
+        g,f,e,s=(frame.loc[key] for frame in [g_rows,f_rows,e_rows,selected])
+        check(np.isclose(s.global_inner,g.inner_score,rtol=0,atol=1e-12) and
+              np.isclose(s.ensemble_inner,e.inner_score,rtol=0,atol=1e-12), 'G_E_scores_match_original_selection')
+        check(g.inner_score<=f.inner_score+1e-12, 'global_inner_score_not_above_fusion_subset')
+        check(np.isclose(s.inner_score,min(g.inner_score,e.inner_score),rtol=0,atol=1e-12), 'Final_compares_the_two_saved_inner_scores')
+        check(bool(s.uses_ensemble)==bool(e.inner_score<g.inner_score), 'Final_strict_comparison_and_global_tie_rule')
+        selection_review.append(dict(outer=key[0],gas=key[1],horizon_s=int(key[2]),
+            global_candidate=g.chosen,fusion_candidate=f.chosen,context_candidate=e.chosen,
+            J_global=float(g.inner_score),J_fusion=float(f.inner_score),J_context=float(e.inner_score),
+            J_selected=float(s.inner_score),uses_context=bool(s.uses_ensemble)))
+    check(all(phrase in text for phrase in ['融合子集','外层均值不参与重新指定输出','未来总量']),
+          'manuscript_explains_selection_role_and_Q2_information_boundary')
+    check(r'\widehat y^{\mathrm{expert}}' in text and r'\xi_{-1}=0' in text,
+          'expert_candidate_notation_and_finite_GRU_window')
+    from problem3.src.io import frozen_path
+    review_sources=[BASE/r for r in ['phase3/configs/policy_groups.json','phase3/results/choices.csv',
+        'phase4/results/choices.csv','phase5/results/choices.csv','phase5/src/select.py',
+        'phase3/src/networks.py','continuous/src/data.py','src/io.py']]
+    review_sources += [frozen_path('q2','problem2/final/reports/'+name) for name in
+        ['问题二_中文论文_正式章节版.md','数据交接与第三问使用说明.md','数据字典与接口说明.md']]
+    dump(P/'audit/policy_selection_review.json',dict(passed=True,tasks=60,
+        fusion_proper_subset=True,all_inner_score_relations_hold=True,
+        scope='read-only review of saved decisions and Q2 handoff; no new fitting or outer-result selection',
+        sources=[dict(path=str(path),sha256=sha(path)) for path in review_sources],records=selection_review))
     for md in P.rglob('*.md'):
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', md.read_text()):
             if not target.startswith(('https://', 'http://', '#')):
