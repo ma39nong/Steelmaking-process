@@ -49,7 +49,8 @@ def main():
         def cite(m):
             numbers=list(map(int,re.findall(r'\d+',m[1])))
             if not numbers or max(numbers)>14 or min(numbers)<1:return m[0]
-            return r'\hyperlink{ref-'+str(numbers[0])+'}{'+m[0]+'}'
+            linked=re.sub(r'\d+',lambda n:r'\hyperlink{ref-'+n[0]+'}{'+n[0]+'}',m[1])
+            return r'\paperCite{['+linked+']}'
         return re.sub(r'\[([\d–—,\-]+)\]',cite,value)
     lines=[];in_code=False;in_display=False
     for line in body.splitlines():
@@ -103,6 +104,7 @@ def main():
 \usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins,caption}
 \hypersetup{hidelinks,pdfborder={0 0 0}}
 \newcommand{\passthrough}[1]{#1}
+\newcommand{\paperCite}[1]{\textsuperscript{\normalfont\scriptsize #1}}
 \setmonofont{Times New Roman}
 \setsansfont{Times New Roman}
 \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}

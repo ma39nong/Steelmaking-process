@@ -166,6 +166,21 @@ def main():
         border=pdf.xref_get_key(link['xref'],'Border')[1]
         assert border=='null' or re.sub(r'\s','',border)=='[000]', f'Visible link border: {border}'
     report['cross_references']={'internal_links':len(internal),'named_destinations':len(destinations),'all_targets_resolve':True,'visible_link_borders':False}
+    # Check the compiled citation annotations, not just the TeX macro.
+    assert r'\newcommand{\paperCite}[1]{\textsuperscript{\normalfont\scriptsize #1}}' in tex
+    citation_links=[]
+    for page in pdf:
+        spans=[span for block in page.get_text('dict')['blocks'] for line in block.get('lines',[]) for span in line['spans']]
+        for link in page.get_links():
+            target=link.get('nameddest','')
+            if not target.startswith('ref-'):continue
+            assert link['page']==reference_index, f'Citation target outside bibliography: {target}'
+            matches=[span for span in spans if fitz.Rect(span['bbox']).intersects(link['from'])]
+            assert matches and all(span['size']<8 and span['flags']&1 for span in matches), f'Citation is not a small superscript: {target}'
+            citation_links.append(target)
+    assert set(citation_links)=={'ref-'+str(n) for n in range(1,15)}
+    report['citations']={'style':'small superscript brackets','linked_numbers':len(citation_links),'all_14_references_linked':True,'compiled_superscript_checked':True,'bibliography_numbering':'normal baseline [1]-[14]'}
+
     assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
     assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
     assert '\ufffd' not in alltext

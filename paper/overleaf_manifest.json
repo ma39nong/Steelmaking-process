@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "704b3539718fe659adc57d268b8571699d4e132466f5a71859dd61bd03be657e",
+  "sha256": "35045af5e2203a3dcc47fae7b7d726e4c3db46f2b5f679677c927c7f22476c29",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,11 +13,9 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 57,
-  "pdf_sha256": "1ecea81e5a9ce800bbd0e51965cf234685f50b323cf45f201a0ba9be0aa5b275",
-  "source_sha256": "5a8ce41b709278ef5bd36bcffd74d3f18d78d2924e11d9df016b044bc2d1c8d8",
-  "online_compile": "success",
-  "online_errors": 0,
-  "online_source_matches_local": true,
+  "pdf_sha256": "0255f07ded84803535066af3146029cfce4681af8df0bccae96213bef0a04eee",
+  "source_sha256": "63ba94364f8795616754a296002b702092dd0b1075b3f7e3e50be7c00ef7ba9a",
+  "source_verified_exact": true,
   "main_page_budget": {
     "from": "Introduction",
     "through": "References",
@@ -26,10 +24,17 @@
     "physical_last_page": 30
   },
   "cross_references": {
-    "internal_links": 215,
+    "internal_links": 224,
     "named_destinations": 140,
     "all_targets_resolve": true,
     "visible_link_borders": false
+  },
+  "citations": {
+    "style": "small superscript brackets",
+    "linked_numbers": 19,
+    "all_14_references_linked": true,
+    "compiled_superscript_checked": true,
+    "bibliography_numbering": "normal baseline [1]-[14]"
   },
   "hidden_link_borders": true
 }
