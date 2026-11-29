@@ -9,6 +9,50 @@ ROOT=Path(__file__).resolve().parents[2]
 REPORTS=ROOT/'problem2/final/reports'
 
 
+def relations_evidence():
+    """Read the fixed supplementary study; never rerun statistics for writing."""
+    from .final_text import table,LABELS
+    folder=ROOT/'problem2/research/reference_relations/results'
+    path=folder/'correlations.csv';frame=pd.read_csv(path)
+    provenance=json.loads((folder/'provenance.json').read_text())
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==next(r['sha256'] for r in provenance['outputs'] if r['path']=='correlations.csv')
+    primary=frame[frame.block_seconds_requested==60];metrics={};evidence=[]
+    def rows(expression,relation,transform,interval=0):
+        q=primary[(primary.expression==expression)&(primary.relation==relation)&(primary['transform']==transform)&(primary.interval_s==interval)].sort_values('heat_id')
+        assert len(q)==10 and q.heat_id.nunique()==10
+        return q
+    for gas in ['co','co2']:
+        rel=gas+'_cumulative'
+        for transform in ['level','detrended']:
+            q=rows('levels',rel,transform);name=gas+'_cumulative_'+transform
+            metrics[name]=float(q.pearson.median())
+            evidence.append(dict(metric=name,aggregation='median of ten within-heat Pearson coefficients',value=metrics[name],conditions=10,condition='levels; separate linear time trends; '+transform,source=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        for interval in [10,20]:
+            q=rows('increments',rel,'detrended',interval);name=f'{gas}_increment_{interval}'
+            metrics[name]=float(q.pearson.median());metrics[name+'_min']=float(q.pearson.min());metrics[name+'_max']=float(q.pearson.max())
+            evidence.append(dict(metric=name,aggregation='median of ten within-heat Pearson coefficients',value=metrics[name],conditions=10,condition=f'nonoverlapping {interval} s increments; remove separate linear time trends of increment series',source=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+    for interval in [10,20]:
+        co=rows('increments','co_cumulative','detrended',interval).set_index('heat_id').pearson
+        co2=rows('increments','co2_cumulative','detrended',interval).set_index('heat_id').pearson
+        assert int((co2>co).sum())==9 and list(co2[co2<=co].index)==['6C02057']
+    level_rows=[]
+    for heat in sorted(primary.heat_id.unique()):
+        for rel in ['co_instantaneous','co2_instantaneous','co_cumulative','co2_cumulative']:
+            a=rows('levels',rel,'level').set_index('heat_id').loc[heat];b=rows('levels',rel,'detrended').set_index('heat_id').loc[heat]
+            level_rows.append([heat,LABELS[rel],f'{a.pearson:.3f} → {b.pearson:.3f}',f'{a.spearman:.3f} → {b.spearman:.3f}'])
+    local_rows=[]
+    for heat in sorted(primary.heat_id.unique()):
+        for gas in ['co','co2']:
+            for interval in [10,20]:
+                a=rows('increments',gas+'_cumulative','level',interval).set_index('heat_id').loc[heat]
+                b=rows('increments',gas+'_cumulative','detrended',interval).set_index('heat_id').loc[heat]
+                ci=lambda key: f'[{b[key+"_low"]:.3f}, {b[key+"_high"]:.3f}]' if pd.notna(b[key+'_low']) else '时间支持不足'
+                local_rows.append([heat,gas.upper(),interval,f'{a.pearson:.3f} → {b.pearson:.3f}',f'{b.spearman:.3f}',ci('pearson'),ci('spearman')])
+    t5=table(['炉号','关系','Pearson 原值→去趋势','Spearman 原值→去趋势'],level_rows)
+    t6=table(['炉号','气体','增量间隔 s','Pearson 原值→去趋势','去趋势Spearman','Pearson条件95%区间','Spearman条件95%区间'],local_rows)
+    return metrics,evidence,t5,t6
+
+
 def research_evidence():
     folder=ROOT/'problem2/research/signal_fidelity/results'
     gas=pd.read_csv(folder/'gas_fidelity.csv');source=pd.read_csv(folder/'source_fidelity.csv');control=pd.read_csv(folder/'negative_controls.csv')
@@ -51,6 +95,7 @@ def research_evidence():
 def render(a,cfg,t):
     from .final_text import table
     e,evidence=research_evidence()
+    r,re,ts5,ts6=relations_evidence();evidence.extend(re)
     compare=table(['导数估计','4 s供氧脉冲峰值保留中位数 / %','恒定流量伪波动中位数 / %'],[
         ['31点SG',f"{100*e['formal_peak']:.1f}",f"{100*e['formal_ripple']:.1f}"],['11点SG',f"{100*e['SG11_peak']:.1f}",f"{100*e['SG11_ripple']:.1f}"]])
     chapter=r'''# 基于稳健重构的转炉工艺量计算与烟气响应分析
@@ -119,7 +164,7 @@ m_i=\operatorname{median}_{j\in\mathcal N_i}x_j,\qquad
 
 ## 6.3 累计耗氧量与四类烟气变量的关系
 
-以累计耗氧量为自变量，分别研究CO、CO₂瞬时流量及其累计排放量。先逐炉计算Pearson与Spearman相关系数并汇总炉间范围，再通过增量、阶段比较与趋势拟合分析四类关系的变化特征。
+以累计耗氧量为自变量，分别研究CO、CO₂瞬时流量及其累计排放量。逐炉计算相关系数，通过共同趋势对照与局部增量区分全程进展和同段变化，再以耗氧进度分层和趋势拟合描述排放形态。
 
 为识别累计变量共同增长的影响，构造末端总排放量相同的恒定速率参照
 
@@ -130,7 +175,9 @@ E^{(0)}_{g,h}(t)=E_{g,h}(T_h)\frac{t}{T_h}.
 表3 四类耗氧关系的相关系数及恒定排放参照
 
 '''+t['t2']+r'''
-CO瞬时流量与累计耗氧量的Pearson系数为0.537–0.930，表现出明显的同向进程关系；CO₂相应为−0.199–0.249，单一线性关系较弱。两类累计排放与耗氧量高度相关，恒定排放参照的相关系数同样达到0.997–1.000。这表明即使排放速率恒定，共同累积也会形成高度相关。因此，原值相关用于刻画全程进展，增量分析用于辨别局部变化。图3和图4分别展示瞬时流量与累计排放的关系。
+CO瞬时流量与累计耗氧量的Pearson系数为0.537–0.930，表现出明显的同向进程关系；CO₂相应为−0.199–0.249，单一线性关系较弱。两类累计排放与耗氧量高度相关，恒定排放参照的相关系数同样达到0.997–1.000。这表明即使排放速率恒定，共同累积也会形成高度相关。图3和图4分别展示瞬时流量与累计排放的关系。
+
+进一步分别对累计耗氧量与累计排放量拟合线性时间趋势，以各自残差计算相关系数。CO的Pearson炉间中位数由@@co_cumulative_level@@降至@@co_cumulative_detrended@@，CO₂由@@co2_cumulative_level@@降至@@co2_cumulative_detrended@@；去趋势后的逐炉范围分别为−0.598–0.904和−0.250–0.869。共同时间趋势明显增强了累计量的原值相关，去趋势后关联强度及符号呈现炉次差异（附录表S5）。
 
 ![耗氧进度与瞬时烟气流量](../figures/oxygen_instantaneous_relationships.png)
 
@@ -140,7 +187,11 @@ CO瞬时流量与累计耗氧量的Pearson系数为0.537–0.930，表现出明�
 
 图4 耗氧进度与CO、CO₂累计排放
 
-进一步在不重叠的0.5、5和15 s区间计算 \(\Delta O\) 与 \(\Delta C_g\)、\(\Delta E_g\) 的相关。累计量在0.5 s尺度上的增量相关明显低于原值相关；聚合至15 s后，CO与CO₂累计增量的Pearson炉间中位数分别为0.356和0.596，但逐炉仍有明显差异（图6、附录表S1）。这些结果显示，排放与供氧的关联随观察尺度变化，短尺度波动与整炉进程具有不同的统计特征。
+在不重叠区间内计算 \(\Delta O\) 与 \(\Delta C_g\)、\(\Delta E_g\) 的相关，保留0.5、5和15 s结果，并补充10、20 s累计量增量。对跨度 \(\ell\)，定义 \(\Delta_\ell O_h(t)=O_h(t+\ell)-O_h(t)\) 与 \(\Delta_\ell E_{g,h}(t)=E_{g,h}(t+\ell)-E_{g,h}(t)\)，区间端点按时间轴插值定位。15 s尺度下，CO与CO₂累计增量的Pearson炉间中位数分别为0.356和0.596（图6、附录表S1）。
+
+为检验局部增量自身的缓慢趋势，对两类增量分别移除线性时间趋势。10、20 s尺度下，CO的Pearson炉间中位数为@@co_increment_10@@、@@co_increment_20@@，CO₂为@@co2_increment_10@@、@@co2_increment_20@@。两个尺度上均有9炉的CO₂系数高于CO；例外为6C02057，其CO₂系数分别为−0.157、−0.146。20 s尺度的逐炉范围为CO −0.203–0.402、CO₂ −0.146–0.792（附录表S6）。因此，CO₂在当前数据的10–20 s尺度上表现出更强的同段耗氧—排放增量关联，但逐炉关联存在差异。
+
+原值、去趋势和增量分别表征全程进展、线性时间进程之外的剩余关联与同段变化。上述结果区分了CO的总体进程相关和CO₂较强的局部增量关联；这些同段统计不等同于供氧引起烟气响应的因果关系或响应时滞。
 
 为比较不同炉次的排放进程，定义无量纲耗氧进度
 
@@ -148,7 +199,7 @@ CO瞬时流量与累计耗氧量的Pearson系数为0.537–0.930，表现出明�
 p_h(t)=\frac{\widehat O_h(t)-\widehat O_h(0)}{\widehat O_h(T_h)-\widehat O_h(0)},
 \]
 
-将其划分为五个等耗氧阶段。每段以排放积分增量除以持续时间得到平均流量，以 \(\Delta E_g/\Delta O\) 得到排放与耗氧的表观体积比。阶段边界由累计耗氧量插值定位，边界处同氧量平台取最后时刻。
+将其划分为五个等耗氧阶段，作为进度统计区间而非操作记录标注的冶炼阶段。每段以排放积分增量除以持续时间得到平均流量，以 \(\Delta E_g/\Delta O\) 得到排放与耗氧的表观体积比。阶段边界由累计耗氧量插值定位，边界处同氧量平台取最后时刻。
 
 表4 五个等耗氧阶段的烟气排放统计
 
@@ -202,6 +253,8 @@ CO瞬时流量的二次趋势将宏平均MAE由8.923降至6.204 m³/s，R²由0.
 
 综合上述分析，本文以流量分层统计表征CO与CO₂的候选响应时滞。两类烟气表现出不同的分层变化特征，且高流量区间存在明显的炉次集中现象。因此，本文在第三问进一步引入炉口光谱信息，在统一时间轴上建立烟气预测模型。
 '''
+    for key,value in r.items():chapter=chapter.replace('@@'+key+'@@',f'{value:.3f}')
+    assert '@@' not in chapter
     supplement=r'''# 问题二补充统计与验证
 
 以下结果补充正文中的方法选择和关系分析。正文仅保留直接回答题目所需的模型与主要结果。
@@ -233,6 +286,18 @@ CO瞬时流量的二次趋势将宏平均MAE由8.923降至6.204 m³/s，R²由0.
 | 十炉真实数据，弱形式通过炉数 | — | CO：0/10；CO₂：0/10 | 未通过可辨识性和连续留出验收 |
 
 弱形式改善受控噪声下的点估计，但未通过完整采用验收，故不列为正文采用的方法，也不用于流量—时滞回归。其置信区间以一阶模型与噪声假设为条件，不能解释为仪表延迟和工艺迟延的物理分离。该对照与正文累计排放的数值积分用途不同，不替换后者。
+
+表S5 四类关系的逐炉线性去趋势对照
+
+'''+ts5+r'''
+表S6 10、20 s局部增量的逐炉关联及条件区间
+
+'''+ts6+r'''
+表注：先按时间轴构造不重叠耗氧量和累计排放增量，再分别移除增量的线性时间趋势；CO₂高于CO的逐炉比较采用相同炉次、相同跨度与相同处理口径，仅为描述性比较，不作气体差异显著性检验。表中Spearman采用含并列值的平均秩。
+
+分块Bootstrap对每炉成对的线性趋势残差循环抽取区块，加回固定时间位置上的拟合趋势，并在每次重采样后重新拟合去趋势项。每组1000次，预设区块长度30、60、120 s，以60 s为主设置；至少具有8个记录区块等价长度才输出95%百分位区间。区间以拟合趋势及残差近似平稳为条件，不将累计量原值作为平稳序列直接重采样。30 s设置下十炉均满足时间支持，60 s下9炉满足、6C02057不足，120 s下十炉均不足；相应空缺不以独立时间点抽样区间替代。
+
+完整的逐炉Pearson、Spearman、各区块长度区间以及有效时滞中心的对齐敏感性分别见[统计结果](../../research/reference_relations/results/correlations.csv)与[对齐对照](../../research/reference_relations/results/aligned_correlations.csv)。对齐仅使用原算法有效中心，未跨无效区间插值；选择后中心少且重叠，未据此推断全记录关系。正文保留原时间轴上的四类关联分析。反比例时滞假设未获得独立事件支持，不纳入正式模型。
 
 工程数据字典、接口检查和复现命令见[接口说明](数据字典与接口说明.md)、[交接说明](数据交接与第三问使用说明.md)及[复现说明](实验配置与复现说明.md)。完整受控条件见[信号保真验证](../../research/signal_fidelity/results/REPORT.md)与[弱形式验证](../../research/weak_integral/results/REPORT.md)。
 '''
@@ -268,7 +333,7 @@ We use ten heats sampled every 0.5 s. Cumulative oxygen $O_h$ is measured in $\m
 \subsection{Flow and emission calculations}
 Oxygen flow is estimated using a nonnegative 31-point cubic Savitzky--Golay derivative, spanning 15 s. In separate controlled conditions, shortening the window to 11 points raises median 4 s pulse retention from 35.0\% to 77.3\%, but increases spurious variation for constant flow under hypothesized recorded holds from 1.6\% to 11.8\%. Reintegration errors for all ten heats are below 0.08\%. Together these results support the 31-point choice for stable flow reconstruction; short-pulse timing is evaluated in the delay experiment. Gas emissions are evaluated by trapezoidal integration of $C_{g,h}$ from the record start.
 \subsection{Four oxygen--emission relationships}
-Within-heat Pearson and Spearman coefficients, nonoverlapping increments, and five equal oxygen-progress stages distinguish overall progress from local dynamics. The normalized progress is $p_h=(O_h-O_h(0))/(O_h(T_h)-O_h(0))$. CO increases from a first-stage median of 2.11 to a third-stage median of 42.61 $\mathrm{m^3/s}$, then stays high. CO$_2$ peaks in stage two at 19.58 $\mathrm{m^3/s}$. Equal-heat-weight quadratic trends improve leave-one-heat-out $R^2$ from 0.596 to 0.792 for CO and from $-0.044$ to 0.309 for CO$_2$. A constant-emission comparator also has cumulative correlation above 0.997, illustrating the high correlation produced by common accumulation. Progress uses the final oxygen total; validation therefore describes retrospective trends.
+Within-heat Pearson and Spearman coefficients, nonoverlapping increments, and five equal oxygen-progress stages distinguish overall progress from local dynamics. The normalized progress is $p_h=(O_h-O_h(0))/(O_h(T_h)-O_h(0))$. CO increases from a first-stage median of 2.11 to a third-stage median of 42.61 $\mathrm{m^3/s}$, then stays high. CO$_2$ peaks in stage two at 19.58 $\mathrm{m^3/s}$. Equal-heat-weight quadratic trends improve leave-one-heat-out $R^2$ from 0.596 to 0.792 for CO and from $-0.044$ to 0.309 for CO$_2$. A constant-emission comparator also has cumulative correlation above 0.997. Removing separate linear time trends reduces median cumulative correlations from 0.973 to 0.354 for CO and from 0.996 to 0.340 for CO$_2$. For nonoverlapping 10 and 20 s oxygen and emission increments, further linear detrending gives median correlations of 0.177 and 0.179 for CO, compared with 0.565 and 0.644 for CO$_2$. CO$_2$ exceeds CO in nine of ten heats at both scales; heat 6C02057 is the exception. This distinguishes overall progress from same-interval association, without identifying causal response delays. Paired residual block-bootstrap sensitivity and conditional intervals are documented in the supplement; records with fewer than eight block equivalents have no reported interval. Progress uses the final oxygen total; validation therefore describes retrospective trends.
 \subsection{Delay estimates at different oxygen flows}
 Local correlations of detrended first differences use 121-point windows, 2.5 s center spacing, and a 0--60 s lag search. Dynamic excitation, correlation at least 0.35, peak separation at least 0.05, and an interior optimum define acceptance. CO has 13 accepted windows and CO$_2$ has 11 out of 2241 centers. CO median lags of 27.5, 7.5 and 40.0 s form a nonmonotone ordering; CO$_2$ medians of 7.5, 15.0 and 36.5 s increase across flow groups. Neither follows the expected decreasing relation. Both high-flow gas groups come from heat 6C02057, so heat differences and flow effects remain confounded. These statistics describe correlation windows rather than independent response events.
 

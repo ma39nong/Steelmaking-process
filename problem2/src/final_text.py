@@ -62,7 +62,7 @@ def write_reports(heats,a,cfg,manuscript_only=False):
 | 四类关系 | Pearson、Spearman、三种增量尺度、五个等耗氧阶段、线性/二次趋势及留一炉次结果已保存 |
 | 氧枪流量 | 31点正式实现保留，21/41点仅诊断；计数更新机制尚不能由现有数据确认 |
 | 时滞结论 | 24个算法合格窗口保留，尚无独立事件确认；暂停算法开发，不拟合流量—时滞规律 |
-| 中文正文 | 六张正文表与四张补充表、六组核心图及十炉结果已统一 |
+| 中文正文 | 六张正文表与六张补充表、六组核心图及十炉结果已统一 |
 | 第三问交接 | 十炉{acceptance['historical_fields']}字段、{acceptance['interface_checks']}项检查通过；第一问十炉时间轴精确一致 |
 | 物理解释 | 离线计算验收通过不代表动态规律已被验证 |
 
@@ -99,7 +99,7 @@ gh release download problem1-final-data-v1 --repo ma39nong/Steelmaking-process -
 
 ## 统计口径
 
-原值相关逐炉计算，不报告点级p值。增量网格为不重叠0.5、5、15秒，末端不足一格丢弃；无时滞对齐。五阶段是等20%耗氧进度，不是五分位样本。阶段边界同氧量平台取最后观测，记录端点固定，积分边界由已保存累计排放插值。Bootstrap重采样单位为整炉，2000次，固定种子5201。
+原值相关逐炉计算，不报告点级p值。原有增量网格为不重叠0.5、5、15秒，末端不足一格丢弃；无时滞对齐。五阶段是等20%耗氧进度，不是五分位样本。阶段边界同氧量平台取最后观测，记录端点固定，积分边界由已保存累计排放插值。Bootstrap重采样单位为整炉，2000次，固定种子5201。
 
 线性和二次趋势均预先指定。合并拟合使每炉总权重相同；留一炉次仅用九炉拟合，测试炉不参与系数估计。耗氧进度使用最终耗氧总量，因此这是离线回顾性评价，不声称在线预测。所有模型系数及逐炉误差直接保存，不按训练R²宣布普遍有效。
 
@@ -108,6 +108,22 @@ gh release download problem1-final-data-v1 --repo ma39nong/Steelmaking-process -
 当前正式统计位于 `final/relationships/`，图位于 `final/figures/`，正文位于 `final/reports/`。重复运行原位更新，不建立平行版本目录。`delay_audit/` 和 `research/` 保留独立科研证据；其冻结检查对应当时提交，完整历史复现可在相应Git提交检出后执行。旧研究正文的待核验状态不覆盖用户已确认的当前数据身份。
 
 `run_all` 是原始工程全流程，会运行原有诊断，并在默认正式输出路径上最后调用 `final_delivery`，保证当前统计、图表及正文一致。若自定义输出路径，需要另备定稿配置。不得把旧的分位数阶段统计当作本轮等耗氧阶段统计。正式V2数值源码未改变。
+
+## 正文单独生成
+
+仅更新论文表述、图表引用与补充材料，不重算统计、不改模型或接口：
+
+```bash
+.venv/bin/python -m problem2.src.final_manuscript
+.venv/bin/python -m problem2.src.final_review
+```
+
+当前正文为四节、六张主表、六组原有核心图；多尺度统计与未采用辨识方法列入六张补充表。正文新增的方法选择数据来自已保存的信号保真试验，数值与输入指纹见 `../relationships/manuscript_evidence.csv`。原统计数据仍使用上列冻结配置；时滞辨识尚未建立可靠物理函数。
+
+正文6.3及表S5、S6读取已保存的[补充研究结果](../../research/reference_relations/results/correlations.csv)，不重算实验。其固定设置为0.5/5/10/15/20 s非重叠增量、逐炉线性时间去趋势、30/60/120 s成对残差区块Bootstrap；配置与统计适用条件见[研究说明](../../research/reference_relations/README.md)。原值与增量结果按各自来源保存，不覆盖原正式统计CSV。
+
+独立补充研究的完整重算应在科研快照 `ce4ae82` 上执行，以保留其针对 `96aaec9` 的正文冻结检查；当前分支的上述正文命令只读取已保存结果。
+
 ''')
     from .final_manuscript import english_section
     (REPORTS/'problem2_section.tex').write_text(english_section())
@@ -118,11 +134,11 @@ gh release download problem1-final-data-v1 --repo ma39nong/Steelmaking-process -
     handoff.write_text(text+marker+f'\n本轮十炉{acceptance["historical_fields"]}项历史字段比较及{acceptance["interface_checks"]}项接口检查通过；第一问本地十炉文件SHA256与Release清单一致，时间轴逐点精确一致。正式NPZ已在上述标准路径核验可读。验收记录位于 [acceptance.json](../relationships/acceptance.json) 与 [逐项检查](../relationships/interface_checks.csv)。这不证明任何候选时滞具有独立物理标签。\n\n推荐第三问将工艺变量及异常掩膜作为基础输入；只有在明确评估研究假设时才使用探索性时滞对齐。必须将“未对齐”与“时滞为零”区分，不得用模型时滞填充观测或生成伪标签。若需离线预测验证，共享拟合及预处理参数须在训练炉次内确定。\n')
     import csv
     with (out/'figure_captions.csv').open() as f:captions=list(csv.DictReader(f))
-    index='# 第二问当前图表清单\n\n六组核心图与十二组补充图统一由 `python -m problem2.src.final_delivery` 生成，当前输出仅维护在 `../figures/`。PNG、SVG、PDF是同一图的必要导出格式，图题另存为可编辑 [图注CSV](../relationships/figure_captions.csv)。所有图内英文与数字使用真实Times New Roman，PDF嵌入检查见 [font_validation.json](../relationships/font_validation.json)，唯一版宽预览见 [layout_preview.png](../relationships/layout_preview.png)。\n\n'+table(['图名','用途','图题'],[[r['figure'],r['role'],r['caption']] for r in captions])+'\n第一轮时滞检查图、响应核研究图和真实事件检查页属于独立科研证据，分别保留在 `../delay_audit/` 和 `../../research/`。其组数和图数不计作独立响应数量。当前六张主表位于中文正式章节，四张补充表位于补充材料，逐炉CSV位于 `../relationships/`。\n'
+    index='# 第二问当前图表清单\n\n六组核心图与十二组补充图统一由 `python -m problem2.src.final_delivery` 生成，当前输出仅维护在 `../figures/`。PNG、SVG、PDF是同一图的必要导出格式，图题另存为可编辑 [图注CSV](../relationships/figure_captions.csv)。所有图内英文与数字使用真实Times New Roman，PDF嵌入检查见 [font_validation.json](../relationships/font_validation.json)，唯一版宽预览见 [layout_preview.png](../relationships/layout_preview.png)。\n\n'+table(['图名','用途','图题'],[[r['figure'],r['role'],r['caption']] for r in captions])+'\n第一轮时滞检查图、响应核研究图和真实事件检查页属于独立科研证据，分别保留在 `../delay_audit/` 和 `../../research/`。其组数和图数不计作独立响应数量。当前六张主表位于中文正式章节，六张补充表位于补充材料，逐炉CSV位于 `../relationships/`。\n'
     (REPORTS/'完整图表清单.md').write_text(index)
     (out/'README.md').write_text('''# 第二问正式统计结果
 
-[中文正式章节](../reports/问题二_中文论文_正式章节版.md)给出六张主表与六组核心图，[补充材料](../reports/问题二_补充统计与验证.md)给出四张补充表，[验收报告](../reports/第二问最终验收报告.md)区分计算验收和物理结论。[复现说明](../reports/实验配置与复现说明.md)说明配置、输入和统计口径。
+[中文正式章节](../reports/问题二_中文论文_正式章节版.md)给出六张主表与六组核心图，[补充材料](../reports/问题二_补充统计与验证.md)给出六张补充表，[验收报告](../reports/第二问最终验收报告.md)区分计算验收和物理结论。[复现说明](../reports/实验配置与复现说明.md)说明配置、输入和统计口径。
 
 | 正文表 | 逐炉或完整证据 |
 |---|---|
@@ -136,6 +152,7 @@ gh release download problem1-final-data-v1 --repo ma39nong/Steelmaking-process -
 | 补充表S3 流量复核 | flow_review.csv |
 | 正文表6 流量分层时滞 | delay_flow_summary.csv、delay_flow_definition.json |
 | 补充表S4 积分辨识对照 | ../../research/weak_integral/results/ |
+| 补充表S5、S6 去趋势与局部增量 | ../../research/reference_relations/results/correlations.csv |
 | 工程接口验收 | interface_checks.csv、interface_field_comparison.csv |
 
 原始计数更新机制未被确证，24个合格窗口没有转化为独立事件，不拟合流量—时滞规律。当前入口不改变正式V2、第一问或第三问字段。最终论文审查见 [九项审查](../reports/第二问最终论文审查.md)，冻结文件指纹见 `paper_freeze_manifest.json`；仅描述已保存窗口的流量分层，不再拟合新时滞模型。研究代码的历史冻结检查应在对应Git提交上复现；本目录是后续正式统计收尾，不覆盖科研证据。

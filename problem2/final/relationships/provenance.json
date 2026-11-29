@@ -16,9 +16,9 @@
     "problem2/src/final_figures.py": "bcabbb405f3451bf708c7516eb248159bd4b5f3bb3b5839d9143ec635d7df8d4",
     "problem2/src/final_review.py": "598353632c1c7591a2056d59e5cc712e986cb6c120c308c9eaf4e1a3d525c793",
     "problem2/src/final_statistics.py": "727b9ecadb43a3528c59fd2acd88674ad0c7dc604459e27aca3a35c87cfc9bb8",
-    "problem2/src/final_text.py": "e0cc4e624976e4e6dfce21cf5d7f827269e8497bb77de553e3b698b48b0337e4",
-    "problem2/src/final_manuscript_review.py": "7f1ad5aa1cdfc1eeb2fbb1cc5153d58c01002dc5fb975e9d62203cda2204456f",
-    "problem2/src/final_manuscript.py": "6f36e862aab6635bf88a01232ed6f7561fa03cf0c1df9bd5d4bda85f17132ba2"
+    "problem2/src/final_text.py": "ce4f7096c9734009d4679587cff221c992d56b7a01913a6286ba1cb701a8a1ee",
+    "problem2/src/final_manuscript_review.py": "66039168a294f9fad97b8e8117aecb1ea5ff8b56e9cd823aecb7e24f7e525941",
+    "problem2/src/final_manuscript.py": "f93d68fc7ab7fba8768c6a2b52b550271f7ddbe0229d16546a39f230952e561a"
   },
   "protected_sources": {
     "problem2/src/q2_pipeline.py": "729e3943b0bbf7d8eea4a5aefbcd362249dd3b6057e9a7957b9ad8ee4532e2fc",
@@ -245,7 +245,7 @@
     },
     {
       "path": "problem2/final/relationships/README.md",
-      "sha256": "85377da97799aacbe0b8e10fcd8fd00dd7390b45258c71209c5e6bedddf7fd36"
+      "sha256": "a82b99647c7cb7d9e58124eead4b1c773fdf678e4b9cf6c9dfd40ea9c2861a83"
     },
     {
       "path": "problem2/final/relationships/acceptance.json",
@@ -329,15 +329,15 @@
     },
     {
       "path": "problem2/final/reports/problem2_section.tex",
-      "sha256": "6fddafd73b9320d4f97d338ef5623baecc0e47de67d2152800b4706959bf6373"
+      "sha256": "038ccb096ccef82a5b5c7cbf0ef59a44e6b763cbb42bb4c19a49391ccaf617b1"
     },
     {
       "path": "problem2/final/reports/完整图表清单.md",
-      "sha256": "75fbf68e190edf533ef1edb8b473d03938b625247b435fb4aae6e75d8bd10aec"
+      "sha256": "0ca277cf0766a9b4eafa6fb83aa81c1e11cc73e63ecdab7ee24a98e88d02b3ae"
     },
     {
       "path": "problem2/final/reports/实验配置与复现说明.md",
-      "sha256": "372973ca0426b696eff3aad897d7a98cd22f9ba0f8db51728505e838e6ce76d2"
+      "sha256": "2a8be905039bc43737f1f26280647e33d166fba0f6ccf16f3e1273c0b8db09ce"
     },
     {
       "path": "problem2/final/reports/数据交接与第三问使用说明.md",
@@ -361,7 +361,7 @@
     },
     {
       "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
-      "sha256": "1e8222da6534768380ca75cc2d2c4062dc5d9137d4b6cd88f25e090d89014579"
+      "sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b"
     },
     {
       "path": "problem2/final/results/artifact_manifest.json",
@@ -369,18 +369,18 @@
     },
     {
       "path": "problem2/final/reports/问题二_补充统计与验证.md",
-      "sha256": "cc118c04161f47e312951262bcece41be9ce66a3a054ecd601b3732b854bedc1"
+      "sha256": "9cb2f7b1a8efe612941932b4ce7b775ce1e5485a78314ed297013e1d62e86dc2"
     },
     {
       "path": "problem2/final/relationships/manuscript_evidence.csv",
-      "sha256": "46c27dcec2f0620ce533c0d759838053fd37d97896f2e8494fbf515a7af28abb"
+      "sha256": "e292e88edd25097888a746e100e6d286e4aa492ddf3859b8fa8c14abcba72774"
     }
   ],
   "editorial_revision": {
-    "base_commit": "96aaec90cb75184682234dd8bb31d63d870ddfe3",
-    "approved_manuscript_sha256": "1e8222da6534768380ca75cc2d2c4062dc5d9137d4b6cd88f25e090d89014579",
+    "base_commit": "ce4ae82",
+    "approved_manuscript_sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b",
     "source": "python -m problem2.src.final_manuscript",
     "review": "python -m problem2.src.final_review",
-    "scope": "Synchronization only; approved 96aaec9 Markdown, numeric arrays, formal statistics and figures unchanged"
+    "scope": "Integrate approved reference-relations findings into section 6.3 and supplements; original numeric arrays, formal statistics, models and figures unchanged"
   }
 }

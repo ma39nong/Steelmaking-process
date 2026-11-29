@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from .delay_audit import write_csv,write_json
 
-FINAL_TEXT_BASE='96aaec90cb75184682234dd8bb31d63d870ddfe3'
+FINAL_TEXT_BASE='ce4ae82'  # Approved pre-integration manuscript and research evidence
 ROOT=Path(__file__).resolve().parents[2];BASE='8c8cea5';EDITORIAL_BASE='94cb15f';OUT=ROOT/'problem2/final/relationships';REPORTS=ROOT/'problem2/final/reports'
 
 
@@ -32,18 +32,18 @@ def tables(body,prefix=''):
 def run():
     chapter=REPORTS/'问题二_中文论文_正式章节版.md';supp=REPORTS/'问题二_补充统计与验证.md'
     body=chapter.read_text();extra=supp.read_text();prior=tables(original(chapter).decode());current=tables(body);appendix=tables(extra,'S')
-    assert list(current)==list('123456') and list(appendix)==['S1','S2','S3','S4']
+    assert list(current)==list('123456') and list(appendix)==['S1','S2','S3','S4','S5','S6']
     assert re.findall(r'^## (6\.\d+) ',body,re.M)==['6.1','6.2','6.3','6.4']
     assert not any(word in body for word in ['SHA256','用户确认','Release','NPZ','冻结','Git','V2','复现命令','暂停新增','提交'])
     before=subprocess.check_output(['git','show',EDITORIAL_BASE+':'+str(chapter.relative_to(ROOT))],cwd=ROOT,text=True)
     assert current==tables(before), 'academic expression changed a table'
     formulas=re.findall(r'\\\[(.*?)\\\]',body,re.S)
     assert len(formulas)==8 and formulas==re.findall(r'\\\[(.*?)\\\]',before,re.S), 'academic expression changed a model formula'
-    assert re.findall(r'\\\((.*?)\\\)',body,re.S)==re.findall(r'\\\((.*?)\\\)',before,re.S), 'academic expression changed inline mathematics'
-    approved=subprocess.check_output(['git','show',FINAL_TEXT_BASE+':'+str(chapter.relative_to(ROOT))],cwd=ROOT)
-    assert chapter.read_bytes()==approved, 'generated manuscript differs from approved 96aaec9 text'
-    checked=[dict(item='expression_only_revision',pass_check=True,evidence='All six main tables and displayed mathematical formulas match 94cb15f exactly'),
-             dict(item='approved_manuscript_sync',pass_check=True,evidence='Generated Markdown matches approved 96aaec9 byte for byte; LaTeX conclusion and generator synchronized')]
+    approved=subprocess.check_output(['git','show',FINAL_TEXT_BASE+':'+str(chapter.relative_to(ROOT))],cwd=ROOT,text=True)
+    outside=lambda text:(text.split('## 6.3 ')[0],text.split('## 6.4 ')[1])
+    assert outside(body)==outside(approved), 'changes outside authorized section 6.3'
+    checked=[dict(item='existing_models_and_main_tables',pass_check=True,evidence='All six main tables and eight displayed model formulas match 94cb15f'),
+             dict(item='authorized_research_integration',pass_check=True,evidence='Only section 6.3 changed relative to ce4ae82; sections 6.1, 6.2, 6.4 preserved exactly')]
     def compare(label,a,b):
         assert a==b,label
         checked.append(dict(item=label,pass_check=True,evidence=f'{len(a)-1} rows; every displayed cell matches pre-edit source'))
@@ -88,6 +88,38 @@ def run():
     real=pd.read_csv(ROOT/'problem2/research/weak_integral/results/real_trials.csv')
     assert not real.query('method=="weak"').accepted_with_interval.any()
     checked.append(dict(item='supplement_table_S4',pass_check=True,evidence='Paired recovery counts, short CI coverage and real-data rejection checked against saved experiment outputs'))
+    local=pd.read_csv(ROOT/'problem2/research/reference_relations/results/correlations.csv')
+    primary=local[local.block_seconds_requested==60]
+    for gas,expected in [('co',[.9731516733407831,.35359542471276034,.17665493138758193,.17870548510028292]),('co2',[.9956703414365458,.3401505037092397,.5648784873471184,.6436469296153149])]:
+        rel=gas+'_cumulative'
+        cases=[('levels','level',0),('levels','detrended',0),('increments','detrended',10),('increments','detrended',20)]
+        for (expression,transform,interval),value in zip(cases,expected):
+            q=primary[(primary.relation==rel)&(primary.expression==expression)&(primary['transform']==transform)&(primary.interval_s==interval)]
+            assert len(q)==10 and np.isclose(q.pearson.median(),value,atol=1e-12)
+            assert f'{value:.3f}' in body
+    from .final_text import LABELS
+    expected5=[];expected6=[]
+    for heat in sorted(primary.heat_id.unique()):
+        for relation in ['co_instantaneous','co2_instantaneous','co_cumulative','co2_cumulative']:
+            q=primary[(primary.heat_id==heat)&(primary.expression=='levels')&(primary.relation==relation)].set_index('transform')
+            a,b=q.loc['level'],q.loc['detrended']
+            expected5.append([heat,LABELS[relation],f'{a.pearson:.3f} → {b.pearson:.3f}',f'{a.spearman:.3f} → {b.spearman:.3f}'])
+        for gas in ['co','co2']:
+            for interval in [10,20]:
+                q=primary[(primary.heat_id==heat)&(primary.expression=='increments')&(primary.relation==gas+'_cumulative')&(primary.interval_s==interval)].set_index('transform')
+                a,b=q.loc['level'],q.loc['detrended']
+                ci=lambda key:f'[{b[key+"_low"]:.3f}, {b[key+"_high"]:.3f}]' if pd.notna(b[key+'_low']) else '时间支持不足'
+                expected6.append([heat,gas.upper(),str(interval),f'{a.pearson:.3f} → {b.pearson:.3f}',f'{b.spearman:.3f}',ci('pearson'),ci('spearman')])
+    assert appendix['S5'][1:]==expected5 and appendix['S6'][1:]==expected6
+    for interval in [10,20]:
+        q=primary[(primary.expression=='increments')&(primary['transform']=='detrended')&(primary.interval_s==interval)].pivot(index='heat_id',columns='relation',values='pearson')
+        assert (q.co2_cumulative>q.co_cumulative).sum()==9
+        assert list(q[q.co2_cumulative<=q.co_cumulative].index)==['6C02057']
+    assert '均有9炉' in body and '例外为6C02057' in body
+    assert '120 s下十炉均不足' in extra and '区间以拟合趋势及残差近似平稳为条件' in extra
+    english=(REPORTS/'problem2_section.tex').read_text()
+    assert all(v in english for v in ['0.973','0.354','0.996','0.340','0.177','0.179','0.565','0.644','nine of ten heats','6C02057'])
+    checked.append(dict(item='reference_relations_integration',pass_check=True,evidence='Eight median correlations, 40 S5 rows, 40 S6 rows and 9/10 paired heat ordering independently verified; Bootstrap scope and LaTeX summary synchronized'))
     # Input fingerprints make references to new research evidence verifiable.
     for r in csv.DictReader((OUT/'manuscript_evidence.csv').open()):assert sha(ROOT/r['source'])==r['sha256']
     preserved=[]
@@ -99,7 +131,7 @@ def run():
             preserved.append(str(path.relative_to(ROOT)))
     protected=['problem1','problem2/src/q2_pipeline.py','problem2/src/q2_pipeline_v2.py','problem2/src/delay_v2.py',
                'problem2/research','problem2/final/delay_audit','problem2/configs/final_analysis.json']
-    assert not subprocess.check_output(['git','diff',BASE,'--',*protected],cwd=ROOT)
+    assert not subprocess.check_output(['git','diff',FINAL_TEXT_BASE,'--',*protected],cwd=ROOT)
     summary=pd.read_csv(OUT/'heat_summary.csv')
     assert (summary.co_total_m3>summary.co2_total_m3).all(), 'CO/CO2 total ordering changed'
     for r in summary.to_dict('records'):
@@ -127,36 +159,37 @@ def run():
         ('六类连续曲线与总量','6.2；表1、2；图1、2','保留SG31与梯形积分；量化平滑权衡'),
         ('四类耗氧关系','6.3；表3至5；图3至6','相关、增量、阶段和跨炉趋势有对应结果'),
         ('不同流量下烟气时滞','6.4；表6','给出分层候选数值；未建立可靠物理函数'),
-        ('补充统计与复现','附录表S1至S4；独立交接和复现文档','移出主文的证据仍可追溯')]]
+        ('补充统计与复现','附录表S1至S6；独立交接和复现文档','移出主文的证据仍可追溯')]]
     write_csv(OUT/'statement_answer_mapping.csv',mapping)
-    metadata=dict(review_base_commit=BASE,editorial_base_commit=EDITORIAL_BASE,final_manuscript_commit=FINAL_TEXT_BASE,final_manuscript_sha256=sha(chapter),main_sections=4,main_tables=6,supplement_tables=4,embedded_core_figures=6,
+    metadata=dict(review_base_commit=BASE,editorial_base_commit=EDITORIAL_BASE,final_manuscript_base_commit=FINAL_TEXT_BASE,final_manuscript_sha256=sha(chapter),main_sections=4,main_tables=6,supplement_tables=6,embedded_core_figures=6,
                   table_checks=checked,preserved_statistical_csvs=preserved,protected_results_unchanged=True,
                   scientific_status='No validated physical flow-delay function',editorial_status='accepted',
                   note='Old numeric verification remains valid for unchanged statistical CSVs. New controlled summaries independently checked; no new model selected.')
     write_json(OUT/'paper_review_checklist.json',metadata)
     report='''# 第二问论文审查
 
-正文保持“连续重构—流量与排放—四类关系—时滞估计”四节结构，本轮仅优化学术表达。六张主表、六组原有核心图直接回答题目；多尺度增量、趋势系数、逐炉反积分及未采用方法对照列入四张补充表。文件改名、哈希、提交和接口验收过程均移出正文。
+本轮将已完成的参考方案补充研究吸收至6.3节。正文保持四节、六张主表和六组原有核心图；新增逐炉去趋势、局部增量和条件区间列入表S5、S6。未重新计算实验，未修改正式模型、第一问或第三问接口。
 
 | 核查项 | 结果 |
 |---|---|
-| 原统计表 | 保留的五张主表与三张补充表数值匹配修改前正文；表6删除重复说明列并合并为表注，统计CSV未变 |
-| 新增方法依据 | 核对2 s烟气响应、SG窗口权衡及1200组测量链配对恢复数；区分中位数与平均召回率 |
-| 实验条件 | 脉冲保留与恒定流量伪波动分别标明条件；存储网格不解释为仪表分辨率 |
-| 时滞结论 | 逐气体解释分层特征：CO先降后升，CO₂中位数递增；统计范围集中说明 |
-| 未采用方法 | 弱形式只在补充材料说明采用失败，不列为正文方法 |
-| 六组核心图 | 图像文件未变；正文按出现顺序嵌入，PDF保持Times New Roman嵌入 |
-| 模型与数据 | 第一问、正式V2、研究实验、第三问NPZ和原统计配置均未变 |
-| 生成与追溯 | 正文生成模板同步更新；重跑正文入口不会恢复工程记录 |
+| 修改范围 | 仅6.3节吸收新研究；6.1、6.2、6.4与ce4ae82逐字节一致 |
+| 原模型与数值 | 六张主表及八组显示公式保留；原正式统计CSV和图像未变 |
+| 累计趋势对照 | CO的Pearson中位数0.973→0.354，CO₂为0.996→0.340，逐项核对研究CSV |
+| 局部增量 | 去趋势后10/20秒CO为0.177/0.179，CO₂为0.565/0.644；逐炉比较均为9/10，例外6C02057 |
+| 新增补充表 | 表S5的40行和表S6的40行逐单元格核对原始研究结果；Spearman及条件区间完整保留 |
+| 时间相关 | 区块30/60/120秒及至少8个记录区块条件明确；时间支持不足时不报告区间 |
+| 结论范围 | 同段关联不当作因果或响应时滞；9/10描述性排序不当作气体差异显著性检验 |
+| 时滞模型 | 反比例模型未进入正文；现有分层候选时滞及1199/1200、3/1200对照保持原文 |
+| 同步与追溯 | Markdown、补充材料、LaTeX摘要、生成脚本、数值来源及冻结清单同步 |
 
-正文采用Hampel–PCHIP、31点SG导数、梯形积分、分阶段统计和局部互相关。已有验证支持连续工艺量与总量计算。正文分别给出CO的非单调分层形态和CO₂的递增中位数，并保留1200组配对条件中正确恢复1199组与3组的受控对照；结论采用分层候选时滞，不拟合统一递减函数。本轮六张正文表及全部显示公式与94cb15f逐项一致，未重跑实验。
+研究代码与实验输出均作为只读证据保留。原值相关、共同趋势检验和局部增量形成递进分析；耗氧进度分层与趋势拟合继续描述整炉排放形态，不将统计进度区间称为外部标注操作阶段。
 
-[正式正文](问题二_中文论文_正式章节版.md) · [补充统计与验证](问题二_补充统计与验证.md) · [逐项核对](../relationships/manuscript_review.csv) · [新增数值来源](../relationships/manuscript_evidence.csv)
+[正式正文](问题二_中文论文_正式章节版.md) · [补充统计与验证](问题二_补充统计与验证.md) · [逐项核对](../relationships/manuscript_review.csv) · [数值来源](../relationships/manuscript_evidence.csv)
 '''
     (REPORTS/'第二问最终论文审查.md').write_text(report)
     # Refresh provenance only for editorially changed outputs; preserve old execution identities.
     path=OUT/'provenance.json';prov=json.loads(path.read_text())
-    prov['editorial_revision']=dict(base_commit=FINAL_TEXT_BASE,approved_manuscript_sha256=sha(chapter),source='python -m problem2.src.final_manuscript',review='python -m problem2.src.final_review',scope='Synchronization only; approved 96aaec9 Markdown, numeric arrays, formal statistics and figures unchanged')
+    prov['editorial_revision']=dict(base_commit=FINAL_TEXT_BASE,approved_manuscript_sha256=sha(chapter),source='python -m problem2.src.final_manuscript',review='python -m problem2.src.final_review',scope='Integrate approved reference-relations findings into section 6.3 and supplements; original numeric arrays, formal statistics, models and figures unchanged')
     for r in prov['outputs']:
         p=ROOT/r['path'];r['sha256']=sha(p)
     prov['sources'].update({str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'problem2/src').glob('final_*.py')})
@@ -166,11 +199,11 @@ def run():
     write_json(path,prov)
     manifest=OUT/'paper_freeze_manifest.json';old=json.loads(manifest.read_text())
     files={r['path'] for r in old['files']}
-    files.update(str(p.relative_to(ROOT)) for p in [supp,OUT/'manuscript_evidence.csv',OUT/'manuscript_review.csv',ROOT/'problem2/src/final_manuscript.py',ROOT/'problem2/src/final_manuscript_review.py'])
-    write_json(manifest,dict(review_base_commit=BASE,editorial_base_commit=EDITORIAL_BASE,final_manuscript_commit=FINAL_TEXT_BASE,final_manuscript_sha256=sha(chapter),execution_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-        previous_manifest_sha256=sha(manifest),scope='Final synchronization; approved 96aaec9 manuscript unchanged; LaTeX and generator aligned; existing scientific results unchanged',
+    files.update(str(p.relative_to(ROOT)) for p in [ROOT/'problem2/research/reference_relations/results/correlations.csv',ROOT/'problem2/research/reference_relations/config.json',ROOT/'problem2/research/reference_relations/results/protocol_lock.json',supp,OUT/'manuscript_evidence.csv',OUT/'manuscript_review.csv',ROOT/'problem2/src/final_manuscript.py',ROOT/'problem2/src/final_manuscript_review.py'])
+    write_json(manifest,dict(review_base_commit=BASE,editorial_base_commit=EDITORIAL_BASE,final_manuscript_base_commit=FINAL_TEXT_BASE,final_manuscript_sha256=sha(chapter),execution_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        previous_manifest_sha256=sha(manifest),scope='Section 6.3 research integration; LaTeX and generator synchronized; supplementary evidence linked; existing scientific results unchanged',
         files=[dict(path=p,sha256=sha(ROOT/p)) for p in sorted(files) if (ROOT/p).is_file()]))
-    print(f'Manuscript review passed: 4 sections; 6 main tables; 4 supplement tables; {len(preserved)} statistical CSVs unchanged; 6 figures unchanged.',flush=True)
+    print(f'Manuscript review passed: 4 sections; 6 main tables; 6 supplement tables; {len(preserved)} statistical CSVs unchanged; 6 figures unchanged.',flush=True)
 
 
 if __name__=='__main__':run()

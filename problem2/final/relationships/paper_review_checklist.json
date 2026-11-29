@@ -1,22 +1,22 @@
 {
   "review_base_commit": "8c8cea5",
   "editorial_base_commit": "94cb15f",
-  "final_manuscript_commit": "96aaec90cb75184682234dd8bb31d63d870ddfe3",
-  "final_manuscript_sha256": "1e8222da6534768380ca75cc2d2c4062dc5d9137d4b6cd88f25e090d89014579",
+  "final_manuscript_base_commit": "ce4ae82",
+  "final_manuscript_sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b",
   "main_sections": 4,
   "main_tables": 6,
-  "supplement_tables": 4,
+  "supplement_tables": 6,
   "embedded_core_figures": 6,
   "table_checks": [
     {
-      "item": "expression_only_revision",
+      "item": "existing_models_and_main_tables",
       "pass_check": true,
-      "evidence": "All six main tables and displayed mathematical formulas match 94cb15f exactly"
+      "evidence": "All six main tables and eight displayed model formulas match 94cb15f"
     },
     {
-      "item": "approved_manuscript_sync",
+      "item": "authorized_research_integration",
       "pass_check": true,
-      "evidence": "Generated Markdown matches approved 96aaec9 byte for byte; LaTeX conclusion and generator synchronized"
+      "evidence": "Only section 6.3 changed relative to ce4ae82; sections 6.1, 6.2, 6.4 preserved exactly"
     },
     {
       "item": "main_table_1",
@@ -77,6 +77,11 @@
       "item": "supplement_table_S4",
       "pass_check": true,
       "evidence": "Paired recovery counts, short CI coverage and real-data rejection checked against saved experiment outputs"
+    },
+    {
+      "item": "reference_relations_integration",
+      "pass_check": true,
+      "evidence": "Eight median correlations, 40 S5 rows, 40 S6 rows and 9/10 paired heat ordering independently verified; Bootstrap scope and LaTeX summary synchronized"
     }
   ],
   "preserved_statistical_csvs": [

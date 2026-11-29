@@ -1,11 +1,11 @@
 {
   "review_base_commit": "8c8cea5",
   "editorial_base_commit": "94cb15f",
-  "final_manuscript_commit": "96aaec90cb75184682234dd8bb31d63d870ddfe3",
-  "final_manuscript_sha256": "1e8222da6534768380ca75cc2d2c4062dc5d9137d4b6cd88f25e090d89014579",
-  "execution_commit": "96aaec90cb75184682234dd8bb31d63d870ddfe3",
-  "previous_manifest_sha256": "c3e3e834b2d25c120f8db9d11013dfe529e24b9e32d1406b3f4795bef8eb7c39",
-  "scope": "Final synchronization; approved 96aaec9 manuscript unchanged; LaTeX and generator aligned; existing scientific results unchanged",
+  "final_manuscript_base_commit": "ce4ae82",
+  "final_manuscript_sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b",
+  "execution_commit": "ce4ae82f4195237cdd28327f470756219f6df353",
+  "previous_manifest_sha256": "2956e0ebd35edb11c29e853501fbe9ee425d27adf53b964e1c18b378443e8af7",
+  "scope": "Section 6.3 research integration; LaTeX and generator synchronized; supplementary evidence linked; existing scientific results unchanged",
   "files": [
     {
       "path": "problem2/configs/final_analysis.json",
@@ -229,7 +229,7 @@
     },
     {
       "path": "problem2/final/relationships/README.md",
-      "sha256": "85377da97799aacbe0b8e10fcd8fd00dd7390b45258c71209c5e6bedddf7fd36"
+      "sha256": "a82b99647c7cb7d9e58124eead4b1c773fdf678e4b9cf6c9dfd40ea9c2861a83"
     },
     {
       "path": "problem2/final/relationships/acceptance.json",
@@ -289,11 +289,11 @@
     },
     {
       "path": "problem2/final/relationships/manuscript_evidence.csv",
-      "sha256": "46c27dcec2f0620ce533c0d759838053fd37d97896f2e8494fbf515a7af28abb"
+      "sha256": "e292e88edd25097888a746e100e6d286e4aa492ddf3859b8fa8c14abcba72774"
     },
     {
       "path": "problem2/final/relationships/manuscript_review.csv",
-      "sha256": "f31c769d0bc0ff2c9faaafdeabbef23a71203623a68ebae8a43ddba0f9373eaf"
+      "sha256": "f309ba568f8c3eab1ac27812c3f24da7084f987411ae24f7e1d6a03ca0bb1288"
     },
     {
       "path": "problem2/final/relationships/paper_numeric_verification.csv",
@@ -301,7 +301,7 @@
     },
     {
       "path": "problem2/final/relationships/paper_review_checklist.json",
-      "sha256": "82a2afd8a9ef2a00e149733069e9600eaad1921d9173e2930b8f98c4f4aef8b1"
+      "sha256": "b0f61fea087407106acfbb3e3fde417975615cef12530db33daf9ca444b178ae"
     },
     {
       "path": "problem2/final/relationships/pooled_trends.csv",
@@ -309,7 +309,7 @@
     },
     {
       "path": "problem2/final/relationships/provenance.json",
-      "sha256": "44f966a4d73231369465fc6cfe6469d2b7d85fee1524d62e593c1d8cd6453851"
+      "sha256": "ec99a2be5862ad443c6a8fe7adea1b77e9143dfe3d1c48ed0a209f7329f8ff63"
     },
     {
       "path": "problem2/final/relationships/q1_interface_identity.csv",
@@ -325,7 +325,7 @@
     },
     {
       "path": "problem2/final/relationships/statement_answer_mapping.csv",
-      "sha256": "59887177bb0b8083a43071222c35563e39860c3cacd5571bcc73703b4882ec53"
+      "sha256": "adb478c1b7f7787629bffcc3822ece02dc7757054808daef78c90153158018fc"
     },
     {
       "path": "problem2/final/relationships/trend_loho.csv",
@@ -337,15 +337,15 @@
     },
     {
       "path": "problem2/final/reports/problem2_section.tex",
-      "sha256": "6fddafd73b9320d4f97d338ef5623baecc0e47de67d2152800b4706959bf6373"
+      "sha256": "038ccb096ccef82a5b5c7cbf0ef59a44e6b763cbb42bb4c19a49391ccaf617b1"
     },
     {
       "path": "problem2/final/reports/完整图表清单.md",
-      "sha256": "75fbf68e190edf533ef1edb8b473d03938b625247b435fb4aae6e75d8bd10aec"
+      "sha256": "0ca277cf0766a9b4eafa6fb83aa81c1e11cc73e63ecdab7ee24a98e88d02b3ae"
     },
     {
       "path": "problem2/final/reports/实验配置与复现说明.md",
-      "sha256": "372973ca0426b696eff3aad897d7a98cd22f9ba0f8db51728505e838e6ce76d2"
+      "sha256": "2a8be905039bc43737f1f26280647e33d166fba0f6ccf16f3e1273c0b8db09ce"
     },
     {
       "path": "problem2/final/reports/数据交接与第三问使用说明.md",
@@ -365,7 +365,7 @@
     },
     {
       "path": "problem2/final/reports/第二问最终论文审查.md",
-      "sha256": "6f0c1a7da833edb119a3d3edb856b140962bcb69d0458ada0b64e859ca36ce1e"
+      "sha256": "34d7219cd8117541d00271bae77fc61008878a7bfbb96e50c273241df2675480"
     },
     {
       "path": "problem2/final/reports/第二问最终验收报告.md",
@@ -377,11 +377,23 @@
     },
     {
       "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
-      "sha256": "1e8222da6534768380ca75cc2d2c4062dc5d9137d4b6cd88f25e090d89014579"
+      "sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b"
     },
     {
       "path": "problem2/final/reports/问题二_补充统计与验证.md",
-      "sha256": "cc118c04161f47e312951262bcece41be9ce66a3a054ecd601b3732b854bedc1"
+      "sha256": "9cb2f7b1a8efe612941932b4ce7b775ce1e5485a78314ed297013e1d62e86dc2"
+    },
+    {
+      "path": "problem2/research/reference_relations/config.json",
+      "sha256": "cbfb64c32c12c9ee89b7bf93f66eb7a3aac60c646e51c4ea0f1a6c27cf212a63"
+    },
+    {
+      "path": "problem2/research/reference_relations/results/correlations.csv",
+      "sha256": "12c20097fb65c1572540bf71a3d2b82852fcba7d9f6b3569572153e7528e806c"
+    },
+    {
+      "path": "problem2/research/reference_relations/results/protocol_lock.json",
+      "sha256": "56a5a732fbb936e4dbbbd6b36e68bc0b77be55345f9e41cf7c68752178689350"
     },
     {
       "path": "problem2/src/delay_v2.py",
@@ -401,11 +413,11 @@
     },
     {
       "path": "problem2/src/final_manuscript.py",
-      "sha256": "6f36e862aab6635bf88a01232ed6f7561fa03cf0c1df9bd5d4bda85f17132ba2"
+      "sha256": "f93d68fc7ab7fba8768c6a2b52b550271f7ddbe0229d16546a39f230952e561a"
     },
     {
       "path": "problem2/src/final_manuscript_review.py",
-      "sha256": "7f1ad5aa1cdfc1eeb2fbb1cc5153d58c01002dc5fb975e9d62203cda2204456f"
+      "sha256": "66039168a294f9fad97b8e8117aecb1ea5ff8b56e9cd823aecb7e24f7e525941"
     },
     {
       "path": "problem2/src/final_review.py",
@@ -417,7 +429,7 @@
     },
     {
       "path": "problem2/src/final_text.py",
-      "sha256": "e0cc4e624976e4e6dfce21cf5d7f827269e8497bb77de553e3b698b48b0337e4"
+      "sha256": "ce4f7096c9734009d4679587cff221c992d56b7a01913a6286ba1cb701a8a1ee"
     },
     {
       "path": "problem2/src/q2_pipeline.py",
