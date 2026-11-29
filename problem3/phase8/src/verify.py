@@ -1,0 +1,119 @@
+"""Check manuscript bindings, frozen evidence, figure fonts and local fit counts."""
+import ast
+import json
+import re
+import subprocess
+import numpy as np
+import pandas as pd
+from .collect import ROOT, BASE, P, sha, dump
+
+
+def run():
+    counts = {}
+
+    def check(condition, category):
+        if not condition:
+            raise AssertionError(category)
+        counts[category] = counts.get(category, 0) + 1
+
+    before = json.loads((P/'audit/frozen_before_phase8.json').read_text())
+    for row in before['files']:
+        check(sha(ROOT/row['path']) == row['sha256'], 'frozen_tracked_files')
+    for row in json.loads((P/'audit/source_manifest.json').read_text()):
+        check(sha(ROOT/row['path']) == row['sha256'], 'result_source_hashes')
+    from problem3.continuous.src.common import fingerprint_sources
+    inputs = fingerprint_sources()
+    check(len(inputs) == 30, 'raw_and_Q1_Q2_input_fingerprints')
+
+    registry = pd.read_csv(P/'tables/results_registry.csv')
+    checks = pd.read_csv(P/'audit/macro_reconciliation.csv')
+    check(len(registry) == len(checks) == 2358, 'registered_macro_rows')
+    check(checks.heats.eq(10).all() and checks.checked_metrics.sum() == 20830,
+          'ten_heat_metric_reconciliation')
+    check(registry.protocol_id.nunique() == 9, 'separate_protocols')
+    # Independently verify each registry row against its original macro row.
+    sources = {name: pd.read_csv(BASE/name) for name in registry.source_table.unique()}
+    for row in registry.to_dict('records'):
+        original = sources[row['source_table']].iloc[int(row['source_row'])]
+        for key in original.index:
+            if key.startswith('macro_'):
+                check(np.isclose(row[key], original[key], equal_nan=True), 'registry_metric_bindings')
+
+    paper = P/'paper/第三问论文正文.md'
+    text = paper.read_text()
+    check(len(re.findall(r'^## [1-7] ', text, re.M)) == 7, 'seven_paper_sections')
+    check(len(re.findall(r'^\*\*Table \d\.', text, re.M)) == 5, 'five_manuscript_tables')
+    check(len(re.findall(r'!\[', text)) == 7, 'five_figures_and_two_appendices')
+    check(text.count(r'\[') == text.count(r'\]'), 'display_math_delimiters')
+    for md in P.rglob('*.md'):
+        for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', md.read_text()):
+            if not target.startswith(('https://', 'http://', '#')):
+                check((md.parent/target.split('#')[0]).exists(), 'local_markdown_links')
+    for table in json.loads((P/'audit/manuscript_table_bindings.json').read_text()):
+        block = re.search(rf'\*\*Table {table["table"]}\. [^\n]+\*\*\n\n((?:\|[^\n]*\n)+)', text)[1]
+        rows = [[c.strip() for c in line.strip().strip('|').split('|')]
+                for line in block.strip().splitlines()]
+        check(rows[0] == table['headers'] and rows[2:] == table['rows'], 'numeric_markdown_table_rows')
+
+    figures = pd.read_csv(P/'tables/figure_registry.csv')
+    for row in figures.itertuples():
+        check(sha(P/row.png) == row.image_sha256, 'figure_hashes')
+        check(sha(BASE/row.data_source) == row.data_sha256, 'plot_source_hashes')
+    fonts = json.loads((P/'audit/figure_fonts.json').read_text())
+    for f in fonts['shared_config']['fonts']:
+        check(f['family'] == 'Times New Roman' and sha(f['file']) == f['sha256'], 'true_Times_New_Roman')
+    for fig in fonts['new_figures']:
+        output = subprocess.check_output(['pdffonts', str(P/'figures'/(fig['name']+'.pdf'))], text=True)
+        lines = output.splitlines()[2:]
+        check(bool(lines) and all('TimesNewRoman' in line and ' yes ' in line for line in lines), 'embedded_PDF_fonts')
+
+    primary = pd.read_csv(P/'tables/01_primary_policy.csv')
+    claims = []
+    for gas, strings in [('co', ['6.5995', '5.022', '0.832', '0.360']),
+                         ('co2', ['2.3240', '1.910', '0.507', '0.470'])]:
+        r = primary[primary.candidate.eq('final') & primary.gas.eq(gas)].iloc[0]
+        for metric, digits, printed in zip(['rmse', 'mae', 'r2', 'nrmse'], [4, 3, 3, 3], strings):
+            check(f'{r["macro_"+metric]:.{digits}f}' == printed and printed in text, 'primary_prose_metrics')
+            claims.append(dict(gas=gas, metric=metric, value=r['macro_'+metric], printed=printed,
+                               source='final/tables/comparison_macro.csv'))
+        time_rmse = primary[primary.candidate.eq('time') & primary.gas.eq(gas)].macro_rmse.iloc[0]
+        gain = 100*(1-r.macro_rmse/time_rmse)
+        check(f'{gain:.2f}%' in text, 'ratio_and_paired_gains_distinguished')
+    domain = pd.read_csv(P/'tables/03_domain_mapping.csv')
+    co = domain[domain.gas.eq('co')].set_index('candidate').macro_rmse
+    check(np.isclose(100*(1-co.policy_A2/co.policy_A0), 3.144564617611978), 'A2_macro_gain')
+    gf = pd.read_csv(P/'tables/global_fusion_identity.csv')
+    check(gf.groupby(['gas', 'chosen']).size().to_dict() ==
+          {('co', 'ET_F'): 3, ('co', 'XGB_F'): 7, ('co2', 'ET_F'): 1, ('co2', 'XGB_F'): 9},
+          'Global_Fusion_policy_identity')
+    pd.DataFrame(claims).to_csv(P/'audit/primary_prose_metrics.csv', index=False)
+
+    # Existing local artifacts are counted, never loaded for fitting.
+    cache = BASE/'research/cache/continuous'
+    expected = {'cpu': 4822, 'nn': 1513, 'phase7/linear': 3414,
+                'phase7/A_contexts': 110, 'phase7/B_contexts': 55}
+    actual = {name: len(list((cache/name).glob('*/meta.json'))) for name in expected}
+    check(actual == expected, 'existing_training_artifact_counts')
+    for script in (P/'src').glob('*.py'):
+        tree = ast.parse(script.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                check(node.func.attr not in {'fit', 'fit_transform', 'backward', 'step'}, 'no_training_calls')
+    check(not list(P.rglob('*.docx')), 'Markdown_only_document_format')
+    test_log = __import__('pathlib').Path('/tmp/apmcm-phase8-pytest.log')
+    if test_log.exists():
+        match = re.search(r'(\d+) passed.* in ([\d.]+)s', test_log.read_text())
+        check(match is not None and int(match[1]) == 72, 'problem3_regression_tests')
+        tests = dict(passed=int(match[1]), seconds=float(match[2]), command='python -m pytest problem3 -q')
+    else:
+        tests = dict(status='not run in this environment')
+    dump(P/'audit/validation.json', dict(passed=True, checks_by_category=counts,
+          frozen_files=len(before['files']), frozen_input_files=len(inputs),
+          macro_rows=len(registry), metric_equalities=20830, existing_training_units=actual,
+          new_model_fits=0, main_figures=5, appendix_figures=2, tables=5,
+          chinese_characters=sum('\u4e00' <= c <= '\u9fff' for c in text), regression_tests=tests))
+    print('Phase8 manuscript, provenance, fonts and frozen-evidence checks passed')
+
+
+if __name__ == '__main__':
+    run()

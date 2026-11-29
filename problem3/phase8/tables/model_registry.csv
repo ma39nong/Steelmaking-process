@@ -1,0 +1,13 @@
+model_id,archive_key,paper_role,mechanism,selection,protocol_id,disposition
+P5_FINAL,final,原Final主预测策略,多源预测与全局/专家训练内选择,九炉内部选家族、组合与参数，十炉外层评价,P5_primary_selection,保持正式主策略
+P5_GLOBAL_FUSION,global_fusion,重要全局融合对照策略,全局融合候选的训练内选择,CO:7折XGB_F/3折ET_F；CO2:9折XGB_F/1折ET_F,P5_primary_selection,不是单一固定算法
+P5_OPTICAL,pure,独立纯光谱预测策略,谱形历史及频域候选与专家选择,每个气体与提前量独立内选,P5_primary_selection,原题光谱预测路径
+P5_PROCESS,process,工艺内选对照策略,时间、累计氧耗与因果差分,原候选范围内独立内选,P5_primary_selection,与固定无差分LightGBM分开
+P5_LGBM_TO,process_lgbm_no_flow,固定强工艺基线与消融,两项观测量的五列展开，固定LightGBM,配置固定，外层九炉拟合、一炉测试,P5_fixed_ablation,未纳入原Final选择器，不升级为新Final
+P7_A0,policy_A0,固定表达机制基准,hist5 264维，Global Ridge,正则在训练内部选择,P7_fixed_expression_Ridge,域方法的直接参照
+P7_A1,policy_A1,既有分组机制对照,原KMeans两组软路由，相同hist5/Ridge,原训练上下文分组，内选正则,P7_fixed_expression_Ridge,仅继承分组路由，不称原完整家族策略
+P7_A2,policy_A2,气体条件下的域映射改进,原始波长元数据硬分域Ridge,内选正则，新域退回全局,P7_fixed_expression_Ridge,CO局部适用改进，CO2变差
+P7_A3,policy_A3,部分共享方法与机制比较,Global + gamma × OOF-domain-residual,内选正则与gamma，残差按整炉交叉拟合,P7_fixed_expression_Ridge,完整数学机制保留，不作为总体优胜模型
+P7_TO,policy_C_optical_TO,工艺条件化光谱映射,固定hist5加五列时间/累计氧耗,同Ridge与正则网格、相同样本,P7_fixed_expression_Ridge,对纯光谱与纯工艺分别报告增量
+P7_B,policy_B,条件增量消融,固定工艺LightGBM与光谱分量稀疏残差,信号稳定性和双重收益门槛；按气体触发,P7_gated_residual,仅两例CO2触发，保留为条件性修正试验
+FULL10,XGB_F / GRU20 / FFT_MLP,未来使用重训版本,全部十炉参与训练,既有训练OOF选择后重训,deployment_training_only,与外层验证成绩分开
