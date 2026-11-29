@@ -1,0 +1,41 @@
+"""NPZ input adapter using the original causal transforms and sample support."""
+from pathlib import Path
+import hashlib
+import numpy as np
+from features import regrid,spectral_features,causal_process,source_indices
+
+GRID=np.linspace(340.535,1023.303,2047)
+
+class Data:
+    def __init__(self,folder):
+        paths=sorted(Path(folder).glob('*.npz'))
+        if not paths:raise ValueError('input directory has no observed heat NPZ files')
+        self.heats=[];self.z={};hashes=[]
+        for path in paths:
+            heat=path.stem
+            with np.load(path,allow_pickle=False) as a:
+                t=np.asarray(a['time_s'],float);w=np.asarray(a['wavelength_nm'],float)
+                x=np.asarray(a['spectra'],float);o=np.asarray(a['oxygen_m3'],float)
+                co=np.asarray(a['co_m3_s'],float);co2=np.asarray(a['co2_m3_s'],float)
+            if t.ndim!=1 or w.ndim!=1 or x.shape!=(len(t),len(w)) or any(v.shape!=t.shape for v in [o,co,co2]):
+                raise ValueError('incorrect input dimensions: '+heat)
+            if len(t)<=180 or not np.allclose(np.diff(t),.5) or not np.all(np.diff(w)>0):
+                raise ValueError('expected >180 frames, 0.5 s clock and ordered wavelengths: '+heat)
+            if not all(np.isfinite(v).all() for v in [t,w,x,o,co,co2]):
+                raise ValueError('training adapter requires finite observed arrays: '+heat)
+            x=regrid(x,w,GRID);f=spectral_features(x,GRID);f.update(causal_process(t,o))
+            f['fusion']=np.column_stack([f['process'],f['shape_bright']])
+            f['fusion_hist']=np.column_stack([f['process'],f['hist20']])
+            idx=source_indices(len(t))
+            y=np.column_stack([v[idx+int(tau/.5)] for tau in [0,15,30] for v in [co,co2]])
+            self.z[heat]=dict(full=x.astype('float32'),idx=idx,y=y,time_axis=t,
+                              **{k:v.astype('float32') for k,v in f.items()})
+            self.heats.append(heat);hashes.append(hashlib.sha256(path.read_bytes()).hexdigest())
+        self.tag=hashlib.sha256(''.join(hashes).encode()+Path(__file__).read_bytes()+Path(__file__).with_name('features.py').read_bytes()).hexdigest()
+    def x(self,h,feature,full=False):
+        x=self.z[h][feature];return np.asarray(x if full else x[self.z[h]['idx']],float)
+    def y(self,h,label='y'):return np.asarray(self.z[h][label],float)
+    def train_moments(self,train,label='y'):
+        ys=[self.y(h,label) for h in train];mu=np.mean([y.mean(0) for y in ys],0)
+        sd=np.sqrt(np.maximum(np.mean([(y*y).mean(0) for y in ys],0)-mu*mu,1e-12))
+        return mu,sd

@@ -25,7 +25,7 @@ def main():
         data = path.read_bytes()
         if len(data) != int(row['bytes']) or hashlib.sha256(data).hexdigest() != row['sha256']:
             raise ValueError(f'Checksum mismatch: {relative}')
-    actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and not any(part in ('__pycache__', '.venv', 'venv', '.git') for part in p.relative_to(root).parts) and p.name != 'SOURCE_MANIFEST.csv'}
+    actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and not p.relative_to(root).as_posix().startswith('problem3/output/') and not any(part in ('__pycache__', '.venv', 'venv', '.git') for part in p.relative_to(root).parts) and p.name != 'SOURCE_MANIFEST.csv'}
     if actual != set(names):
         raise ValueError(f'Unexpected or missing files: {sorted(actual ^ set(names))}')
     print(f'PASS: {len(rows)} files match the complete SHA256 inventory.')

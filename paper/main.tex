@@ -2450,7 +2450,7 @@ A3的总体误差较A0高。令\(e=y-[f_G]_+\)，截断前的修正满足
 \subsection*{C.4 非负归一化组合核心程序}\label{c.4-ux975eux8d1fux5f52ux4e00ux5316ux7ec4ux5408ux6838ux5fc3ux7a0bux5e8f}
 \addcontentsline{toc}{subsection}{C.4 非负归一化组合核心程序}
 
-下列程序与支撑材料 \nolinkurl{paper/code/q3_weights.py} 完全相同。OOF输入必须来自未拟合该验证炉的预测；该程序展示约束权重求解环节。
+下列程序与支撑材料 \nolinkurl{paper/code/q3_weights.py} 完全相同。OOF输入必须来自未拟合该验证炉的预测；该程序展示约束权重求解环节。特征构造、训练、组合与逐帧预测的精选实现见支撑材料 \nolinkurl{problem3/code/}。
 
 \begin{lstlisting}[language=Python]
 """Core Q3 OOF simplex optimizer from the frozen implementation."""
@@ -2577,6 +2577,7 @@ Contents
 \nolinkurl{paper/code/} & Core programs corresponding to Appendices A-C \\
 \nolinkurl{problem1/tables/} & Spectral reconstruction tables used in the paper \\
 \nolinkurl{problem2/tables/} & Process reconstruction and oxygen-gas relationship tables \\
+\nolinkurl{problem3/code/} & Selected feature, training, ensemble and prediction implementations \\
 \nolinkurl{problem3/tables/} & Prediction and model comparison tables used in the paper \\
 \nolinkurl{paper/figures/} & All figures used in the main text and appendices \\
 \nolinkurl{FIGURE_INDEX.csv}, \nolinkurl{RESULT_INDEX.csv} & Paper figure and table indexes \\

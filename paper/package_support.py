@@ -68,6 +68,8 @@ def main():
         table_rows.append([f'Problem {q}' if q else 'Shared', label, name, len(rows)-1, caption])
     assert len(table_rows)-1 == 32
     files['RESULT_INDEX.csv'] = csv_bytes(table_rows)
+    from support.q3_sources import submission_files
+    files.update(submission_files())
 
     rows = [['path', 'bytes', 'sha256']]
     for name, data in sorted(files.items()):
@@ -83,9 +85,10 @@ def main():
     info = {
         'archive': out.name, 'files': len(files), 'bytes': out.stat().st_size,
         'paper_figures': len(figure_rows)-1, 'paper_tables': len(table_rows)-1,
-        'appendix_programs': len(codes), 'source_programs': 3,
+        'appendix_programs': len(codes),
+        'source_programs': sum(name.endswith('.py') and name!='verify_support.py' for name in files),
         'sha256': hashlib.sha256(out.read_bytes()).hexdigest(),
-        'scope': 'Selected appendix core programs, paper table transcriptions and final figures',
+        'scope': 'Appendix core programs, selected original Q3 features/training/prediction/ensemble implementations, paper tables and figures',
         'excluded': ['development tests', 'unused methods', 'historical stage directories',
                      'raw data', 'fonts', 'credentials', 'model checkpoints', 'temporary files'],
         'code_is_identical_to_pdf_appendix': True,

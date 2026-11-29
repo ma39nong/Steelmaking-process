@@ -1,0 +1,59 @@
+"""Run selected original Q3 training implementations or label-free frame prediction."""
+from pathlib import Path
+import argparse,csv,json
+import numpy as np
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest='command',required=True)
+    train=sub.add_parser('train')
+    train.add_argument('--data',required=True,help='directory of observed per-heat NPZ inputs')
+    train.add_argument('--name',required=True,help='candidate name in candidates.json')
+    train.add_argument('--train-heats',nargs='+',required=True)
+    train.add_argument('--validation-heat',help='neural early stopping heat, excluded from training')
+    train.add_argument('--epochs',type=int,help='fixed neural epochs chosen using training-only validation')
+    pred=sub.add_parser('predict')
+    pred.add_argument('--kind',choices=['cpu','nn'],required=True)
+    pred.add_argument('--model',required=True,help='CPU checkpoint directory or neural model.pt')
+    pred.add_argument('--input',required=True,help='one heat NPZ; no gas labels needed')
+    pred.add_argument('--output',required=True,help='predictions CSV')
+    pred.add_argument('--device',default='cuda',help='neural prediction device')
+    args=parser.parse_args()
+    if args.command=='train':
+        from data import Data
+        data=Data(args.data)
+        if len(set(args.train_heats))!=len(args.train_heats) or not set(args.train_heats)<=set(data.heats):
+            parser.error('training heats must be distinct observed heat IDs')
+        cfg=json.loads(Path(__file__).with_name('candidates.json').read_text())[args.name]
+        if 'algorithm' in cfg:
+            if args.validation_heat or args.epochs:parser.error('these options apply only to neural models')
+            from cpu_models import cpu_job
+            path=cpu_job(data,args.train_heats,cfg)
+        else:
+            if args.validation_heat in args.train_heats:parser.error('validation heat overlaps training')
+            if args.validation_heat and args.validation_heat not in data.heats:parser.error('unknown validation heat')
+            if bool(args.validation_heat)==bool(args.epochs):parser.error('supply either validation heat or training-selected fixed epochs')
+            if args.epochs is not None and args.epochs<1:parser.error('epochs must be positive')
+            import torch
+            if not torch.cuda.is_available():parser.error('original neural training implementation requires CUDA')
+            from neural_training import Corpus,fit
+            corpus=Corpus(data,cfg)
+            path=fit(data,corpus,args.train_heats,cfg,validation=args.validation_heat,epochs=args.epochs)
+        print(path)
+    else:
+        from predict import FrameFeatures,CPUModel,NeuralModel
+        model=CPUModel(args.model) if args.kind=='cpu' else NeuralModel(args.model,args.device)
+        with np.load(args.input,allow_pickle=False) as a:
+            t=np.asarray(a['time_s']);w=np.asarray(a['wavelength_nm']);x=np.asarray(a['spectra']);oxygen=np.asarray(a['oxygen_m3'])
+        if x.shape!=(len(t),len(w)) or oxygen.shape!=t.shape:parser.error('incorrect input dimensions')
+        features=FrameFeatures();output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
+        with output.open('w',newline='') as stream:
+            writer=csv.writer(stream);writer.writerow(['source_time_s','target_0_s','target_15_s','target_30_s','CO_0','CO2_0','CO_15','CO2_15','CO_30','CO2_30'])
+            for time,spectrum,o in zip(t,x,oxygen):
+                f=features.update(Path(args.input).stem,float(time),w,spectrum,float(o))
+                if f is not None:writer.writerow([time,time,time+15,time+30,*model.predict(f)])
+        print(output)
+
+
+if __name__=='__main__':main()

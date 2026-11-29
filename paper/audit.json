@@ -79,14 +79,14 @@
   ],
   "support_archive": {
     "archive": "supporting_materials.zip",
-    "files": 66,
-    "bytes": 8670103,
+    "files": 80,
+    "bytes": 8696637,
     "paper_figures": 24,
     "paper_tables": 32,
     "appendix_programs": 3,
-    "source_programs": 3,
-    "sha256": "2e258cfd8fc2a82390c71a3559c2f119c6ae2a99999845fbffe5d43ca5b48ccf",
-    "scope": "Selected appendix core programs, paper table transcriptions and final figures",
+    "source_programs": 13,
+    "sha256": "7dfa429c5e905e2a0ee88e4a22baf4581e2104abc79c3e2883d302ae26d6e252",
+    "scope": "Appendix core programs, selected original Q3 features/training/prediction/ensemble implementations, paper tables and figures",
     "excluded": [
       "development tests",
       "unused methods",
@@ -127,7 +127,7 @@
     "figures": 24,
     "references": 15,
     "ascii_span_fonts": {
-      "TimesNewRomanPSMT": 32035,
+      "TimesNewRomanPSMT": 32129,
       "TimesNewRomanPS-BoldMT": 5094,
       "TimesNewRomanPS-BoldItal": 68,
       "TimesNewRomanPS-ItalicMT": 1476,
