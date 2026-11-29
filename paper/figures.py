@@ -38,15 +38,16 @@ for i,(title,c,ls) in enumerate(labels):
   if j<2:arrow(ax,(x+.152,y),(x+.152,y-.06))
 ax.text(.5,.04,'Offline analysis and causal prediction share coordinates.\nPredictors use only information available by t.',ha='center',fontsize=8.5)
 save(fig,'framework')
-# Figure 5-7 is the colleague's original Word image, explicitly retained by the user.
-# The PNG is the canonical source; never regenerate it as a simplified diagram.
+# Preserve the three user-supplied English flowcharts byte-for-byte.
 from PIL import Image
 import base64
-original=OUT/'q2_workflow.png';data=original.read_bytes();im=Image.open(original);w,h=im.size
-im.convert('RGB').save(OUT/'q2_workflow.pdf',resolution=180)
-(OUT/'q2_workflow.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/></svg>\n')
-entries.append({'name': 'q2_workflow', 'sources': [], 'origin': 'User-provided colleague DOCX: word/media/image6.png (第二问流程图文字精简版)', 'image_sha256': 'b27604c48dab6223d60393f6cc4ac04cb56f16b314f252b68ff55cf0802273ca', 'rendering': 'Original embedded PNG, preserved byte-for-byte at user request; PDF/SVG are image containers, not redrawn diagrams.'})
-assert hashlib.sha256(data).hexdigest()==entries[-1]['image_sha256']
+import pymupdf as fitz
+for entry in [{'name': 'q1_workflow', 'sources': [], 'origin': 'User-supplied 三问流程图_英文版(1)/Question_1_flowchart.png', 'image_sha256': '22d17d0d4802258ea6182b9189365d3a0212810bf64d1bb439e3de076e21b0a4', 'rendering': 'Original PNG preserved byte-for-byte. PDF/SVG embed original image losslessly; no redraw, resampling or invented detail.'}, {'name': 'q2_workflow', 'sources': [], 'origin': 'User-supplied 三问流程图_英文版(1)/Question_2_flowchart.png', 'image_sha256': '7eb613bb3648b1730543bd462baa7233dadf493f9b556f402900bfa132135380', 'rendering': 'Original PNG preserved byte-for-byte. PDF/SVG embed original image losslessly; no redraw, resampling or invented detail.'}, {'name': 'q3_workflow', 'sources': [], 'origin': 'User-supplied 三问流程图_英文版(1)/Question_3_flowchart.png', 'image_sha256': 'f79cced209168502f577f59b53d382f3e3979fb95320929da477f0180708b36f', 'rendering': 'Original PNG preserved byte-for-byte. PDF/SVG embed original image losslessly; no redraw, resampling or invented detail.'}]:
+ name=entry['name'];original=OUT/(name+'.png');data=original.read_bytes();im=Image.open(original);w,h=im.size
+ assert hashlib.sha256(data).hexdigest()==entry['image_sha256']
+ document=fitz.open(stream=data,filetype='png');(OUT/(name+'.pdf')).write_bytes(document.convert_to_pdf())
+ (OUT/(name+'.svg')).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/></svg>\n')
+ entries.append(entry)
 src='problem2/final/relationships/pooled_trends.csv';d=pd.read_csv(ROOT/src);p=np.linspace(0,1,250)
 fig,axs=plt.subplots(2,2,figsize=(7.2,4.7),constrained_layout=True)
 for ax,(key,title,unit) in zip(axs.flat,[('co_instantaneous','(a) CO flow','Flow (m$^3$/s)'),('co2_instantaneous','(b) CO$_2$ flow','Flow (m$^3$/s)'),('co_cumulative','(c) CO emission','Volume (m$^3$)'),('co2_cumulative','(d) CO$_2$ emission','Volume (m$^3$)')]):

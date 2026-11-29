@@ -126,13 +126,6 @@
   "appendix_figures": 6,
   "word_display_equations": 59,
   "completed_framework_and_notation": true,
-  "figure_5_7_correction": {
-    "name": "q2_workflow",
-    "sources": [],
-    "origin": "User-provided colleague DOCX: word/media/image6.png (第二问流程图文字精简版)",
-    "image_sha256": "b27604c48dab6223d60393f6cc4ac04cb56f16b314f252b68ff55cf0802273ca",
-    "rendering": "Original embedded PNG, preserved byte-for-byte at user request; PDF/SVG are image containers, not redrawn diagrams."
-  },
   "figure_5_13_5_14_correction": [
     {
       "name": "q3_history_features",
@@ -154,5 +147,14 @@
     "policy": "Long labels left; identifiers and categories centered; scalar numeric columns right; ranges and paired statistics centered; preserve all values and precision.",
     "table_count": 33,
     "widths": "Preserve the prior established 18 fixed-width table layouts to prevent column-marker changes from altering widths."
+  },
+  "english_flowcharts": {
+    "mapping": {
+      "5-1": "Question_1_flowchart.png",
+      "5-7": "Question_2_flowchart.png",
+      "5-15": "Question_3_flowchart.png"
+    },
+    "method": "Original user PNGs copied byte-for-byte and embedded losslessly. No redrawing or synthetic sharpening.",
+    "rejected_transcription": "Not published; removed after user identified poor visual quality."
   }
 }

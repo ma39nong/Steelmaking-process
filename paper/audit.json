@@ -59,10 +59,12 @@
     "A": 5,
     "C": 1
   },
-  "original_word_figures_preserved": [
-    "q2_workflow",
+  "original_supplied_figures_preserved": [
     "q3_history_features",
-    "q3_fusion_features"
+    "q3_fusion_features",
+    "q1_workflow",
+    "q2_workflow",
+    "q3_workflow"
   ],
   "table_continuation_rules": "Every continued page has a bottom rule; no table-level float barrier",
   "appendix_figures": {
@@ -77,9 +79,9 @@
   ],
   "support_archive": {
     "archive": "supporting_materials.zip",
-    "files": 586,
-    "bytes": 25076216,
-    "sha256": "c8405a4fbe6407b07bb9ee15a97b051b3dff550bd7a40d5c36a4787c30ba0523",
+    "files": 590,
+    "bytes": 27095587,
+    "sha256": "e60121ec96f8d90751203f4b05085b909e4d26331e7a64e771d24be3c6fed4ce",
     "excluded": [
       "original data",
       "fonts",
@@ -96,8 +98,8 @@
     "figures": 24,
     "references": 14,
     "ascii_span_fonts": {
-      "TimesNewRomanPSMT": 32648,
-      "TimesNewRomanPS-BoldMT": 2902,
+      "TimesNewRomanPSMT": 32710,
+      "TimesNewRomanPS-BoldMT": 2987,
       "TimesNewRomanPS-ItalicMT": 1449,
       "CMEX10": 95,
       "CMSY9": 3,

@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "ad7928e2972d3ef9fde1155b5f828254c18cd0b2cbb1e7329ecac8356c21cbce",
+  "sha256": "314d26e319812de858f14e5b09c17efb7e9cb864b48e90a31e52af42336378f9",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,9 +13,26 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 56,
-  "pdf_sha256": "948f0c675082a463c195d998c220e503db2a10cbb8fa2e28d5d3cc1eea51cae5",
-  "source_sha256": "d9733d52ec4b58ec71ead56f8ee11d702cfd0125da684a0e3f80019f38305134",
+  "pdf_sha256": "346176873816c42744f2d975575abb4337e487c23e98e85edb3d71f3b0b003a0",
+  "source_sha256": "409259abb8b4cb7208807c9042122eed51a5e8390eed708270e9de6f22f90ee0",
   "online_compile": "success",
   "online_errors": 0,
-  "table_alignment": "33 tables: descriptive text left, short identifiers/categories centered, scalar numbers right, ranges centered; original precision preserved."
+  "english_flowcharts": [
+    {
+      "figure": "5-1",
+      "page": 7,
+      "pixels_identical_to_supplied_original": true
+    },
+    {
+      "figure": "5-7",
+      "page": 18,
+      "pixels_identical_to_supplied_original": true
+    },
+    {
+      "figure": "5-15",
+      "page": 33,
+      "pixels_identical_to_supplied_original": true
+    }
+  ],
+  "rejected_redraw_uploaded": false
 }

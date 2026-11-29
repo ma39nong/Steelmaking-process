@@ -79,8 +79,8 @@ def main():
         path=P/'figures'/(entry['name']+'.png')
         assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['image_sha256'], 'Original Word figure changed'
         original_figures.append(entry['name'])
-    assert set(original_figures)=={'q2_workflow','q3_history_features','q3_fusion_features'}
-    report['original_word_figures_preserved']=original_figures
+    assert set(original_figures)=={'q1_workflow','q2_workflow','q3_workflow','q3_history_features','q3_fusion_features'}
+    report['original_supplied_figures_preserved']=original_figures
     tex=(P/'main.tex').read_text()
     assert tex.count(r'\endhead')==tex.count(r'\endfoot')
     assert r'\endhead'+'\n'+r'\bottomrule\noalign{}'+'\n'+r'\endfoot' in tex
