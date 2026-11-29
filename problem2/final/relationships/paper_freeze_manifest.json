@@ -1,11 +1,13 @@
 {
+  "status": "frozen",
+  "additional_algorithm_experiments": false,
   "review_base_commit": "8c8cea5",
   "editorial_base_commit": "94cb15f",
-  "final_manuscript_base_commit": "ce4ae82",
-  "final_manuscript_sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b",
-  "execution_commit": "ce4ae82f4195237cdd28327f470756219f6df353",
-  "previous_manifest_sha256": "2956e0ebd35edb11c29e853501fbe9ee425d27adf53b964e1c18b378443e8af7",
-  "scope": "Section 6.3 research integration; LaTeX and generator synchronized; supplementary evidence linked; existing scientific results unchanged",
+  "final_manuscript_base_commit": "032c3e4",
+  "final_manuscript_sha256": "a7580842d96c8ad69b451e6bb51098b9336f037a065cc8d0f0bb9b14a1c32d62",
+  "execution_commit": "032c3e40b33d6ac3435ed1277b04c3a6a0a67636",
+  "previous_manifest_sha256": "16a7932b4445f4fbadd4c9d30339d2bf5bc4c0b07c0fd744c7ba4cf75c7a6a0f",
+  "scope": "Final section 6.4 candidate-delay and event-identifiability wording; manuscript frozen with synchronized generator and LaTeX; no new experiments or model changes",
   "files": [
     {
       "path": "problem2/configs/final_analysis.json",
@@ -289,11 +291,11 @@
     },
     {
       "path": "problem2/final/relationships/manuscript_evidence.csv",
-      "sha256": "e292e88edd25097888a746e100e6d286e4aa492ddf3859b8fa8c14abcba72774"
+      "sha256": "ae20d7399d9149acffd3c5ad5779ac16d6e347e45a364075ea5dd1bf4e1702d7"
     },
     {
       "path": "problem2/final/relationships/manuscript_review.csv",
-      "sha256": "f309ba568f8c3eab1ac27812c3f24da7084f987411ae24f7e1d6a03ca0bb1288"
+      "sha256": "f604115b822040e5b69c9c11e4a6e7692e48035eb3c3c1651b07355db7a28af5"
     },
     {
       "path": "problem2/final/relationships/paper_numeric_verification.csv",
@@ -301,7 +303,7 @@
     },
     {
       "path": "problem2/final/relationships/paper_review_checklist.json",
-      "sha256": "b0f61fea087407106acfbb3e3fde417975615cef12530db33daf9ca444b178ae"
+      "sha256": "4653ca44b7c96d6758bcdc9ac0ca764285ed5104cd52b9217f9d5514feabc1fe"
     },
     {
       "path": "problem2/final/relationships/pooled_trends.csv",
@@ -309,7 +311,7 @@
     },
     {
       "path": "problem2/final/relationships/provenance.json",
-      "sha256": "ec99a2be5862ad443c6a8fe7adea1b77e9143dfe3d1c48ed0a209f7329f8ff63"
+      "sha256": "e09a7ff937406d1e4857bda32eca8b3b4dc78c94813bfbf4e83a6adf3a510957"
     },
     {
       "path": "problem2/final/relationships/q1_interface_identity.csv",
@@ -337,7 +339,7 @@
     },
     {
       "path": "problem2/final/reports/problem2_section.tex",
-      "sha256": "038ccb096ccef82a5b5c7cbf0ef59a44e6b763cbb42bb4c19a49391ccaf617b1"
+      "sha256": "d72cd26f68681355191419ff3a31f607c545eaf00a70cf99c7898d68f8722c09"
     },
     {
       "path": "problem2/final/reports/完整图表清单.md",
@@ -365,7 +367,7 @@
     },
     {
       "path": "problem2/final/reports/第二问最终论文审查.md",
-      "sha256": "34d7219cd8117541d00271bae77fc61008878a7bfbb96e50c273241df2675480"
+      "sha256": "5cd3ee0d7613a824599e72d6cca7146afdbac3b4486e6dd83c20654091683d62"
     },
     {
       "path": "problem2/final/reports/第二问最终验收报告.md",
@@ -377,11 +379,23 @@
     },
     {
       "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
-      "sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b"
+      "sha256": "a7580842d96c8ad69b451e6bb51098b9336f037a065cc8d0f0bb9b14a1c32d62"
     },
     {
       "path": "problem2/final/reports/问题二_补充统计与验证.md",
       "sha256": "9cb2f7b1a8efe612941932b4ce7b775ce1e5485a78314ed297013e1d62e86dc2"
+    },
+    {
+      "path": "problem2/research/real_event_validation/results/baseline_24_window_review.csv",
+      "sha256": "d9ac155c142359d01f6c15d65e4e3a3f78ff395c08b5a69cac28053bdfda31cd"
+    },
+    {
+      "path": "problem2/research/real_event_validation/results/previous_unique_pairs.csv",
+      "sha256": "ac86edd86f57b17879cbc21dfbacd17332f4ff5586bfdd158ffb60c9f634664b"
+    },
+    {
+      "path": "problem2/research/real_event_validation/results/source_candidates.csv",
+      "sha256": "ae7b0cfc79c1109cf34844da6c75d720defcc4011ffc01ccd979641c73937f60"
     },
     {
       "path": "problem2/research/reference_relations/config.json",
@@ -413,11 +427,11 @@
     },
     {
       "path": "problem2/src/final_manuscript.py",
-      "sha256": "f93d68fc7ab7fba8768c6a2b52b550271f7ddbe0229d16546a39f230952e561a"
+      "sha256": "758c36d172998b532e61c90059c00f9319df064dca61b56f738238b9e10f788f"
     },
     {
       "path": "problem2/src/final_manuscript_review.py",
-      "sha256": "66039168a294f9fad97b8e8117aecb1ea5ff8b56e9cd823aecb7e24f7e525941"
+      "sha256": "422db7c01685576e7abe607cfe486be6eb2aff05b4a1578025e72f9eff083cb6"
     },
     {
       "path": "problem2/src/final_review.py",

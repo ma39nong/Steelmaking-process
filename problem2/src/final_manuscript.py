@@ -89,6 +89,16 @@ def research_evidence():
         evidence.append(dict(metric=method+'_4s_delay_correct',aggregation='count',value=result[method+'_correct'],conditions=len(q),
                              condition='4 s triangular paired addition; same gas injection and cleaning; accepted and absolute delay error <=1 s; conditions are not independent physical events',
                              source=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+    event_folder=ROOT/'problem2/research/real_event_validation/results'
+    candidates=pd.read_csv(event_folder/'source_candidates.csv')
+    unique=candidates.drop_duplicates(['heat_id','event_id'])
+    pairs=pd.read_csv(event_folder/'previous_unique_pairs.csv')
+    assert len(unique)==959 and (unique.other_sources_within_60s==0).sum()==0
+    assert len(pairs)==4 and dict(pairs.method.value_counts())=={'v2':3,'events':1}
+    assert (pairs.source_polarity==-1).all() and not pairs.validated_physical_match.any()
+    for name,value,conditions,file in [('shared_source_candidates',len(unique),959,'source_candidates.csv'),('isolated_source_candidates',int((unique.other_sources_within_60s==0).sum()),959,'source_candidates.csv'),('event_candidate_pairs',len(pairs),4,'previous_unique_pairs.csv'),('physically_confirmed_pairs',int(pairs.validated_physical_match.sum()),4,'previous_unique_pairs.csv')]:
+        path=event_folder/file
+        evidence.append(dict(metric=name,aggregation='event audit count',value=value,conditions=conditions,condition='source candidates deduplicated across gases; candidates are not confirmed physical events',source=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     return result,evidence
 
 
@@ -229,7 +239,7 @@ CO瞬时流量的二次趋势将宏平均MAE由8.923降至6.204 m³/s，R²由0.
 
 图6 四类耗氧关系的原值与多尺度增量相关
 
-## 6.4 不同氧枪流量下的烟气响应时滞
+## 6.4 不同氧枪流量下的候选时滞估计与可辨识性
 
 以供氧变化与随后烟气变化的局部对应关系估计时滞。对 \(\widehat q_h\) 和 \(\widehat C_{g,h}\) 分别作一阶差分，并减去21点居中滚动中位数，得到动态分量 \(u_h\) 与 \(v_{g,h}\)。在121点窗口 \(W_k\) 内计算
 
@@ -247,11 +257,13 @@ CO瞬时流量的二次趋势将宏平均MAE由8.923降至6.204 m³/s，R²由0.
 '''+t['delaytable']+r'''
 表注：各项均为窗口级候选估计，重叠窗口不作为独立事件计数。
 
-由表6可知，低、中、高流量区间内CO的候选时滞中位数分别为27.5、7.5和40.0 s，呈先减小后增大的非单调特征；CO₂的候选时滞中位数分别为7.5、15.0和36.5 s，表现为逐层增大。两种气体均未呈现题设所描述的流量—时滞递减关系。其中，高流量区间的两类烟气估计均来自炉次6C02057，炉次差异与流量效应尚未分离。
+事件级复核保留了原有24个接受窗口，但这些窗口存在时间重叠。959个共享氧枪源候选中，满足前后各60 s内无其他候选这一隔离条件的数量为0。已有4条事件候选配对中，3条来自局部互相关的事件适配，1条来自直接事件方法，均对应局部下降变化，未获得独立工艺记录对物理响应身份的确认。因此，表6的窗口数不作为独立物理事件样本，流量分层用于描述局部互相关的候选估计特征。
 
-'''+f'''进一步考察信号重构对时滞估计的影响。在相同烟气注入与清洗条件下，4 s供氧脉冲直接叠加至流量序列时，{e['direct_flow_conditions']}组配对受控条件中有{e['direct_flow_correct']}组正确恢复时滞；将脉冲积分为累计耗氧量并经过重构后，正确恢复数降至{e['raw_counter_chain_correct']}组。该结果表明，累计量重构过程对短时动态信息的保留能力是影响局部时滞辨识的重要因素。
+由表6可知，低、中、高流量区间内CO的候选时滞中位数分别为27.5、7.5和40.0 s，呈先减小后增大的非单调特征；CO₂的候选时滞中位数分别为7.5、15.0和36.5 s，表现为逐层增大。现有窗口级候选估计未呈现一致的流量增加、时滞减小趋势。其中，高流量区间的两类烟气估计均来自炉次6C02057，炉次差异与流量效应尚未分离。
 
-综合上述分析，本文以流量分层统计表征CO与CO₂的候选响应时滞。两类烟气表现出不同的分层变化特征，且高流量区间存在明显的炉次集中现象。因此，本文在第三问进一步引入炉口光谱信息，在统一时间轴上建立烟气预测模型。
+'''+f'''进一步以真实炉次背景上的合成信号注入检验处理链的时滞恢复能力。在相同烟气注入与清洗条件下，4 s供氧脉冲直接叠加至流量序列时，{e['direct_flow_conditions']}组配对受控条件中有{e['direct_flow_correct']}组正确恢复时滞；将脉冲积分为累计耗氧量并经过重构后，正确恢复数降至{e['raw_counter_chain_correct']}组。该试验量化了累计量重构对已知短时动态及其时滞恢复的影响，测量对象是处理链恢复能力，而非真实工艺的物理时滞。
+
+综合分层统计与事件复核，当前数据不足以判定氧枪流量与烟气物理响应时滞的函数关系；窗口候选的非单调变化既不确立也不否定题设的递减规律。由于缺少经确认的独立响应事件，固定、线性及反比例流量—时滞模型均不进行拟合。本文保留表6的候选估计，在第三问沿用原始时间轴，引入炉口光谱信息建立烟气预测模型。
 '''
     for key,value in r.items():chapter=chapter.replace('@@'+key+'@@',f'{value:.3f}')
     assert '@@' not in chapter
@@ -334,12 +346,12 @@ We use ten heats sampled every 0.5 s. Cumulative oxygen $O_h$ is measured in $\m
 Oxygen flow is estimated using a nonnegative 31-point cubic Savitzky--Golay derivative, spanning 15 s. In separate controlled conditions, shortening the window to 11 points raises median 4 s pulse retention from 35.0\% to 77.3\%, but increases spurious variation for constant flow under hypothesized recorded holds from 1.6\% to 11.8\%. Reintegration errors for all ten heats are below 0.08\%. Together these results support the 31-point choice for stable flow reconstruction; short-pulse timing is evaluated in the delay experiment. Gas emissions are evaluated by trapezoidal integration of $C_{g,h}$ from the record start.
 \subsection{Four oxygen--emission relationships}
 Within-heat Pearson and Spearman coefficients, nonoverlapping increments, and five equal oxygen-progress stages distinguish overall progress from local dynamics. The normalized progress is $p_h=(O_h-O_h(0))/(O_h(T_h)-O_h(0))$. CO increases from a first-stage median of 2.11 to a third-stage median of 42.61 $\mathrm{m^3/s}$, then stays high. CO$_2$ peaks in stage two at 19.58 $\mathrm{m^3/s}$. Equal-heat-weight quadratic trends improve leave-one-heat-out $R^2$ from 0.596 to 0.792 for CO and from $-0.044$ to 0.309 for CO$_2$. A constant-emission comparator also has cumulative correlation above 0.997. Removing separate linear time trends reduces median cumulative correlations from 0.973 to 0.354 for CO and from 0.996 to 0.340 for CO$_2$. For nonoverlapping 10 and 20 s oxygen and emission increments, further linear detrending gives median correlations of 0.177 and 0.179 for CO, compared with 0.565 and 0.644 for CO$_2$. CO$_2$ exceeds CO in nine of ten heats at both scales; heat 6C02057 is the exception. This distinguishes overall progress from same-interval association, without identifying causal response delays. Paired residual block-bootstrap sensitivity and conditional intervals are documented in the supplement; records with fewer than eight block equivalents have no reported interval. Progress uses the final oxygen total; validation therefore describes retrospective trends.
-\subsection{Delay estimates at different oxygen flows}
-Local correlations of detrended first differences use 121-point windows, 2.5 s center spacing, and a 0--60 s lag search. Dynamic excitation, correlation at least 0.35, peak separation at least 0.05, and an interior optimum define acceptance. CO has 13 accepted windows and CO$_2$ has 11 out of 2241 centers. CO median lags of 27.5, 7.5 and 40.0 s form a nonmonotone ordering; CO$_2$ medians of 7.5, 15.0 and 36.5 s increase across flow groups. Neither follows the expected decreasing relation. Both high-flow gas groups come from heat 6C02057, so heat differences and flow effects remain confounded. These statistics describe correlation windows rather than independent response events.
+\subsection{Candidate delay estimates and identifiability at different oxygen flows}
+Local correlations of detrended first differences use 121-point windows, 2.5 s center spacing, and a 0--60 s lag search. Dynamic excitation, correlation at least 0.35, peak separation at least 0.05, and an interior optimum define acceptance. CO has 13 accepted windows and CO$_2$ has 11 out of 2241 centers. CO median lags of 27.5, 7.5 and 40.0 s form a nonmonotone ordering; CO$_2$ medians of 7.5, 15.0 and 36.5 s increase across flow groups. These window-level estimates do not show a consistent decreasing trend. Both high-flow gas groups come from heat 6C02057, so heat differences and flow effects remain confounded. Event review retained all 24 overlapping windows. None of 959 shared source candidates met the isolation rule requiring no other candidate within 60 s on either side. The four existing candidate pairs, three from a correlation-event adapter and one from direct event matching, all describe local decreases and lack independent physical confirmation. These statistics describe correlation windows rather than independent response events.
 
-With identical gas injection and cleaning, 1199 of 1200 paired controlled conditions recover the known delay when a 4 s oxygen pulse is added directly to flow. Recovery drops to 3 when the pulse is first integrated into cumulative oxygen and then reconstructed. This identifies preservation of short dynamics through cumulative reconstruction as an important factor in local delay identification.
+In synthetic-signal injections on real heat backgrounds, with identical gas injection and cleaning, 1199 of 1200 paired controlled conditions recover the known delay when a 4 s oxygen pulse is added directly to flow. Recovery drops to 3 when the pulse is first integrated into cumulative oxygen and then reconstructed. This quantifies processing-chain recovery of known short dynamics; it does not validate a physical process delay.
 
-Based on the above analysis, we characterize the candidate response delays of CO and CO$_2$ using flow-stratified statistics. The two gases exhibit different patterns across flow groups, and the high-flow estimates are concentrated in a single heat. Accordingly, Problem 3 incorporates furnace-mouth spectral information to build a gas prediction model on a unified time axis.
+The current data do not identify a physical oxygen-flow--delay function. Nonmonotone candidate lags neither establish nor refute the expected decreasing physical relation. With no independently confirmed response events, fixed, linear and inverse-flow delay models are not fitted. We retain the flow-stratified candidate estimates and use the original time axis with furnace-mouth spectra for Problem 3 prediction.
 '''
 
 

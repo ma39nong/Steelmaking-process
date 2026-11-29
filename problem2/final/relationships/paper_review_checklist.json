@@ -1,8 +1,8 @@
 {
   "review_base_commit": "8c8cea5",
   "editorial_base_commit": "94cb15f",
-  "final_manuscript_base_commit": "ce4ae82",
-  "final_manuscript_sha256": "56eb4eab27d749c9a568a5434f37a280ed0d4a57058eb6d22948a41aa290974b",
+  "final_manuscript_base_commit": "032c3e4",
+  "final_manuscript_sha256": "a7580842d96c8ad69b451e6bb51098b9336f037a065cc8d0f0bb9b14a1c32d62",
   "main_sections": 4,
   "main_tables": 6,
   "supplement_tables": 6,
@@ -14,9 +14,9 @@
       "evidence": "All six main tables and eight displayed model formulas match 94cb15f"
     },
     {
-      "item": "authorized_research_integration",
+      "item": "authorized_event_evidence_update",
       "pass_check": true,
-      "evidence": "Only section 6.3 changed relative to ce4ae82; sections 6.1, 6.2, 6.4 preserved exactly"
+      "evidence": "Only section 6.4 changed relative to 032c3e4; sections 6.1 through 6.3 and all supplement tables preserved"
     },
     {
       "item": "main_table_1",
@@ -74,6 +74,11 @@
       "evidence": "CO nonmonotone medians; CO2 increasing medians; high-flow CO2 has 5 windows in heat 6C02057, 3 at 36.5 s; checked against existing records"
     },
     {
+      "item": "event_level_identifiability",
+      "pass_check": true,
+      "evidence": "959 deduplicated sources, zero isolated candidates, 24 uncertain windows, four descending candidate pairs (3 adapter + 1 direct), zero confirmed pairs; synthetic injection distinguished from physical delay"
+    },
+    {
       "item": "supplement_table_S4",
       "pass_check": true,
       "evidence": "Paired recovery counts, short CI coverage and real-data rejection checked against saved experiment outputs"
@@ -103,6 +108,6 @@
   ],
   "protected_results_unchanged": true,
   "scientific_status": "No validated physical flow-delay function",
-  "editorial_status": "accepted",
+  "editorial_status": "frozen_after_final_event_review",
   "note": "Old numeric verification remains valid for unchanged statistical CSVs. New controlled summaries independently checked; no new model selected."
 }
