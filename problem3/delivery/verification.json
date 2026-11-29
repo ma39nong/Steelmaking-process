@@ -1,0 +1,40 @@
+{
+  "archive": "problem3-used-data.zip",
+  "bytes": 844752994,
+  "sha256": "ecf1c35cde13b3c76473c0dd2f4a3ec4b4343c52e55756e5f6c4035c4a86ad43",
+  "archive_members": 62,
+  "data_files": 50,
+  "heats": 10,
+  "raw_frames": 13589,
+  "common_source_samples": 11799,
+  "all_member_sha256_and_crc_passed": true,
+  "training_sample_readback_passed": true,
+  "source_fingerprints_unchanged": true,
+  "portable_extraction_checks": [
+    {
+      "script": "verify_data.py",
+      "args": [],
+      "exit_code": 0,
+      "stdout": "All 61 files passed SHA256 verification."
+    },
+    {
+      "script": "read_data.py",
+      "args": [
+        "--heat",
+        "6B03205"
+      ],
+      "exit_code": 0,
+      "stdout": "Heat: 6B03205 raw spectrum: (1479, 2047)\nhist5 X: (1300, 264) CO(h=0) y: (1300,) source time: (np.float64(29.5), np.float64(679.0))"
+    },
+    {
+      "script": "read_data.py",
+      "args": [
+        "--heat",
+        "6C02057"
+      ],
+      "exit_code": 0,
+      "stdout": "Heat: 6C02057 raw spectrum: (775, 2047)\nhist5 X: (596, 264) CO(h=0) y: (596,) source time: (np.float64(29.5), np.float64(327.0))"
+    }
+  ],
+  "portable_scripts_passed": true
+}
