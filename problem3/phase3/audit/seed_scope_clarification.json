@@ -1,0 +1,7 @@
+{
+  "reason": "Preserve pure-spectral task: process/fusion networks must not suppress pure-spectral seed checks because they have more inputs. Clarified before seed refits and before inspecting Phase3 outer performance.",
+  "rule": "Each outer uses its own nine-inner-heat mean NRMSE; verify best pure neural family and best process/fusion neural family, at most2 total, seeds123/2026; original42 retained. No test/outer score used.",
+  "source_sha256": "9894333c1237d2ec760a0f3c84632057d6162b429069b1c81f208f41d54ae95f",
+  "neural_configurations_unchanged": 12,
+  "max_extra_fits": 40
+}

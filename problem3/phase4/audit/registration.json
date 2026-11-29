@@ -1,0 +1,19 @@
+{
+  "before_outer_evaluation": true,
+  "files": [
+    {
+      "path": "problem3/phase4/configs/protocol.json",
+      "sha256": "51f99cdbeeb04fb8f982cec9c2cf430e4596e36425a17dbfb12390761f49cd72"
+    },
+    {
+      "path": "problem3/phase4/src/ensembles.py",
+      "sha256": "cb7a060581294bc40bfc0a7a1089a53cf8028d2f60b6fc33644597a1d88c9ed1"
+    },
+    {
+      "path": "problem3/phase4/src/run.py",
+      "sha256": "50ba76902689a89efb67341ff7b9ab3f5746fed45d48f4d689832473e12a88cd"
+    }
+  ],
+  "nested_contexts": "train9 outer / train8 inner / train7 global-family selection",
+  "mandatory_C0_C6": true
+}

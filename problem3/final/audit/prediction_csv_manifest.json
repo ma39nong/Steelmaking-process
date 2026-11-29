@@ -1,0 +1,147 @@
+{
+  "local_only_observation_join": true,
+  "flow_unit": "m3/s",
+  "raw_spectra": "read-only original Q1 interfaces, referenced in derived_data_manifest.json; not duplicated",
+  "files": [
+    {
+      "heat": "6B03205",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03205_co.csv",
+      "sha256": "76093cc9b240ff96b3c721390c26c0e0d608219ce2d585f57082580056493c85",
+      "rows": 3900
+    },
+    {
+      "heat": "6B03205",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03205_co2.csv",
+      "sha256": "96d09ed72bfd9e01aecf420c750b20c70a42ea638029d35b2d759a814ee06436",
+      "rows": 3900
+    },
+    {
+      "heat": "6B03206",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03206_co.csv",
+      "sha256": "2733f7a1dbbd92c8ebffcbcd1e5083f1add67b30cc8036dc63e3c4b1ead5d8bf",
+      "rows": 3396
+    },
+    {
+      "heat": "6B03206",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03206_co2.csv",
+      "sha256": "73187a268342fc4b29d2559ac36ede1ed1659b52eb17f21f243d0b6ac7ce4a19",
+      "rows": 3396
+    },
+    {
+      "heat": "6B03270",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03270_co.csv",
+      "sha256": "ff8bc92fad1d89afde1a876103ee828bc4db6934f43c49d223811b37111c968b",
+      "rows": 3702
+    },
+    {
+      "heat": "6B03270",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03270_co2.csv",
+      "sha256": "b9f8da28cc52ea5ec85d20980e59297ec8271c3826392333122b694c0cae1c6e",
+      "rows": 3702
+    },
+    {
+      "heat": "6B03271",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03271_co.csv",
+      "sha256": "f22b0b757bb7b337f758de0b0ed07c721496c9d83937a4e0033f2c606572c42e",
+      "rows": 3723
+    },
+    {
+      "heat": "6B03271",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6B03271_co2.csv",
+      "sha256": "1c4451d6eeb08571056ae335664f2889c3fb8ec1102eac847d393e9f8bb81f46",
+      "rows": 3723
+    },
+    {
+      "heat": "6C02057",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02057_co.csv",
+      "sha256": "030549b6b4e48c350a30d57eb8180e04a8fd53e7ef5964edb4d442c69315ca0d",
+      "rows": 1788
+    },
+    {
+      "heat": "6C02057",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02057_co2.csv",
+      "sha256": "851e23df80589a071810fb320156dfd09a8fe821e2f597660e66a592f1e3bdbb",
+      "rows": 1788
+    },
+    {
+      "heat": "6C02058",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02058_co.csv",
+      "sha256": "63fac03a1bff9378d9f74bf66cd771369f30a3e5cc56b4f1d83ef04989fb3d59",
+      "rows": 3492
+    },
+    {
+      "heat": "6C02058",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02058_co2.csv",
+      "sha256": "dcc353d6229c810586f267ae3990ff2dde9b10f23151f62ad8a602ff9d1b97c6",
+      "rows": 3492
+    },
+    {
+      "heat": "6C02059",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02059_co.csv",
+      "sha256": "04f132a4ae7b9f70e8a351310f93d4b0438dbad96cab115a19d5dd9d5d75a34c",
+      "rows": 4128
+    },
+    {
+      "heat": "6C02059",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02059_co2.csv",
+      "sha256": "162409336d0dd29f7e969fa7ea9469adb4cd79f01e12bf4cd3eebd6168bf7468",
+      "rows": 4128
+    },
+    {
+      "heat": "6C02060",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02060_co.csv",
+      "sha256": "65a0737eaa3d2830cd150774f103602d9729d165143f922ad54d9bf9cfce7a2b",
+      "rows": 3582
+    },
+    {
+      "heat": "6C02060",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02060_co2.csv",
+      "sha256": "64e40fd3048dfb84dc973bb80a4825b716335ed581f3aa377a7e1291f54d68da",
+      "rows": 3582
+    },
+    {
+      "heat": "6C02107",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02107_co.csv",
+      "sha256": "4a68f1d597ae1296c4e67116f1905185464a6cfefba5560eae3551468172e4f1",
+      "rows": 3840
+    },
+    {
+      "heat": "6C02107",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02107_co2.csv",
+      "sha256": "747c521596954538a5b27188c9085151c9830f0692d48b39e1642ba2832eb13a",
+      "rows": 3840
+    },
+    {
+      "heat": "6C02108",
+      "gas": "co",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02108_co.csv",
+      "sha256": "b4cfc1e4ff2fa8049da0a613a72b589e1f5876a2c52b94e46539786804e7ea00",
+      "rows": 3846
+    },
+    {
+      "heat": "6C02108",
+      "gas": "co2",
+      "path": "/home/user/APMCM-B/problem3/research/cache/continuous/final_prediction_tables/6C02108_co2.csv",
+      "sha256": "613ad1b0edfffdf0737e339341ade277daba56068b6f1839847a4faf37688e94",
+      "rows": 3846
+    }
+  ]
+}

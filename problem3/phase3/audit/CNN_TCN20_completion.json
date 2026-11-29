@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "seconds": 1251.9726287480444,
+  "config": {
+    "kind": "cnn_tcn",
+    "feature": "full",
+    "history": 20,
+    "hidden": 32,
+    "blocks": 3,
+    "batch": 512,
+    "lr": 0.001,
+    "max_epochs": 80,
+    "patience": 10,
+    "precision": "bf16"
+  },
+  "outer_epochs": {
+    "6B03205": 14,
+    "6B03206": 9,
+    "6B03270": 17,
+    "6B03271": 11,
+    "6C02057": 18,
+    "6C02058": 11,
+    "6C02059": 8,
+    "6C02060": 8,
+    "6C02107": 10,
+    "6C02108": 10
+  }
+}

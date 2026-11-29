@@ -1,0 +1,34 @@
+{
+  "fresh_full_run": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.1-1059-realtime-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.9.1",
+      "pytest": "9.2.0",
+      "Pillow": "13.0.0"
+    },
+    "seconds": 290.72574482904747,
+    "resumed": false,
+    "entry": "python -m problem3.phase2.src.run"
+  },
+  "resume_entry_smoke_test": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.1-1059-realtime-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.9.1",
+      "pytest": "9.2.0",
+      "Pillow": "13.0.0"
+    },
+    "seconds": 18.98942656815052,
+    "resumed": true,
+    "entry": "python -m problem3.phase2.src.run"
+  }
+}

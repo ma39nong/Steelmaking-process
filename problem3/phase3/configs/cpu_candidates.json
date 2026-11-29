@@ -1,0 +1,17 @@
+{
+ "PLS4":{"algorithm":"pls","feature":"shape_bright","dim":4,"alpha":0.0},
+ "PCA16_Ridge":{"algorithm":"ridge","feature":"shape_bright","pca":16,"alpha":0.1},
+ "FFT_Ridge":{"algorithm":"ridge","feature":"fft","alpha":0.1},
+ "FFT_LGBM":{"algorithm":"lgbm","feature":"fft"},
+ "Wavelet_Ridge":{"algorithm":"ridge","feature":"wavelet","alpha":0.1},
+ "ET_S":{"algorithm":"extra","feature":"hist5"},
+ "ET_P":{"algorithm":"extra","feature":"process"},
+ "ET_F":{"algorithm":"extra","feature":"fusion_hist"},
+ "XGB_S":{"algorithm":"xgb","feature":"shape_bright"},
+ "XGB_F":{"algorithm":"xgb","feature":"fusion"},
+ "Cat_S":{"algorithm":"cat","feature":"shape_bright"},
+ "Cat_F":{"algorithm":"cat","feature":"fusion"},
+ "SVR_S":{"algorithm":"svr","feature":"shape_bright"},
+ "SVR_P":{"algorithm":"svr","feature":"process"},
+ "SVR_F":{"algorithm":"svr","feature":"fusion"}
+}

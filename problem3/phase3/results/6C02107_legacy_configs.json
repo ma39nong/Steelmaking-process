@@ -1,0 +1,354 @@
+{
+  "Phase2_F0": [
+    {
+      "column": 0,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F0"
+    },
+    {
+      "column": 1,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F0"
+    },
+    {
+      "column": 2,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F0"
+    },
+    {
+      "column": 3,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F0"
+    },
+    {
+      "column": 4,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F0"
+    },
+    {
+      "column": 5,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F0"
+    }
+  ],
+  "Phase2_F1_prior": [
+    {
+      "column": 0,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F1_prior"
+    },
+    {
+      "column": 1,
+      "dim": 0,
+      "alpha": 10.0,
+      "history": 1,
+      "family": "F1_prior"
+    },
+    {
+      "column": 2,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F1_prior"
+    },
+    {
+      "column": 3,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F1_prior"
+    },
+    {
+      "column": 4,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 1,
+      "family": "F1_prior"
+    },
+    {
+      "column": 5,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F1_prior"
+    }
+  ],
+  "Phase2_F2": [
+    {
+      "column": 0,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    },
+    {
+      "column": 1,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    },
+    {
+      "column": 2,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    },
+    {
+      "column": 3,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    },
+    {
+      "column": 4,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    },
+    {
+      "column": 5,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F2"
+    }
+  ],
+  "Phase2_F3_single": [
+    {
+      "column": 0,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    },
+    {
+      "column": 1,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    },
+    {
+      "column": 2,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    },
+    {
+      "column": 3,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    },
+    {
+      "column": 4,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    },
+    {
+      "column": 5,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_single"
+    }
+  ],
+  "Phase2_F3_joint": [
+    {
+      "column": 0,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    },
+    {
+      "column": 1,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    },
+    {
+      "column": 2,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    },
+    {
+      "column": 3,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    },
+    {
+      "column": 4,
+      "dim": 4,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    },
+    {
+      "column": 5,
+      "dim": 8,
+      "alpha": 0.1,
+      "history": 1,
+      "family": "F3_joint"
+    }
+  ],
+  "Phase2_H5": [
+    {
+      "column": 0,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 5,
+      "family": "F1_prior"
+    },
+    {
+      "column": 1,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 5,
+      "family": "F2"
+    },
+    {
+      "column": 2,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 5,
+      "family": "F1_prior"
+    },
+    {
+      "column": 3,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 5,
+      "family": "F2"
+    },
+    {
+      "column": 4,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 5,
+      "family": "F1_prior"
+    },
+    {
+      "column": 5,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 5,
+      "family": "F2"
+    }
+  ],
+  "Phase2_H20": [
+    {
+      "column": 0,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 20,
+      "family": "F1_prior"
+    },
+    {
+      "column": 1,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 20,
+      "family": "F2"
+    },
+    {
+      "column": 2,
+      "dim": 0,
+      "alpha": 0.001,
+      "history": 20,
+      "family": "F1_prior"
+    },
+    {
+      "column": 3,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 20,
+      "family": "F2"
+    },
+    {
+      "column": 4,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 20,
+      "family": "F1_prior"
+    },
+    {
+      "column": 5,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 20,
+      "family": "F2"
+    }
+  ],
+  "Phase2_H60": [
+    {
+      "column": 0,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F1_prior"
+    },
+    {
+      "column": 1,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F2"
+    },
+    {
+      "column": 2,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F1_prior"
+    },
+    {
+      "column": 3,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F2"
+    },
+    {
+      "column": 4,
+      "dim": 0,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F1_prior"
+    },
+    {
+      "column": 5,
+      "dim": 16,
+      "alpha": 0.1,
+      "history": 60,
+      "family": "F2"
+    }
+  ]
+}

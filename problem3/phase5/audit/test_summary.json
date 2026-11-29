@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "tests": 58,
+  "seconds": 9.73,
+  "command": "OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONWARNINGS=ignore python -m pytest problem3 -q",
+  "log": "/tmp/q3_final_tests.log"
+}

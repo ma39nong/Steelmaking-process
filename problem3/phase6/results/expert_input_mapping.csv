@@ -1,0 +1,7 @@
+scenario,family,feature,dimensions,history_frames,composition
+spectral,Ridge,hist5,264,5,4 x 66 optical primitives
+spectral,ExtraTrees,hist5,264,5,4 x 66 optical primitives
+spectral,LightGBM,hist5,264,5,4 x 66 optical primitives
+fusion,Ridge,fusion,73,1,7 current process +66 current optical
+fusion,ExtraTrees,fusion_hist,271,20,7 current process +4 x66 optical primitives
+fusion,LightGBM,fusion,73,1,7 current process +66 current optical

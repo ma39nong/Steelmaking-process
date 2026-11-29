@@ -1,0 +1,44 @@
+[
+  {
+    "id": "F01_framework",
+    "source": "Frozen Q1/Q2 handoff definitions; protocol.md",
+    "width_inches": 7.2,
+    "height_inches": 3.5,
+    "pdf_fonts_embedded": true
+  },
+  {
+    "id": "F02_ten_heat_overview",
+    "source": "Per-heat _plot.npz from raw spectra and Q2 raw gas; physical time axes",
+    "width_inches": 7.2,
+    "height_inches": 10.1,
+    "pdf_fonts_embedded": true
+  },
+  {
+    "id": "F03_cross_heat_distribution",
+    "source": "distribution_summary.npz; means interpolated only within common physical wavelength range; per-heat raw brightness",
+    "width_inches": 7.2,
+    "height_inches": 6.1,
+    "pdf_fonts_embedded": true
+  },
+  {
+    "id": "F04_time_relationship",
+    "source": "association_curves.csv; unshifted raw trajectories; per-heat z scores are offline display only",
+    "width_inches": 7.2,
+    "height_inches": 5.7,
+    "pdf_fonts_embedded": true
+  },
+  {
+    "id": "F05_wavelength_lag",
+    "source": "wavelength_lag_summary.npz; median of signed per-heat correlations on common 2 nm grid; all native channels analyzed; vector mesh displays every third common-grid wavelength/lag (6 nm / 3 s)",
+    "width_inches": 7.2,
+    "height_inches": 7.4,
+    "pdf_fonts_embedded": true
+  },
+  {
+    "id": "F06_peak_stability",
+    "source": "association_peaks.csv; hollow = weak, broad, competing or boundary; filled = descriptive candidate only; marker area encodes |r|",
+    "width_inches": 7.2,
+    "height_inches": 6.0,
+    "pdf_fonts_embedded": true
+  }
+]

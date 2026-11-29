@@ -1,0 +1,153 @@
+{
+  "new_fits": 0,
+  "time": {
+    "dt_s": 0.5,
+    "grid": [
+      340.535,
+      1023.303,
+      2047
+    ],
+    "hist5_dim": 264,
+    "hist5_span_s": 2,
+    "hist20_dim": 264,
+    "hist20_span_s": 9.5,
+    "H60_dimensions": {
+      "112": 33,
+      "32": 24,
+      "64": 3
+    },
+    "H60_selections": {
+      "traditional": 27
+    },
+    "source_start_index": 59,
+    "source_end": "N-121 inclusive",
+    "horizons_s": [
+      0,
+      15,
+      30
+    ],
+    "q2_label_shift": false
+  },
+  "E_display_name": "Phase 4 Fusion-Context Selected Candidate",
+  "main_solver_steps": [
+    "nine training heats and G/E candidates",
+    "inner selection and nine-heat refit",
+    "selected configuration transferred to predictor",
+    "current/past observations to selected predictor to gas outputs"
+  ],
+  "candidate_routing_input_edges": [
+    "expert predictions",
+    "state distances"
+  ],
+  "dynamic_weight_edges": [
+    "state distances -> weights",
+    "training reliability -> weights",
+    "weights -> selected E",
+    "expert predictions -> selected E"
+  ],
+  "test_label_edges": [
+    "test evaluation only"
+  ],
+  "sources": [
+    {
+      "path": "problem3/continuous/src/data.py",
+      "sha256": "9ba635fecb48fc70bce9f616767471485a58cb91355885c99d3327d7e3e1e054"
+    },
+    {
+      "path": "problem3/phase2/configs/protocol.json",
+      "sha256": "b8ec4089a48f267ee3d8abc94bdd43163362772ccc8663258e53a34cc6c92b08"
+    },
+    {
+      "path": "problem3/phase2/src/features.py",
+      "sha256": "8891330c6260ea2ce13ee9a85283357cf2dd1bd41a17eff8fb63b8502652229a"
+    },
+    {
+      "path": "problem3/phase2/src/experiment.py",
+      "sha256": "dc94161e0086b232fced71f095771916bb9a1937ac6c8f7091f4d89ece8a439d"
+    },
+    {
+      "path": "problem3/phase3/src/legacy.py",
+      "sha256": "354a394adbf152f8180dc433c44e9c6ab8e27e74d4ebb33fe7a94a192f2f780e"
+    },
+    {
+      "path": "problem3/phase3/results/choices.csv",
+      "sha256": "b5711e6f02917e039190fb61e015e35c3537fe54bf24f05dda01eac124e903c2"
+    },
+    {
+      "path": "problem3/phase3/configs/policy_groups.json",
+      "sha256": "a56f807d86dc9e3d978afbc939b5a0dcef1b01fb951f8aa9c435afbddff65152"
+    },
+    {
+      "path": "problem3/phase3/configs/cpu_candidates.json",
+      "sha256": "023c2e1d4f3f79575a397bb6baf05b54d0086e1e97427b1e2cff4ebab3b97722"
+    },
+    {
+      "path": "problem3/phase4/src/ensembles.py",
+      "sha256": "cb7a060581294bc40bfc0a7a1089a53cf8028d2f60b6fc33644597a1d88c9ed1"
+    },
+    {
+      "path": "problem3/phase4/src/run.py",
+      "sha256": "50ba76902689a89efb67341ff7b9ab3f5746fed45d48f4d689832473e12a88cd"
+    },
+    {
+      "path": "problem3/phase5/src/select.py",
+      "sha256": "0f1b06c038ba8e9faee12752675ba7b716bc926cd032c44afcc1ccf53c10b5c1"
+    },
+    {
+      "path": "problem3/phase5/src/runtime.py",
+      "sha256": "183837555c5a1f6cd8a897bbd8c44ce1895fafa716b569dc8b8235f37c33e21d"
+    },
+    {
+      "path": "problem3/research/reference_supplement/audit/vip_result.json",
+      "sha256": "2d807e0c48a58f049260819722e8f4e70e300009e38d3b4509a8393eedc31a25"
+    },
+    {
+      "path": "problem3/research/reference_supplement/tables/history_macro.csv",
+      "sha256": "f5a140eec077c6ff3da475ccdb99343c893a222c9038188c10a063b89c0eb136"
+    },
+    {
+      "path": "problem3/research/reference_supplement/tables/history_paired_gains.csv",
+      "sha256": "9bb57dc21a54c5975243b22f0b330cba4e4342e49c1729957c21ec59b52d1e2f"
+    },
+    {
+      "path": "problem3/phase3/results/6B03205_legacy_configs.json",
+      "sha256": "22ff4d0f37d8debc7615e3a67633ff0057a6157eba9ae9ef16a1ae86649bd73f"
+    },
+    {
+      "path": "problem3/phase3/results/6B03206_legacy_configs.json",
+      "sha256": "841254a670dbeb3d1b3d0654a71d760de086b3fbe3701aee6a9f113d8addbe5d"
+    },
+    {
+      "path": "problem3/phase3/results/6B03270_legacy_configs.json",
+      "sha256": "bf4df067f3a4697baddc4ce9bda1b0cbdcdc842542166ad494d293b8a5033a2c"
+    },
+    {
+      "path": "problem3/phase3/results/6B03271_legacy_configs.json",
+      "sha256": "cc880c354b6bc089322fe18d0442e31d4b18c151ad40e0aae55abf0528fce54a"
+    },
+    {
+      "path": "problem3/phase3/results/6C02057_legacy_configs.json",
+      "sha256": "e98f55738ffdf33d4ccb1dcf9f0b8bc6af82cf12059b1650b6f1946e5d028518"
+    },
+    {
+      "path": "problem3/phase3/results/6C02058_legacy_configs.json",
+      "sha256": "03e294d2c45a6e4fcc19302579ce9d8e9bf420a6ceee59bbba14e6e3b44a6abc"
+    },
+    {
+      "path": "problem3/phase3/results/6C02059_legacy_configs.json",
+      "sha256": "555bf5446cd93193e8bc2a08d4e9f65afd2eaee90a7978930d189c42a11fa091"
+    },
+    {
+      "path": "problem3/phase3/results/6C02060_legacy_configs.json",
+      "sha256": "f1f77d7d1e6409f010a4ab8e003d3eac1b267be753c51a2c705ba513e3cb406b"
+    },
+    {
+      "path": "problem3/phase3/results/6C02107_legacy_configs.json",
+      "sha256": "dfca99bfd6e0d05a89fa64f68499d23dfd16be2dc9982244b4cafe0835011d10"
+    },
+    {
+      "path": "problem3/phase3/results/6C02108_legacy_configs.json",
+      "sha256": "1f51afd9594683ee101a20b71175369491a12becba1a81fcdad78ce1aabd2b7b"
+    }
+  ]
+}

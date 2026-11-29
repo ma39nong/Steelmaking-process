@@ -1,0 +1,688 @@
+[
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/2d44df53ff9988f9edeb26f4/model.pt",
+    "sha256": "c7246b4e4f417fb165e11962e50ebe7076e6c1bf9706a81399bbed46577d1d76",
+    "candidate": "GRU20",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4d53a47547ce327a45a29b92/model.pt",
+    "sha256": "968074f6f43aa3aa86b0c49a3442ede6471ed00bbbc4218b7d23be9023467bc1",
+    "candidate": "History_MLP",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/52aafe6880c2a37e6d16fc7e/model.pt",
+    "sha256": "eeb58a879b82ce5a3e4813ce99b1625dbb735df3f16a89a2e99333707ad9d9c7",
+    "candidate": "TCN20",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e9cd15ea6a5186d9150681a9/model.pt",
+    "sha256": "fd869b21989562d3f8f3e3ae14bce6914a53b53e0f600caffc4724b1840846eb",
+    "candidate": "TCN20",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a2bb9cd180864ea4095d3fcb/model.pt",
+    "sha256": "e0c39fefb962acd97c048f2133b5d34c2fc6796d9f35862ef51709b134369938",
+    "candidate": "TCN20",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/58eae6c7d38606fc5e0917a3/model.pt",
+    "sha256": "2d3277ccee356a5d62989f6382a6643a328620b81cfd52805807cffc3ed234b0",
+    "candidate": "Process_MLP",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/f25bc850e5e2fd15c519cdf0/model.pt",
+    "sha256": "38f053ef16066c8c3663a22a25ac933cc33982912f782f1dcaa9a82e80528c1b",
+    "candidate": "Process_MLP",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/478e1c3de74ee82cec42a1d5/model.pt",
+    "sha256": "d1c1abc192b2d31b59450142ba716c60856f143f9f1ffd62201293c24b1136e3",
+    "candidate": "Process_MLP",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/84d4a2dd53b7682a4747fdb3",
+    "sha256": "eb8527c06e90e49ef53b363e3b434741684e63065f5c7a99a7f0c22cfe35ba08",
+    "candidate": "L_P",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8aa6c2ca6c51840918a74551",
+    "sha256": "c59de73b33f1b5cfdb109de18e2b627c2b298bcd7e6f4a937ce72e6cddb996e7",
+    "candidate": "XGB_F",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/78ddb0ee3d1ab7243b6ae370",
+    "sha256": "f9f8b16058656aac2f60c8595db3acf4eca77748a72efa8701882fb3a2f4d017",
+    "candidate": "T_a001",
+    "outer": "6B03205"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/0862a612edf7450474a02e50/model.pt",
+    "sha256": "93cf6f1735b7b8d0839f2ef0c542593af1d45ed15b144caf50fc9ba11c88768c",
+    "candidate": "GRU20",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/8ffe8c4e4598b83f75a956bd/model.pt",
+    "sha256": "a3ad875798bb6da4e8655f233b5490f2c89acfa2a559ab934e15fd4d7816888e",
+    "candidate": "History_MLP",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/62d8e5acb071ce1c32e5c4fe/model.pt",
+    "sha256": "c48d34c0c3f0c0889a2adcf8f4dc5d058e6559aa1fc29ae2bf2252c9bbabb722",
+    "candidate": "TCN20",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/0839b14f21a31a1746eb509b/model.pt",
+    "sha256": "517340c49be8a1a590c4be5a2465049477fb126a88bb27f59704644c635ce509",
+    "candidate": "TCN20",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/ba7a633869cc47fe99ba0bdd/model.pt",
+    "sha256": "76902fbda59ff4dc6d373bd6444fe682facbdbb6fcabd084447171ed31e16f74",
+    "candidate": "TCN20",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/c501747220d39459d35686cb/model.pt",
+    "sha256": "89eb3916160abf4c606ad02f0781969446f39e9e21d53a930deb958efdf6f84d",
+    "candidate": "Process_MLP",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7c962c2b9d7e4ed3b75c6800/model.pt",
+    "sha256": "558643c124ac4753a1759870f9d34f4742201fb39a2db0de677200ff7f605d5c",
+    "candidate": "Process_MLP",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/d60093afdf8df9689d2764d5/model.pt",
+    "sha256": "620c5c1ed2864f00d53fcf2c1825eacbf5c436d2f6b077bbcfecaaacc392b168",
+    "candidate": "Process_MLP",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/55d90106d7ba91efc61a71b8",
+    "sha256": "6a81575687d50aa51ac5b60179cc8db950aa4a733c4ee22874354eee084f7cfe",
+    "candidate": "XGB_F",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3684ed97bb256f0ef7e92516",
+    "sha256": "47068c28568a56790953ee8976de732a11ddce39dd21c8334eb0de35809e662e",
+    "candidate": "T_a001",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f768b875b5a51ceb6868ecb",
+    "sha256": "2aa1e9a35b4cfa81cf5f7df51d8e2c9a5f107f60671fcce0b999a575c6d00bb6",
+    "candidate": "L_P",
+    "outer": "6B03206"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/fac320e372dbe9408a1d5a15/model.pt",
+    "sha256": "6544d2f59d7bd9d01fb97b01ed38e4331a2013586c7564d7f268a6e0e4578cce",
+    "candidate": "GRU20",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/37fe007b1a4675cefd261400/model.pt",
+    "sha256": "eb20e8b401b7044838e45b20ae3a0521b4800a27c37f45ca9923e8b65b3a1e6c",
+    "candidate": "GRU20",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/c651be34eb1f80ae9855e7fe/model.pt",
+    "sha256": "1c1fcd62997339e0cf76ad82b9c7cd2e15f317a2a53ad6fc2c8d1be1533dc2ae",
+    "candidate": "GRU20",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7ea2520e0fba9b217363f947/model.pt",
+    "sha256": "80a7e813008c441ad4440b7f65bd5d9c6d8b2cb6d1cff711b8945479fc16bace",
+    "candidate": "TCN20",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d181fd2ba6366c8181b384ca",
+    "sha256": "9b2688b0ee658a55228247a6e7950313b64a35fb6e2c886db0be277dc3ed7ee8",
+    "candidate": "XGB_F",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/d6b10f4ae4a139b6716b8151/model.pt",
+    "sha256": "7640d07a714d1a00b9d8ef0388e3eda29f9b0b28f9396e3fb9958b4276f58444",
+    "candidate": "Process_MLP",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/068f4eb9d20645893445d9fb/model.pt",
+    "sha256": "1f75332131201ce5397286f9b6fdcafbb989261146c2e8e0a5c62daa95f90b29",
+    "candidate": "Process_MLP",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/c281b28fbe5a4f55dba9d40c/model.pt",
+    "sha256": "6faeb89f820e61122cee1b90b0d13b20159e1b3f5785202238288b3614f45db8",
+    "candidate": "Process_MLP",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/13bd3f8b74d8522eb67e4d9b",
+    "sha256": "ddb3b5f1ef370489d8e140a407274353f009af8936a991ccba9b7eb058149ed3",
+    "candidate": "T_a001",
+    "outer": "6B03270"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/401853628c068b1571080da7/model.pt",
+    "sha256": "108116f454b31b7497947ddc4b2957b8625762070a8b755d40a7a836af40dc0f",
+    "candidate": "TCN20",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/561901234ce49726c382d0c6/model.pt",
+    "sha256": "31244d989e3f00885f448563e2f9e7bc42f71c45cec265bf19f76d25eac0aacd",
+    "candidate": "TCN20",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/962f2e7976dff220ffa522fa/model.pt",
+    "sha256": "8a9c77e8789f2b054150abeb6be8ee37c3afe59fb2fb346f341c01525d44d941",
+    "candidate": "TCN20",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/9a705474278fb62687e2cf4c/model.pt",
+    "sha256": "b2bfcaa48210a7e553b6086555523df2d8e12ae4fd53ac9005712e227a4b2540",
+    "candidate": "FFT_MLP",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/f2a601148f23329079fb82c3/model.pt",
+    "sha256": "3f236e1022fe5319d426690aceccf5defac650f76978cd0bb0cdf3d33129efdd",
+    "candidate": "GRU20",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8306cbfa2204fa7dbe0fd7bf",
+    "sha256": "b67db01b110d11b9c000666828a72ef34a3daaecdb68d65174766f28702c9c57",
+    "candidate": "ET_F",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3b7fca7094b824837a76ca08",
+    "sha256": "8615fee33a9754e83422ef5f34fea0201a5937c93707baa589c31205be7a3a80",
+    "candidate": "XGB_F",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/28e8df75f4cdc61e42d24913/model.pt",
+    "sha256": "1c45000e914b35c00d252957dd0054ae58e33bbc8e79658429697b18595d43fb",
+    "candidate": "Process_MLP",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/c476bd423636b9ccc9e82c43/model.pt",
+    "sha256": "3b83f791557c0a474d4d4ed1151502c4c831349d1de1f4041c46b74a8258f10c",
+    "candidate": "Process_MLP",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/6a3ca9b18dd5832f9ad27206/model.pt",
+    "sha256": "9f3615e7ab049b4972840c04b5a6f4feeb28afc21a4b3d5b00f56537dd1a3938",
+    "candidate": "Process_MLP",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a0868d20fb2475d22c3728c7",
+    "sha256": "1c4100f58c5f9d264de546a237de5cceed0b115dc13be8db3a986f0faf025cc7",
+    "candidate": "T_a001",
+    "outer": "6B03271"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/90c853af97bc7ef2f59dd2d3/model.pt",
+    "sha256": "2698895058095a1886542522e8809c48f36b5e918b068cf9446d106c0410c8dc",
+    "candidate": "GRU20",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/646b7cc097805dcbed5361b5/model.pt",
+    "sha256": "510d0032e213c3e12dca9e9fc2262dc957bc37bbf6f114e4959e00f064ad253a",
+    "candidate": "History_MLP",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/40eb6fbfa0009d55859da21c/model.pt",
+    "sha256": "0dbf9e08e8a30543dbc3eea70187cc39529451cf308d7c2c26aa8c4671e5c926",
+    "candidate": "TCN20",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/cea4eb82bf9c12210108a24d/model.pt",
+    "sha256": "33c8641b8c33534e38ac5ed6998936157336c885088ee2a73c334a7b785168cd",
+    "candidate": "TCN20",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/816389ea4b94fd014212c662/model.pt",
+    "sha256": "af45278a3f74cb0f6518b90d921582586dee489a5818b14c325447e6b2d68a7b",
+    "candidate": "TCN20",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/78de0154677024c041ec0367/model.pt",
+    "sha256": "9e938324a1d0408464970aa6ee67cd01275a959ab0cd79f7e5b5b42e8712244a",
+    "candidate": "Process_MLP",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/eab82fc43a5a744dec13a753/model.pt",
+    "sha256": "4069d610682a4ceb43c5d5e467ae2bfa88fc5a5f29fa1f00ed3f48bf5e25d490",
+    "candidate": "Process_MLP",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/d61cc55dc1e00f9a95d0fcae/model.pt",
+    "sha256": "d6a31e8381d1f64e6554c3ac887f0264649985325f58c9a8ed1c674b0dc1fa7e",
+    "candidate": "Process_MLP",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b941f05f8789485f115a16a1",
+    "sha256": "1b9f232505762fe151fec00a45d6a02c3ecc858cc1beab346ad550f91275c972",
+    "candidate": "T_a001",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/400e00dd7083e75db9146030",
+    "sha256": "c6aa2f5e743a9577beec16194895a2f3fe3278eb6ba8dec34cc70f36085e9104",
+    "candidate": "ET_P",
+    "outer": "6C02057"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/0eb929026fbba4ccdf5ddc16/model.pt",
+    "sha256": "2e15cb7a68b9e03e1468797f1b1efb31d2ea2fe8820c56b8d8d20bde2ebdb128",
+    "candidate": "GRU20",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/6d027bc45cbf06a766d04f9e/model.pt",
+    "sha256": "78a17d1c7b0cab7470f179fcc39fd5ab60b863cb73a43e2f6d495980872a65a6",
+    "candidate": "GRU20",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7076a0282f665c1812492544/model.pt",
+    "sha256": "963abd1958e6280c57028d933a3f6ffa24ea8c2748f61b6e045735a8110d8c51",
+    "candidate": "GRU20",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/5a7e139281672a80efca0ed7/model.pt",
+    "sha256": "97065f7dc35382defdfd46ae5c4548f9fbf4a1b16f5321a5c40e8b33a550bf7a",
+    "candidate": "History_MLP",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/193e3ff61333735097d4a3a7",
+    "sha256": "18d5de140a94ef9f9f99a963c804a184d5568061805c727236e86e4402ca9331",
+    "candidate": "ET_F",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d9cd25ea5e58d8a24d3d4cea",
+    "sha256": "c05e418b4837a8e3736b5afcac617295d50d5b88e047b65693112fda818e5700",
+    "candidate": "XGB_F",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/193dcc83c71471b92aed82af/model.pt",
+    "sha256": "b988ad382899c406e5424197c51dfa6b19d2347db1d04ff3bda0ad833eaa513b",
+    "candidate": "Process_MLP",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/84dda9ff66c536b064d68065/model.pt",
+    "sha256": "73c92c83bbbabe5d35fa9ef5e1c77ba66ab991767fa88843d7ed6db816123c67",
+    "candidate": "Process_MLP",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/fedbb3cf59971fec1b789fc7/model.pt",
+    "sha256": "13f64b01a383caa2dbd8fe1c5ddc5909bb78c8e153ef56d26fcbdb6d0fa3c8c5",
+    "candidate": "Process_MLP",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a586e552adbab168d893af61",
+    "sha256": "4d0aec116fd60e70054b4fafbf480aeff6e5e9164564897c6e9c661be474e16a",
+    "candidate": "T_a001",
+    "outer": "6C02058"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/1005c48dfaf77965b29dc446/model.pt",
+    "sha256": "a49794aec3c9a532ef37cc5b910e5b26cbe761f35e9ec0f0c452a2c35ae4d862",
+    "candidate": "GRU20",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e313eab4a2039a5ee059812f/model.pt",
+    "sha256": "b7e8ea5ecfffc96df6b5286c82f61144c79d0899781bea75da0a9b815e441dd9",
+    "candidate": "History_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/af1ad84ef2c72e32e12facef/model.pt",
+    "sha256": "074fcb10deb8fc25666469781c4bc8f4bc30f84c969a22f9e8a784d3a1f65d4a",
+    "candidate": "History_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/019b5c0e331ccf776b27b5b3/model.pt",
+    "sha256": "bab86937482faf8ef164423ff2295006c54692b08499e92fe8afa8dafc441c1a",
+    "candidate": "History_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/ecef5d7ff81365ed863daa74/model.pt",
+    "sha256": "764a652970afa30109e76c7d823f8d1b75f11c1d3b347b05c25b63007df62982",
+    "candidate": "FFT_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3b390604cbb9d457428fc630",
+    "sha256": "3eee29a233786ea738174d491233c42fac2ee1a63654f909ec02fe48de2dea4a",
+    "candidate": "XGB_F",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/9672009b167f36549567b70c/model.pt",
+    "sha256": "1d2949dd998a3cecd5d033ecbdc828acdef44d0c01d0e233e518cca2c0747c9a",
+    "candidate": "Process_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/1960fad958fd61a9048d2279/model.pt",
+    "sha256": "589a37ee4630a99ada55bc2578f70822eaac9f46d088eedafe938eca90f98e6a",
+    "candidate": "Process_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a119ba7360d54e87d64804cb/model.pt",
+    "sha256": "04955748f8e94c6d79af29b427a1c88c4419697f4c98e491d13a2fe866e2c3f7",
+    "candidate": "Process_MLP",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4f3b7ccb2c5dfb0d3e68141d",
+    "sha256": "9bf315840c723867310396833457700a0358e58d7393906d6aa3c70a579f42df",
+    "candidate": "T_a001",
+    "outer": "6C02059"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/5187590010dc94534fe338db/model.pt",
+    "sha256": "e5ed1e63413c6a014407b0e4ab60d5097594f5539020bbcea356c8cea26e2853",
+    "candidate": "GRU20",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/ea21cdcbf55ba3e4e1a7a262/model.pt",
+    "sha256": "e7c9a81cadeea6bb9782bda8d6d461d5e68fd384e830b591bf98d28bc3fb60a5",
+    "candidate": "FFT_MLP",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/0abccf9bb81dc56e168edab2/model.pt",
+    "sha256": "a619ff0ef793b489dd3dade58225d9eb1fc7607230014797b7998c91cc729d13",
+    "candidate": "Process_MLP",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/361b31b5023e51c98df5b5dc/model.pt",
+    "sha256": "db4093b48264fbf55891917b3c6886640e8ff4871c8c7ce27f77f0100d751d02",
+    "candidate": "Process_MLP",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/014aab9ea7297b99c11f6217/model.pt",
+    "sha256": "f4bf0dfb079eee532dcf1fee454a137301195e2734cb85dc5ea5edbcfaf2d877",
+    "candidate": "Process_MLP",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/45eb5f02252dd5820c885419",
+    "sha256": "5f3620dbd324158194f68316dde775d9b921e59544a8a2b7bb54333816ea23cf",
+    "candidate": "T_a001",
+    "outer": "6C02060"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/eafba1bd2ed5c88414a58820/model.pt",
+    "sha256": "9457664b243626d62b4158ec9820e2939a22ccd917f6db3de7de549700466a98",
+    "candidate": "GRU20",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/8d70970cdecf722974c0a4b2/model.pt",
+    "sha256": "44dd8363bab5662a20b5dd659a5c7ded50667d0423674b0135179327c4a8a098",
+    "candidate": "FFT_MLP",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/f80caea05f1869096271746f/model.pt",
+    "sha256": "ce6c87ba292c2bed0422a5f455618ff980bb13f72017c214505caacb0cdb8f2c",
+    "candidate": "TCN20",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/664c4d2e89647bf806ec90ec/model.pt",
+    "sha256": "b589208f72b15551f3b729c51188807899897b055597b2e337072a597f7f4519",
+    "candidate": "TCN20",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/f5dcd547feca0f026ba8acca/model.pt",
+    "sha256": "77251d59db032ccaab6d1b0a6cb81ac33763d4e58a2ed559d2ff39276d8ed3e7",
+    "candidate": "TCN20",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/791512cfcf35d5ba00b1d6a2/model.pt",
+    "sha256": "83c1ad04f7467e5021db91e9e55ce507d9a755b864c0c3bb965969070fbf9425",
+    "candidate": "Process_MLP",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/d2fb329f6ca8fbbb5436a0c5/model.pt",
+    "sha256": "0ffdb13821d3016ced7f63ed4ae86644f38a93aaf21e6c88833e11e91faafbbf",
+    "candidate": "Process_MLP",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/6c563449a11073a4dc2e4ffe/model.pt",
+    "sha256": "a499a76e391e18c4331cbc774f9c119afddd555d18aeb84aeafcfbc9cbe0ece2",
+    "candidate": "Process_MLP",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/54937a8bbbfc771049c98201",
+    "sha256": "c6482581d4c07afb3ec322f3c64b48dcebc9fab85aa142e1cdff7a630fee761c",
+    "candidate": "XGB_F",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0b8d7f26437b4b89bb730c2a",
+    "sha256": "eb9b5510b681779c5e927ed6909c84a38ce61722d90463586aa2446aeeae4920",
+    "candidate": "T_a001",
+    "outer": "6C02107"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/85013414356ba3105f3ce550/model.pt",
+    "sha256": "c1f03dbed82ec310374353146044dd065426d61fc6216801104bbeac60f2bb57",
+    "candidate": "GRU20",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/36ec8066ee8825bd9c4133e7/model.pt",
+    "sha256": "477d3364fc666c6bd70cf8276ed4c6e50d8754945d4edc95ca26b82cac3326e6",
+    "candidate": "TCN20",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/2b45eec711bac9c6549c80aa/model.pt",
+    "sha256": "c3bc707facc47c2552095d9e7b54d2fb2f5ce3331958286a40428403d53a4e3e",
+    "candidate": "TCN20",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/a0da9e2ce800a7b83f15d07a/model.pt",
+    "sha256": "0cd6bac8fb52e5279a430294ed6531ba32d151f584791cb5a792c5a5266d3845",
+    "candidate": "TCN20",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e48083328972d6a93ab111ee",
+    "sha256": "89562566ba615bd9d10e8a6a5a2c653eb19cbe9213045153c851248f51942468",
+    "candidate": "XGB_F",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+    "sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589",
+    "candidate": "L_P",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/98a5cc8ba9c2fe25ec932943/model.pt",
+    "sha256": "8b4a79c8b34accafc39438a0a156c8a3cc5920370cf87090350d0eb19eb311f5",
+    "candidate": "Process_MLP",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/e13816aeab543e26c4d9a29b/model.pt",
+    "sha256": "acc2640f389096171665f83f0b8fdfb2d6f051c611b41e7903c9b667442d8951",
+    "candidate": "Process_MLP",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "nn",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/7315d3f0b68c985d31ba2c0c/model.pt",
+    "sha256": "61e57541227e1ef9062924d34cf707222f171739756b0b41e8ca2688c95970a9",
+    "candidate": "Process_MLP",
+    "outer": "6C02108"
+  },
+  {
+    "kind": "cpu",
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f43831ec34ae2807a197e74",
+    "sha256": "503a2891c98e1faa498f6e84f93dcfd492720818fda7f213037cddeb1042aeb2",
+    "candidate": "T_a001",
+    "outer": "6C02108"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "prediction_fits": 0,
+  "pairs": 90,
+  "outer_training_splits": 10,
+  "feature_groups": [
+    "raw64",
+    "brightness",
+    "shape64",
+    "background_shape64",
+    "peak_share64",
+    "peak_background_ratio64"
+  ],
+  "diagnostic_only": true
+}

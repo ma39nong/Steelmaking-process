@@ -1,0 +1,22 @@
+{
+ "base_commit":"c8aaa31bc19ee0e17540a8e1cbe2ae75931b55a1",
+ "common_source":"index 59 through n-121 inclusive; 11799 total; horizons 0/15/30 seconds; both raw gas targets jointly held as six independent regression columns",
+ "outer":"10 whole-heat LOHO",
+ "inner":"9 whole-heat LOHO for every outer; CPU train8 models reused only when exact training set and fixed config are identical",
+ "selection":"mean inner RMSE divided by each inner training target standard deviation; separately per gas and horizon; no outer scores feed selection",
+ "training":"heat-equal objective and training-only X/Y centering/scaling",
+ "E1":"seven fixed representations; 64 physical bins describe relative spectral shape; full 2047 spectra reserved for CNN and frozen Phase2 F0 controls",
+ "E2":"all residual labels cross-fitted by heat within the actual fit set; raw base ridge lambda .1 fixed; shrink 0/.5/1 selected only inside outer training",
+ "E3":"raw cumulative oxygen counter and left-sided 2s/10s increments; no SG31, no cleaned oxygen, no final duration or final oxygen",
+ "E4":"four finite LightGBM probes; leaf count15,160 trees, learning rate .04, minimum child80, lambda10,2threads",
+ "policy_groups":{
+  "time":["T_a001","T_a1","T_a10"],
+  "spectral":["B_a1","raw_a001","raw_a1","raw_a10","shape_a1","shape_a10","logshape_a1","logshape_a10","joint_a1","joint_a10","hist5_a1","hist5_a10","L_S"],
+  "process":["O_a1","TO_a1","P_a001","P_a1","P_a10","L_P"],
+  "fusion":["F_a1","F_a10","L_F"],
+  "time_residual":["TR_0","TR_05","TR_1"],
+  "process_residual":["PR_0","PR_05","PR_1","L_R"]
+ },
+ "advance":"finish E1-E4 and freeze; Phase3 candidates may be reduced using only per-outer inner evidence, never pooled outer winner",
+ "not_new_data":"same ten previously explored heats; nested validation does not create new independent data"
+}

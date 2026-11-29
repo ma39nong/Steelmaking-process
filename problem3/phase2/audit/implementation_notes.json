@@ -1,0 +1,14 @@
+{
+  "protocol_changed": false,
+  "outer_results_used_to_redesign_candidates": false,
+  "execution_resume": "First completed outer fold retained; incomplete second fold restarted after exact computational optimization",
+  "optimization": "left-window prefix moments replace direct sliding windows; equal to independent direct window calculation within 2e-12 on tests; larger training-geometry memory cache",
+  "independent_checks": [
+    "Ridge/direct weighted normal equations",
+    "PLS1/independent sklearn NIPALS",
+    "PLS2 orthogonal scores and full-rank OLS limit",
+    "held-out spectral/target poison leaves fitted transforms and coefficients unchanged"
+  ],
+  "final_validation_run": "Fresh complete ten-fold reproduction overwrites every earlier fold; fit-scope trace regenerated without resume",
+  "prediction_serialization": "Store all predictions and sample indices; reconstruct observed targets from external fingerprint-locked interfaces instead of copying original label signals into Git."
+}

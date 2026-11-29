@@ -1,0 +1,5667 @@
+[
+  {
+    "status": "completed",
+    "job_id": "14ddbdc1d5fca9f090f28d90",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.005005239974707365,
+    "prediction_heats": [
+      "6C02107",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/14ddbdc1d5fca9f090f28d90/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8ce535e930a6cc0d9ab15680",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003637684043496847,
+    "prediction_heats": [
+      "6C02107",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8ce535e930a6cc0d9ab15680/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "46c7ec7cb5c48ea467c5ea93",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.005165319191291928,
+    "prediction_heats": [
+      "6C02107",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/46c7ec7cb5c48ea467c5ea93/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8894f0cce904613357c57abb",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.6276712438557297,
+    "prediction_heats": [
+      "6C02107",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8894f0cce904613357c57abb/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "d87fc75c740c75bd140b7e23",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003817077958956361,
+    "prediction_heats": [
+      "6C02060",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d87fc75c740c75bd140b7e23/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "201ebde7a03cd9af765d86c4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034927709493786097,
+    "prediction_heats": [
+      "6C02060",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/201ebde7a03cd9af765d86c4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "14bd6d20d07a36322e6f7cec",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003921103198081255,
+    "prediction_heats": [
+      "6C02060",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/14bd6d20d07a36322e6f7cec/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f82d46f0012781c39603e6e5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.5898187179118395,
+    "prediction_heats": [
+      "6C02060",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f82d46f0012781c39603e6e5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "57f1346f153ad511bba6efc2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036567591596394777,
+    "prediction_heats": [
+      "6C02060",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/57f1346f153ad511bba6efc2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f3cfc490e4a0562f94ea142f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003521544858813286,
+    "prediction_heats": [
+      "6C02060",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f3cfc490e4a0562f94ea142f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "079022723efcd5bb6f87e3e9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0037388920318335295,
+    "prediction_heats": [
+      "6C02060",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/079022723efcd5bb6f87e3e9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "651e2a1249332479a0c701e1",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.5324260930065066,
+    "prediction_heats": [
+      "6C02060",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/651e2a1249332479a0c701e1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "d6d43531935d0bd8bdfed777",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038334191776812077,
+    "prediction_heats": [
+      "6C02059",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d6d43531935d0bd8bdfed777/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "18643643f3387e721cd34769",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036997010465711355,
+    "prediction_heats": [
+      "6C02059",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/18643643f3387e721cd34769/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7cd1dddaeb00bb6480ba3969",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003911735024303198,
+    "prediction_heats": [
+      "6C02059",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7cd1dddaeb00bb6480ba3969/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "685c7eedaef1696c657c41b8",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.5398935270495713,
+    "prediction_heats": [
+      "6C02059",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/685c7eedaef1696c657c41b8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "43e7a46437206a6564bd160b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003760681953281164,
+    "prediction_heats": [
+      "6C02059",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/43e7a46437206a6564bd160b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "805e672da2095ba6a358c5aa",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003716834122315049,
+    "prediction_heats": [
+      "6C02059",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/805e672da2095ba6a358c5aa/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "429816c531aacc2fec96d732",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036438140086829662,
+    "prediction_heats": [
+      "6C02059",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/429816c531aacc2fec96d732/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "211a13e735ae05d44b416d16",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19223705912008882,
+    "prediction_heats": [
+      "6C02059",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/211a13e735ae05d44b416d16/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fa3e205e3d582c35357dd48b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003597276983782649,
+    "prediction_heats": [
+      "6C02059",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fa3e205e3d582c35357dd48b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0707b188c3f2b1d24e891759",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003665336174890399,
+    "prediction_heats": [
+      "6C02059",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0707b188c3f2b1d24e891759/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "89a61ef8cbb0a1e559227790",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036174249835312366,
+    "prediction_heats": [
+      "6C02059",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/89a61ef8cbb0a1e559227790/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "745b9135ba327707a4de037d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1805857301224023,
+    "prediction_heats": [
+      "6C02059",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/745b9135ba327707a4de037d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "918b445e90e0337015bec3d8",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035264950711280107,
+    "prediction_heats": [
+      "6C02058",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/918b445e90e0337015bec3d8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0d489dd8b8c70d6ce39640f3",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034715409856289625,
+    "prediction_heats": [
+      "6C02058",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0d489dd8b8c70d6ce39640f3/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "46eb3880b9d4a4778ff0982a",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003627173136919737,
+    "prediction_heats": [
+      "6C02058",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/46eb3880b9d4a4778ff0982a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5fd94c3bc7b997669fb6df9e",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18050239491276443,
+    "prediction_heats": [
+      "6C02058",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5fd94c3bc7b997669fb6df9e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9ab9b483c76af6553cdaef98",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034937539603561163,
+    "prediction_heats": [
+      "6C02058",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9ab9b483c76af6553cdaef98/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "be6ccb7ef64d6b0ae62ad37a",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034506809897720814,
+    "prediction_heats": [
+      "6C02058",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/be6ccb7ef64d6b0ae62ad37a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "69554b320aa634f80892d837",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034306850284337997,
+    "prediction_heats": [
+      "6C02058",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/69554b320aa634f80892d837/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2cb24a671e718c16af8f7317",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19767752313055098,
+    "prediction_heats": [
+      "6C02058",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2cb24a671e718c16af8f7317/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "959a7890a97ae86c1245d51d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033383630216121674,
+    "prediction_heats": [
+      "6C02058",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/959a7890a97ae86c1245d51d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b5b6c9b258407a5f9962f61b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034010279923677444,
+    "prediction_heats": [
+      "6C02058",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b5b6c9b258407a5f9962f61b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "26a3459e9f9a1bb9ee168ada",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033277340698987246,
+    "prediction_heats": [
+      "6C02058",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/26a3459e9f9a1bb9ee168ada/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "abfc2b50072d8177d38c672f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18233121512457728,
+    "prediction_heats": [
+      "6C02058",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/abfc2b50072d8177d38c672f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "53b0e08896db6f4761bf3c52",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033824851270765066,
+    "prediction_heats": [
+      "6C02058",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/53b0e08896db6f4761bf3c52/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9dc5b103e832afea62fd069f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003692528000101447,
+    "prediction_heats": [
+      "6C02058",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9dc5b103e832afea62fd069f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8127340e6affb3d50821e97c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003579945070669055,
+    "prediction_heats": [
+      "6C02058",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8127340e6affb3d50821e97c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ec5e79987b9bf6963a3690c5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1974982179235667,
+    "prediction_heats": [
+      "6C02058",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ec5e79987b9bf6963a3690c5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "e2ad5b8f14cf39ce2b9b970c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00291146500967443,
+    "prediction_heats": [
+      "6C02057",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e2ad5b8f14cf39ce2b9b970c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9c5f691435061fa417ce5a2d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0031340341083705425,
+    "prediction_heats": [
+      "6C02057",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9c5f691435061fa417ce5a2d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b2f1259922abca8a414d0069",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002890064148232341,
+    "prediction_heats": [
+      "6C02057",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b2f1259922abca8a414d0069/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ca208e9d1d67944487a3a3db",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18042490002699196,
+    "prediction_heats": [
+      "6C02057",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca208e9d1d67944487a3a3db/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "96f67218d353b57bdae634f5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003049932885915041,
+    "prediction_heats": [
+      "6C02057",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/96f67218d353b57bdae634f5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fd0916badb7aef6ad968130f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0029019180219620466,
+    "prediction_heats": [
+      "6C02057",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fd0916badb7aef6ad968130f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "950779a2fe48dc7e663514aa",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0028839330188930035,
+    "prediction_heats": [
+      "6C02057",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/950779a2fe48dc7e663514aa/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9a7f15d6d62e4c2d5ffc1db7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1806965791620314,
+    "prediction_heats": [
+      "6C02057",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9a7f15d6d62e4c2d5ffc1db7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "31da4981c4856cfd277501cf",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003020679112523794,
+    "prediction_heats": [
+      "6C02057",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/31da4981c4856cfd277501cf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8440b2fb0458cf3bdece4ea5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0028640059754252434,
+    "prediction_heats": [
+      "6C02057",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8440b2fb0458cf3bdece4ea5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "28d526f3f6e77e61a27391a2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002918328158557415,
+    "prediction_heats": [
+      "6C02057",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/28d526f3f6e77e61a27391a2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c86fb09001de44a011dab6c4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1888021370396018,
+    "prediction_heats": [
+      "6C02057",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c86fb09001de44a011dab6c4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9ea910a83ff7c15739e4c06f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00308812502771616,
+    "prediction_heats": [
+      "6C02057",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9ea910a83ff7c15739e4c06f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "889929801f732116e7dd9fe9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003230807837098837,
+    "prediction_heats": [
+      "6C02057",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/889929801f732116e7dd9fe9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f5a5865f21ca29b5fe6dcb00",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00304175796918571,
+    "prediction_heats": [
+      "6C02057",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f5a5865f21ca29b5fe6dcb00/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0c5562ae95f9517f2dbec190",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.22961981710977852,
+    "prediction_heats": [
+      "6C02057",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0c5562ae95f9517f2dbec190/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "3313365b43236ff16e721e87",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0028743150178343058,
+    "prediction_heats": [
+      "6C02057",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3313365b43236ff16e721e87/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a5b344355e051a568ea9c4e7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033569650258868933,
+    "prediction_heats": [
+      "6C02057",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a5b344355e051a568ea9c4e7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4a81c3dff8cf2fafd29bce17",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0027860701084136963,
+    "prediction_heats": [
+      "6C02057",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4a81c3dff8cf2fafd29bce17/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bfc3dcb5f3114e5a010a25cf",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18951762397773564,
+    "prediction_heats": [
+      "6C02057",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bfc3dcb5f3114e5a010a25cf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6214b0af096ef3f39fdb4a57",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036575989797711372,
+    "prediction_heats": [
+      "6B03271",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6214b0af096ef3f39fdb4a57/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "cd7f0f58430a7c2d65733084",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038265499752014875,
+    "prediction_heats": [
+      "6B03271",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cd7f0f58430a7c2d65733084/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "96a39d2a19553655b381a36c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035380960907787085,
+    "prediction_heats": [
+      "6B03271",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/96a39d2a19553655b381a36c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "50fc427567337bd4c33ee1e1",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1806063400581479,
+    "prediction_heats": [
+      "6B03271",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/50fc427567337bd4c33ee1e1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2060d00faa9aea60558e4707",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036403778940439224,
+    "prediction_heats": [
+      "6B03271",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2060d00faa9aea60558e4707/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2dc6d8b759679a9649ccf26b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038406269159168005,
+    "prediction_heats": [
+      "6B03271",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2dc6d8b759679a9649ccf26b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "90ade70751bc85fa83957006",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036010239273309708,
+    "prediction_heats": [
+      "6B03271",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/90ade70751bc85fa83957006/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "dcc2787225827196505e2f32",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18509224895387888,
+    "prediction_heats": [
+      "6B03271",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/dcc2787225827196505e2f32/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "02708feb03dc2bbdca1bfbc5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034865201450884342,
+    "prediction_heats": [
+      "6B03271",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/02708feb03dc2bbdca1bfbc5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "61d6f7609d345497ce6e9da7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035800449550151825,
+    "prediction_heats": [
+      "6B03271",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/61d6f7609d345497ce6e9da7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "563425e54ddac3e532ec1b6c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034603518433868885,
+    "prediction_heats": [
+      "6B03271",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/563425e54ddac3e532ec1b6c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "80bedc5543f10391663d42ce",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18445270298980176,
+    "prediction_heats": [
+      "6B03271",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/80bedc5543f10391663d42ce/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fbe444bc7afb452a7f1ea44a",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003815154079347849,
+    "prediction_heats": [
+      "6B03271",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fbe444bc7afb452a7f1ea44a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2a72931f53587a4227385a2e",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038398539181798697,
+    "prediction_heats": [
+      "6B03271",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2a72931f53587a4227385a2e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6f8544f55907460400107ee9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036667869426310062,
+    "prediction_heats": [
+      "6B03271",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6f8544f55907460400107ee9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2d0803270e8aa51b7427c5e5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1912146380636841,
+    "prediction_heats": [
+      "6B03271",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2d0803270e8aa51b7427c5e5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bcc59125b42f8531b50550ed",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003471381962299347,
+    "prediction_heats": [
+      "6B03271",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bcc59125b42f8531b50550ed/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "241ecbb5e8c6c20b5b0768d2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00341008510440588,
+    "prediction_heats": [
+      "6B03271",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/241ecbb5e8c6c20b5b0768d2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b7becb3c457a4a06e9bb1ae6",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033733081072568893,
+    "prediction_heats": [
+      "6B03271",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b7becb3c457a4a06e9bb1ae6/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0878acf160b9e73e17800411",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.22207357501611114,
+    "prediction_heats": [
+      "6B03271",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0878acf160b9e73e17800411/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8a26c8ab9fdbfd1bb4a94197",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0031078020110726357,
+    "prediction_heats": [
+      "6B03271",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8a26c8ab9fdbfd1bb4a94197/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bf1288180739a8c1b428680b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002906686859205365,
+    "prediction_heats": [
+      "6B03271",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bf1288180739a8c1b428680b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "596fee5360f64bc24f55744e",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0029189889319241047,
+    "prediction_heats": [
+      "6B03271",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/596fee5360f64bc24f55744e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "668fcd0e9c202069ae3137fe",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.184451290871948,
+    "prediction_heats": [
+      "6B03271",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/668fcd0e9c202069ae3137fe/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2b14696029de58ea2d087863",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0042738220654428005,
+    "prediction_heats": [
+      "6B03270",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2b14696029de58ea2d087863/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "45751fe03ae947b9941d27ef",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035366739612072706,
+    "prediction_heats": [
+      "6B03270",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/45751fe03ae947b9941d27ef/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b8f78b1200115caca9ce3569",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003615099936723709,
+    "prediction_heats": [
+      "6B03270",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b8f78b1200115caca9ce3569/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "07ae93707d8c346bc9298f88",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1816337809432298,
+    "prediction_heats": [
+      "6B03270",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/07ae93707d8c346bc9298f88/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c651df32b0b242133238bfba",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038524640258401632,
+    "prediction_heats": [
+      "6B03270",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c651df32b0b242133238bfba/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "951e4b475af744247001d1d2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035828601103276014,
+    "prediction_heats": [
+      "6B03270",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/951e4b475af744247001d1d2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "e98cbaff5fee97f3718468b5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035438870545476675,
+    "prediction_heats": [
+      "6B03270",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e98cbaff5fee97f3718468b5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "adae31e50655fd16b380cb4a",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18574626184999943,
+    "prediction_heats": [
+      "6B03270",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/adae31e50655fd16b380cb4a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0dc8363ec5271bee67aa9217",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003499243874102831,
+    "prediction_heats": [
+      "6B03270",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0dc8363ec5271bee67aa9217/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7c9fc0616c8e450f535e7aa4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033749390859156847,
+    "prediction_heats": [
+      "6B03270",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7c9fc0616c8e450f535e7aa4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bc5f3e57aa6722dddc32b846",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003374821040779352,
+    "prediction_heats": [
+      "6B03270",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bc5f3e57aa6722dddc32b846/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "83767a69ab5d8c44d1377abf",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19539742008782923,
+    "prediction_heats": [
+      "6B03270",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/83767a69ab5d8c44d1377abf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "41f59635bf43d15a655348a7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036521400325000286,
+    "prediction_heats": [
+      "6B03270",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/41f59635bf43d15a655348a7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f2f37b5533169f5177382d67",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038187450263649225,
+    "prediction_heats": [
+      "6B03270",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f2f37b5533169f5177382d67/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a8e45b658b06c221fe324a90",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0037699700333178043,
+    "prediction_heats": [
+      "6B03270",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a8e45b658b06c221fe324a90/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "da25a95ea9b6442c67ec82de",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18042485089972615,
+    "prediction_heats": [
+      "6B03270",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/da25a95ea9b6442c67ec82de/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ce8951448c318128be0ce341",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033974931575357914,
+    "prediction_heats": [
+      "6B03270",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ce8951448c318128be0ce341/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0a3a57b9de4e83934512e822",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036514298990368843,
+    "prediction_heats": [
+      "6B03270",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0a3a57b9de4e83934512e822/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c969389e59a8aa6c949d24c7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003405669005587697,
+    "prediction_heats": [
+      "6B03270",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c969389e59a8aa6c949d24c7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "d056021182a6f58612e597bf",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18445964599959552,
+    "prediction_heats": [
+      "6B03270",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d056021182a6f58612e597bf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "322ea0b827eaad39fe03fc6d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0029926758725196123,
+    "prediction_heats": [
+      "6B03270",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/322ea0b827eaad39fe03fc6d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b7bd0628c9449222851ec4e1",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0029908150900155306,
+    "prediction_heats": [
+      "6B03270",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b7bd0628c9449222851ec4e1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6a92172122aa334a48eb16c0",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002870467957109213,
+    "prediction_heats": [
+      "6B03270",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6a92172122aa334a48eb16c0/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7442b379f3777779353879d1",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1839824030175805,
+    "prediction_heats": [
+      "6B03270",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7442b379f3777779353879d1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "cf18b072e6fe55783df3f514",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036318718921393156,
+    "prediction_heats": [
+      "6B03270",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cf18b072e6fe55783df3f514/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bb132ee191782dd7d20bce9d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034841049928218126,
+    "prediction_heats": [
+      "6B03270",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bb132ee191782dd7d20bce9d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0b7c2493f16e70cf386f8737",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035532349720597267,
+    "prediction_heats": [
+      "6B03270",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0b7c2493f16e70cf386f8737/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8afe892b6ac14dc064346116",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1830702479928732,
+    "prediction_heats": [
+      "6B03270",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8afe892b6ac14dc064346116/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "31b568f648db21b59b2369d0",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034966690000146627,
+    "prediction_heats": [
+      "6B03206",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/31b568f648db21b59b2369d0/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9beebc9250b96fb319310d9a",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034263459965586662,
+    "prediction_heats": [
+      "6B03206",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9beebc9250b96fb319310d9a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ce132743178b816292b7f0aa",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034784649033099413,
+    "prediction_heats": [
+      "6B03206",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ce132743178b816292b7f0aa/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5975daef9200eab6e210934f",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.20712833805009723,
+    "prediction_heats": [
+      "6B03206",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5975daef9200eab6e210934f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "484f9e45f1f27181b862541a",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034374480601400137,
+    "prediction_heats": [
+      "6B03206",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/484f9e45f1f27181b862541a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "763015d6c4718071bb7cbd06",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003751007840037346,
+    "prediction_heats": [
+      "6B03206",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/763015d6c4718071bb7cbd06/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8e92e09fd77f9d6a06d231af",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034382289741188288,
+    "prediction_heats": [
+      "6B03206",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8e92e09fd77f9d6a06d231af/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "280d8542fa85ad7ae27b0e60",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18926250794902444,
+    "prediction_heats": [
+      "6B03206",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/280d8542fa85ad7ae27b0e60/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f60055749d32a5f172ea04f2",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034430180676281452,
+    "prediction_heats": [
+      "6B03206",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f60055749d32a5f172ea04f2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "636321ef25bc2871c49eab86",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0032780261244624853,
+    "prediction_heats": [
+      "6B03206",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/636321ef25bc2871c49eab86/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "032843330cce85904d09e7d8",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0033124350011348724,
+    "prediction_heats": [
+      "6B03206",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/032843330cce85904d09e7d8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ad2d5ad14f34527d40ae947c",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18641516380012035,
+    "prediction_heats": [
+      "6B03206",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ad2d5ad14f34527d40ae947c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "eae295eadfa3df8928c003d6",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003676554886624217,
+    "prediction_heats": [
+      "6B03206",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/eae295eadfa3df8928c003d6/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "25c4ea2d72b11cc1ba24874e",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036730109713971615,
+    "prediction_heats": [
+      "6B03206",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/25c4ea2d72b11cc1ba24874e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7cb6127c48f495b6dad1ce29",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035493068862706423,
+    "prediction_heats": [
+      "6B03206",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7cb6127c48f495b6dad1ce29/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fea63368a66b1eb2a76c6338",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18735311808995903,
+    "prediction_heats": [
+      "6B03206",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fea63368a66b1eb2a76c6338/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ab59ffde57bf78949183fc30",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034474870190024376,
+    "prediction_heats": [
+      "6B03206",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ab59ffde57bf78949183fc30/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "80b8a365dc77d6163349b89d",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003255033167079091,
+    "prediction_heats": [
+      "6B03206",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/80b8a365dc77d6163349b89d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7c7efefcd3fe491e57c4addf",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00340565899387002,
+    "prediction_heats": [
+      "6B03206",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7c7efefcd3fe491e57c4addf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7e63c37ddbfc2922c2c956ff",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1838812860660255,
+    "prediction_heats": [
+      "6B03206",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7e63c37ddbfc2922c2c956ff/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8509b755314b4e9cd4726257",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0030249771662056446,
+    "prediction_heats": [
+      "6B03206",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8509b755314b4e9cd4726257/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b3d95509a9e7998b263f5a59",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002778225112706423,
+    "prediction_heats": [
+      "6B03206",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b3d95509a9e7998b263f5a59/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bd346b0a042ca91d14a8ecc9",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0029571198392659426,
+    "prediction_heats": [
+      "6B03206",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bd346b0a042ca91d14a8ecc9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "89e26a766bc5226db75b8ad5",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19292683084495366,
+    "prediction_heats": [
+      "6B03206",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/89e26a766bc5226db75b8ad5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6f8a6ac32bbd794e3c726bf9",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035055361222475767,
+    "prediction_heats": [
+      "6B03206",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6f8a6ac32bbd794e3c726bf9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4802373e8f1e164b93c648f8",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003600304014980793,
+    "prediction_heats": [
+      "6B03206",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4802373e8f1e164b93c648f8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "21bbd8e268a60d044c730411",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003460422158241272,
+    "prediction_heats": [
+      "6B03206",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/21bbd8e268a60d044c730411/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6bdaa27f6284265c8f4d404d",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.2419058638624847,
+    "prediction_heats": [
+      "6B03206",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6bdaa27f6284265c8f4d404d/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7a08c792da3a15cb69fd683c",
+    "train": [
+      "6B03205",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003436055965721607,
+    "prediction_heats": [
+      "6B03206",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7a08c792da3a15cb69fd683c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "bed477531cecfe88f133031c",
+    "train": [
+      "6B03205",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003618597984313965,
+    "prediction_heats": [
+      "6B03206",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bed477531cecfe88f133031c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "19b68c8391695f581f6ec0a4",
+    "train": [
+      "6B03205",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003443820169195533,
+    "prediction_heats": [
+      "6B03206",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/19b68c8391695f581f6ec0a4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "1a6985bbebea184edeede0ad",
+    "train": [
+      "6B03205",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1822821251116693,
+    "prediction_heats": [
+      "6B03206",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1a6985bbebea184edeede0ad/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a6c0daf3a6baf7bf8eb38fdf",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0037129130214452744,
+    "prediction_heats": [
+      "6B03205",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a6c0daf3a6baf7bf8eb38fdf/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "87bf995b56baf4b69d8b19ac",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003908494021743536,
+    "prediction_heats": [
+      "6B03205",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/87bf995b56baf4b69d8b19ac/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "281a16c8f74eda72855bf20a",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003622483927756548,
+    "prediction_heats": [
+      "6B03205",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/281a16c8f74eda72855bf20a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c6878f2141081793ea77531e",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18179884203709662,
+    "prediction_heats": [
+      "6B03205",
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c6878f2141081793ea77531e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2ac52b439d4c05f557441c55",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003598499810323119,
+    "prediction_heats": [
+      "6B03205",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2ac52b439d4c05f557441c55/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "df6a2fec54fef66af55e3833",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003807944944128394,
+    "prediction_heats": [
+      "6B03205",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/df6a2fec54fef66af55e3833/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7328a28ba314cfa089a49b5e",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003586987964808941,
+    "prediction_heats": [
+      "6B03205",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7328a28ba314cfa089a49b5e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "96f74938da60588fade43506",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.2000691369175911,
+    "prediction_heats": [
+      "6B03205",
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/96f74938da60588fade43506/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b4f3b7ce2ef7e6e9bdc46ee6",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035896431654691696,
+    "prediction_heats": [
+      "6B03205",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b4f3b7ce2ef7e6e9bdc46ee6/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9f933754e45ae837ac6f5098",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036196899600327015,
+    "prediction_heats": [
+      "6B03205",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9f933754e45ae837ac6f5098/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a5e0c1bd66b5c11e23b60e00",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003797000041231513,
+    "prediction_heats": [
+      "6B03205",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a5e0c1bd66b5c11e23b60e00/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b420bd7d3177b97846f2e24a",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1848687930032611,
+    "prediction_heats": [
+      "6B03205",
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b420bd7d3177b97846f2e24a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4424cde4d35d071cb326e59e",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003574694972485304,
+    "prediction_heats": [
+      "6B03205",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4424cde4d35d071cb326e59e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "99d4147e137c9799b3ae309a",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003755505895242095,
+    "prediction_heats": [
+      "6B03205",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/99d4147e137c9799b3ae309a/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c10b86b2cfc1f1a4b731906c",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036858830135315657,
+    "prediction_heats": [
+      "6B03205",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c10b86b2cfc1f1a4b731906c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "6268585afeaadd4b6ffb8886",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18171311100013554,
+    "prediction_heats": [
+      "6B03205",
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6268585afeaadd4b6ffb8886/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ef75e724c2fc43b6d854420b",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034725340083241463,
+    "prediction_heats": [
+      "6B03205",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ef75e724c2fc43b6d854420b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ccddcae00130f71fe79d2c03",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003584102028980851,
+    "prediction_heats": [
+      "6B03205",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ccddcae00130f71fe79d2c03/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "3641707f9e71736640d3a6aa",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003568102139979601,
+    "prediction_heats": [
+      "6B03205",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3641707f9e71736640d3a6aa/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0171f3dd3af020a8d5336d7b",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18211610498838127,
+    "prediction_heats": [
+      "6B03205",
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0171f3dd3af020a8d5336d7b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5d5f39c31ab596613cd914b3",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003000801894813776,
+    "prediction_heats": [
+      "6B03205",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5d5f39c31ab596613cd914b3/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "78abdbdce1ba152f15df6ec7",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0030864658765494823,
+    "prediction_heats": [
+      "6B03205",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/78abdbdce1ba152f15df6ec7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5d893dbe02e57a103388f4de",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002953814109787345,
+    "prediction_heats": [
+      "6B03205",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5d893dbe02e57a103388f4de/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "8790da9384ee8e79fcca4261",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18563526589423418,
+    "prediction_heats": [
+      "6B03205",
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8790da9384ee8e79fcca4261/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5bff014b7dd8d8e6c72b5918",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00368103408254683,
+    "prediction_heats": [
+      "6B03205",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5bff014b7dd8d8e6c72b5918/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "95c827bc1d9874fcf112161f",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003863980993628502,
+    "prediction_heats": [
+      "6B03205",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/95c827bc1d9874fcf112161f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4d3d536b4e9b44bf73c0104b",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0036901298444718122,
+    "prediction_heats": [
+      "6B03205",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4d3d536b4e9b44bf73c0104b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "791091c95d5b09e89827fb7f",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19470100896432996,
+    "prediction_heats": [
+      "6B03205",
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/791091c95d5b09e89827fb7f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fe687e29fbdf5e6421013b6b",
+    "train": [
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0034161978401243687,
+    "prediction_heats": [
+      "6B03205",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fe687e29fbdf5e6421013b6b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a886d21b8173b912ef072252",
+    "train": [
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0038059609942138195,
+    "prediction_heats": [
+      "6B03205",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a886d21b8173b912ef072252/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "131de3bb3eba9f16f74ca9a2",
+    "train": [
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003556499956175685,
+    "prediction_heats": [
+      "6B03205",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/131de3bb3eba9f16f74ca9a2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "5889b6b4f0fd0df0b820dae6",
+    "train": [
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1813371079042554,
+    "prediction_heats": [
+      "6B03205",
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5889b6b4f0fd0df0b820dae6/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "78c49575893e601225890db8",
+    "train": [
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003482682164758444,
+    "prediction_heats": [
+      "6B03205",
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/78c49575893e601225890db8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a6d4e7e4b0c9e74593ebf222",
+    "train": [
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0035426749382168055,
+    "prediction_heats": [
+      "6B03205",
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a6d4e7e4b0c9e74593ebf222/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "37adf2e37e2da02a0f040f55",
+    "train": [
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.003447436960414052,
+    "prediction_heats": [
+      "6B03205",
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/37adf2e37e2da02a0f040f55/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "2d96ae5e2d49d6a3ecf95782",
+    "train": [
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.1822003519628197,
+    "prediction_heats": [
+      "6B03205",
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2d96ae5e2d49d6a3ecf95782/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b4f508d71d637d9d1d2d0ae4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002657869830727577,
+    "prediction_heats": [
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b4f508d71d637d9d1d2d0ae4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a858d09d5d63ea06730549d1",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0026362270582467318,
+    "prediction_heats": [
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a858d09d5d63ea06730549d1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "eb4dc4836224f0f2d8b9b106",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002498471876606345,
+    "prediction_heats": [
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/eb4dc4836224f0f2d8b9b106/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4d77e6f4fd7b3990986dd58e",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19377175089903176,
+    "prediction_heats": [
+      "6C02108"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4d77e6f4fd7b3990986dd58e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "97fad45a29e54ff66c91ad0c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0026805519592016935,
+    "prediction_heats": [
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/97fad45a29e54ff66c91ad0c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "19a458b484a9b0b485af8650",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0025487621314823627,
+    "prediction_heats": [
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/19a458b484a9b0b485af8650/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7c6ac9300636060bb90eb167",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0024915190879255533,
+    "prediction_heats": [
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7c6ac9300636060bb90eb167/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9c77703b75f218b0c2b85785",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18383621098473668,
+    "prediction_heats": [
+      "6C02107"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9c77703b75f218b0c2b85785/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9d3c32ccb5700695a47bc644",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0023136960808187723,
+    "prediction_heats": [
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9d3c32ccb5700695a47bc644/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c0e8a104e834a4c72169d090",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002384672872722149,
+    "prediction_heats": [
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c0e8a104e834a4c72169d090/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "96455fe19f8af39a09cd7a1c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0024034851230680943,
+    "prediction_heats": [
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/96455fe19f8af39a09cd7a1c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "eee4816cd09aa992f9a2a993",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.24477575183846056,
+    "prediction_heats": [
+      "6C02060"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/eee4816cd09aa992f9a2a993/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fd3d16f3693c9ea67e7d8538",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002779318019747734,
+    "prediction_heats": [
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fd3d16f3693c9ea67e7d8538/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "f09f764cccd55929d0d25422",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0027635269798338413,
+    "prediction_heats": [
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f09f764cccd55929d0d25422/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "ecb136b238c001b0eda650f2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002570797223597765,
+    "prediction_heats": [
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ecb136b238c001b0eda650f2/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "3959aac816a05396be7630a9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.17940279096364975,
+    "prediction_heats": [
+      "6C02059"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3959aac816a05396be7630a9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "fe1293b3e5f4de39ccfa19a5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002558033913373947,
+    "prediction_heats": [
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fe1293b3e5f4de39ccfa19a5/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "036aca0ca80c6e06c0685134",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0024404791183769703,
+    "prediction_heats": [
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/036aca0ca80c6e06c0685134/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "db48b506934041b87a0a236f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0023268109653145075,
+    "prediction_heats": [
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/db48b506934041b87a0a236f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "47839d28a239be672b61c7d0",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18403152702376246,
+    "prediction_heats": [
+      "6C02058"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/47839d28a239be672b61c7d0/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "befa0d29760482bf8694ba6c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002140393014997244,
+    "prediction_heats": [
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/befa0d29760482bf8694ba6c/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9fa001acca54d96b596167b7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002120034070685506,
+    "prediction_heats": [
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9fa001acca54d96b596167b7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "1b11c5426696fc33c8f6fd30",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.001827416941523552,
+    "prediction_heats": [
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1b11c5426696fc33c8f6fd30/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "c05fe3e2182b511fdd9988a4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18088476289995015,
+    "prediction_heats": [
+      "6C02057"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c05fe3e2182b511fdd9988a4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "1920c075538d2f2432eb65a6",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.00266213808208704,
+    "prediction_heats": [
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1920c075538d2f2432eb65a6/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7724f01362e4b217f3ddbdc8",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002798793138936162,
+    "prediction_heats": [
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7724f01362e4b217f3ddbdc8/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "20aad41c5ae9ead27fb59a3f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0027246149256825447,
+    "prediction_heats": [
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/20aad41c5ae9ead27fb59a3f/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "d31854e8cc793dd716309636",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.19190330803394318,
+    "prediction_heats": [
+      "6B03271"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d31854e8cc793dd716309636/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "3ca166042e2d5a40dfbe40da",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0023628089111298323,
+    "prediction_heats": [
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3ca166042e2d5a40dfbe40da/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "cd509eb030b7034211123157",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0026834760792553425,
+    "prediction_heats": [
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cd509eb030b7034211123157/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "0fbbbd06304ad97b3667a3d4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0024301849771291018,
+    "prediction_heats": [
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0fbbbd06304ad97b3667a3d4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "428c5cc40c8fae622663f6e9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18235892988741398,
+    "prediction_heats": [
+      "6B03270"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/428c5cc40c8fae622663f6e9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "08fa30964f7b829fc439b1fa",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002459579147398472,
+    "prediction_heats": [
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/08fa30964f7b829fc439b1fa/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "297f52d942e41e23d8d537bd",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002519928151741624,
+    "prediction_heats": [
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/297f52d942e41e23d8d537bd/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "75959f9a1713df5261de49b1",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002321060048416257,
+    "prediction_heats": [
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/75959f9a1713df5261de49b1/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "81eb73ee2b386bc91ea2e81e",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18231108994223177,
+    "prediction_heats": [
+      "6B03206"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/81eb73ee2b386bc91ea2e81e/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "b2151482eee8ed78baa0209b",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0025535551831126213,
+    "prediction_heats": [
+      "6B03205"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b2151482eee8ed78baa0209b/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "7ffefbd45ec39637224ca806",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 0.1
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.002935871947556734,
+    "prediction_heats": [
+      "6B03205"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7ffefbd45ec39637224ca806/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "9920ee7c5b31ce10eca7cdd7",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time_oxygen",
+      "alpha": 10.0
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0024968490470200777,
+    "prediction_heats": [
+      "6B03205"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9920ee7c5b31ce10eca7cdd7/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "58df2c24b4cfa5c43b5d9ab1",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "time_oxygen"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.18041068594902754,
+    "prediction_heats": [
+      "6B03205"
+    ],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/58df2c24b4cfa5c43b5d9ab1/model.joblib"
+  }
+]

@@ -1,0 +1,17 @@
+{
+ "scenarios":["spectral","fusion"],"horizons_s":[0,15,30],"support":"11799 common source times",
+ "families":"three finite expert-compatible CPU families per scenario: Ridge, ExtraTrees, LightGBM; single-heat experts favor compact features; no test pretraining",
+ "nested":"outer train9/test1, inner train8/validation1; global family selection inside each inner train8 uses its own train7 LOHO, so inner validation labels never set families/weights/groups",
+ "expert_selection":"within actual training context, choose expert family per gas/lead using mean off-diagonal single-heat transfer NRMSE; global family independently selected by context-internal LOHO",
+ "mandatory":["global","equal","reliability","group_hard","group_soft","distance","hybrid","global_local"],
+ "temperature_candidates":[0.3,1.0,3.0],"group_counts":[2,3],"min_group_heats":2,"local_alpha_candidates":[0,0.25,0.5,1.0],
+ "routing":"pure scenario uses spectral shape/brightness only; fusion scenario adds current causal process variables; train-heat equal scaling; three training-trajectory anchor means per heat; query uses only current observed features",
+ "groups":"KMeans on training-heat state mean/std; merge groups smaller than2 into nearest other group; if impossible fallback whole group; group models refit on member heats",
+ "reliability":"expert RMSE on other training heats, normalized by actual training-context target scales; exp(-error/T), nonnegative unit-sum per gas/lead",
+ "ood":"99% training cross-heat nearest-anchor distance threshold; outside threshold local blend alpha becomes0; distances are not confidence probabilities",
+ "smoothing":"one additional causal EMA .2 hybrid at T1; routing begins at common-support warmup59",
+ "heterogeneous":"three-algorithm constrained simplex stacking uses only whole-heat OOF global predictions; equal-expert dual-dimension stacking uses OOF expert means excluding each target heat; activated per output only if training OOF relative RMSE gain over best fixed algorithm exceeds1%; otherwise returns global. Optional extensions never replace required heat-wise ensembles.",
+ "selection":"per gas/lead choose minimum mean inner NRMSE, stable declared order; retain all fixed strategy outputs; separately compare Phase3 best-global controls",
+ "transfer_matrix":"fixed-family train-one/test-other10x10, diagonal N/A; complete diagnostic matrix never used to tune formal held-out column weights",
+ "not_new_data":"same previously explored ten heats; descriptive heat-bootstrap intervals only"
+}

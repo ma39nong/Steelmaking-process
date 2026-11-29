@@ -1,0 +1,37 @@
+{
+  "center_scaled": [
+    0.5403750000000003,
+    0.44291343012953766
+  ],
+  "scale_scaled": [
+    0.300619592620961,
+    0.2560349434038957
+  ],
+  "examples": [
+    {
+      "domain": "6B",
+      "heat": "6B03206",
+      "frame": 668,
+      "time_s": 334.0,
+      "oxygen_m3": 1496.16,
+      "brightness": 5379.4321227575765,
+      "first_nm": 340.535,
+      "last_nm": 1027.963,
+      "state_distance": 0.0065731512113753636,
+      "selection": "one same-frame example per domain nearest heat-equal pooled time/oxygen center; no gas labels"
+    },
+    {
+      "domain": "6C",
+      "heat": "6C02108",
+      "frame": 648,
+      "time_s": 324.0,
+      "oxygen_m3": 1552.73,
+      "brightness": 10333.648604334758,
+      "first_nm": 339.39,
+      "last_nm": 1023.303,
+      "state_distance": 9.545829602507216e-06,
+      "selection": "one same-frame example per domain nearest heat-equal pooled time/oxygen center; no gas labels"
+    }
+  ],
+  "role": "descriptive input illustration; not feature or model selection"
+}

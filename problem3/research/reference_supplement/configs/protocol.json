@@ -1,0 +1,52 @@
+{
+  "base_commit": "0aa440b883ee87a67dfd907769c2a03d106bdab8",
+  "scope": "independent supplement; frozen Final and paper; no model-family search",
+  "cache": "problem3/research/cache/reference_supplement",
+  "historical_gas_gate": "User supplement authorizes retrospective sampling-clock diagnosis when arrival timestamps are absent; real-time availability remains unverified",
+  "H_models": [
+    "H0: raw gas history",
+    "H1: raw gas history + hist5",
+    "H2: raw gas history + pTO",
+    "H3: raw gas history + pTO + hist5"
+  ],
+  "H_status": "retrospective sampling-clock diagnostic authorized; no real-time availability claim",
+  "H_horizons_s": [
+    0,
+    15,
+    30
+  ],
+  "H_ridge_alpha": [
+    0.001,
+    0.1,
+    10.0
+  ],
+  "H_validation": "outer ten whole heats; inner nine whole heats; training-only heat-equal standardization and scale; identical support",
+  "H_inference": "2000 whole-heat paired bootstrap and all ten heat-deletion sensitivities; raw past gas strictly earlier than cutoff; same target is excluded",
+  "vip": {
+    "source": "Phase2/results/pls_contributions.npz F3_single; original fold A dimension and B zero-lead penalty",
+    "reconstruction": "existing projection only; reconstruct training-only score moments and response explained variance; no fit or dimension search",
+    "weights": "SIMPLS original-standardized-X score projection R, normalized columnwise; do not substitute NIPALS deflated-X weights",
+    "SSY": "(T^T W y_centered)^2 / diag(T^T W T), W heat-equal; scores must be orthogonal",
+    "stability_reference": "VIP>1 in at least8/10 overlapping training folds, median>1, contiguous >=5 grid channels; descriptive, not significance",
+    "gas_comparison": "full curves, median/IQR, overlap, rank correlation and agreement with P206 absolute coefficients; no feature selection or physical line assignment"
+  },
+  "temporal_figure": "read actual configs, saved identities and cached source indices; no label shift or paper changes",
+  "optional": "feasibility review only unless distinct interpretive value and availability/stationarity support are established",
+  "stop": "seven deliverables, independent checks, commit and push research branch only",
+  "H_gas_history_lags_frames": [
+    1,
+    2,
+    4,
+    10,
+    20
+  ],
+  "H_gas_history_lags_s": [
+    0.5,
+    1,
+    2,
+    5,
+    10
+  ],
+  "H_gas_history_definition": "same-gas raw observations at fixed past lags; all must arrive strictly before cutoff; no gas-lag search",
+  "H_scope_amendment": "After availability review, before any H fit; model/input/lag/regularization candidates unchanged"
+}

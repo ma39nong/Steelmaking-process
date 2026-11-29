@@ -1,0 +1,142 @@
+[
+  {
+    "outer": "6B03205",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.612409389918584,
+    "best_inner_score": 0.612409389918584
+  },
+  {
+    "outer": "6B03205",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.37806594926681,
+    "best_inner_score": 0.37806594926681
+  },
+  {
+    "outer": "6B03206",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.6359411778031765,
+    "best_inner_score": 0.6359411778031765
+  },
+  {
+    "outer": "6B03206",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4110714258727625,
+    "best_inner_score": 0.4110714258727625
+  },
+  {
+    "outer": "6B03270",
+    "candidate": "GRU20",
+    "input_scope": "pure",
+    "inner_score": 0.6420148375075506,
+    "best_inner_score": 0.6420148375075506
+  },
+  {
+    "outer": "6B03270",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4441937976247867,
+    "best_inner_score": 0.4441937976247867
+  },
+  {
+    "outer": "6B03271",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.6680966776189237,
+    "best_inner_score": 0.6680966776189237
+  },
+  {
+    "outer": "6B03271",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.437491680236279,
+    "best_inner_score": 0.437491680236279
+  },
+  {
+    "outer": "6C02057",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.6449346098806039,
+    "best_inner_score": 0.6449346098806039
+  },
+  {
+    "outer": "6C02057",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4005945505384145,
+    "best_inner_score": 0.4005945505384145
+  },
+  {
+    "outer": "6C02058",
+    "candidate": "GRU20",
+    "input_scope": "pure",
+    "inner_score": 0.6447642852509722,
+    "best_inner_score": 0.6447642852509722
+  },
+  {
+    "outer": "6C02058",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4370317336878859,
+    "best_inner_score": 0.4370317336878859
+  },
+  {
+    "outer": "6C02059",
+    "candidate": "History_MLP",
+    "input_scope": "pure",
+    "inner_score": 0.6742348536214962,
+    "best_inner_score": 0.6742348536214962
+  },
+  {
+    "outer": "6C02059",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4264886313756281,
+    "best_inner_score": 0.4264886313756281
+  },
+  {
+    "outer": "6C02060",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.6631885704314661,
+    "best_inner_score": 0.6631885704314661
+  },
+  {
+    "outer": "6C02060",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4323998559813012,
+    "best_inner_score": 0.4323998559813012
+  },
+  {
+    "outer": "6C02107",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.6630031724101408,
+    "best_inner_score": 0.6630031724101408
+  },
+  {
+    "outer": "6C02107",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.4229532214949867,
+    "best_inner_score": 0.4229532214949867
+  },
+  {
+    "outer": "6C02108",
+    "candidate": "TCN20",
+    "input_scope": "pure",
+    "inner_score": 0.660819562182856,
+    "best_inner_score": 0.660819562182856
+  },
+  {
+    "outer": "6C02108",
+    "candidate": "Process_MLP",
+    "input_scope": "process_or_fusion",
+    "inner_score": 0.41928849947016256,
+    "best_inner_score": 0.41928849947016256
+  }
+]

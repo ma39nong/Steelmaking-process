@@ -1,0 +1,15 @@
+{
+  "reason": "E2 completeness audit found time+spectral joint missing; original report confused it with process+spectral. Fixed before viewing its new outer scores. Existing results remain frozen; no Phase2C or expanded search.",
+  "features": [
+    "time_joint_v1",
+    "time_hist5_v1"
+  ],
+  "alphas": [
+    0.001,
+    0.1,
+    10
+  ],
+  "source_sha256": "f02ce861d912eb6d0f252710d3d9a895ca59a4b4ff7221c9c05122e1bced2628",
+  "nested": "10 outer/9 inner, common11799, heat-equal train-only scaling",
+  "no_new_neural_candidates": true
+}

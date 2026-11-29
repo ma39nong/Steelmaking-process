@@ -1,0 +1,161 @@
+[
+  {
+    "table": 1,
+    "headers": [
+      "Policy",
+      "CO",
+      "CO₂"
+    ],
+    "rows": [
+      [
+        "Time trend",
+        "8.5542",
+        "3.8158"
+      ],
+      [
+        "Optical policy",
+        "11.1088",
+        "4.0019"
+      ],
+      [
+        "Process-only selected policy",
+        "6.7162",
+        "2.3241"
+      ],
+      [
+        "G: global best",
+        "6.5005",
+        "2.3004"
+      ],
+      [
+        "Global Fusion policy",
+        "6.3778",
+        "2.2247"
+      ],
+      [
+        "E: fusion-context selected",
+        "6.3478",
+        "2.2846"
+      ],
+      [
+        "Final training-selected policy",
+        "6.5995",
+        "2.3240"
+      ]
+    ],
+    "source": "final/tables/comparison_macro.csv"
+  },
+  {
+    "table": 3,
+    "headers": [
+      "Configuration",
+      "CO",
+      "CO₂"
+    ],
+    "rows": [
+      [
+        "Optical model without history",
+        "12.9164",
+        "4.3350"
+      ],
+      [
+        "Optical model with history",
+        "11.0436",
+        "4.0089"
+      ],
+      [
+        "Process LightGBM with differences",
+        "6.2150",
+        "2.1097"
+      ],
+      [
+        "Process LightGBM without differences",
+        "5.7717",
+        "1.9575"
+      ]
+    ],
+    "source": "final/tables/ablation_macro.csv"
+  },
+  {
+    "table": 4,
+    "headers": [
+      "Mapping or input",
+      "CO",
+      "CO₂"
+    ],
+    "rows": [
+      [
+        "A0 Global optical",
+        "13.3787",
+        "4.6053"
+      ],
+      [
+        "A1 KMeans grouped optical",
+        "15.1208",
+        "4.8076"
+      ],
+      [
+        "A2 Hard grid-domain optical",
+        "12.9580",
+        "4.9992"
+      ],
+      [
+        "A3 Partial-sharing optical",
+        "13.7423",
+        "4.6145"
+      ],
+      [
+        "Time and oxygen only",
+        "8.1442",
+        "3.5172"
+      ],
+      [
+        "Fixed hist5 plus time and oxygen",
+        "9.5202",
+        "3.3903"
+      ]
+    ],
+    "source": "phase7/results/A_macro_metrics.csv"
+  },
+  {
+    "table": 2,
+    "headers": [
+      "Input",
+      "Gas",
+      "Mean gain (%)",
+      "Descriptive 95% interval (%)",
+      "Improved heats"
+    ],
+    "rows": [
+      [
+        "Optical",
+        "CO",
+        "4.32",
+        "[0.69, 8.74]",
+        "7/10"
+      ],
+      [
+        "Optical",
+        "CO₂",
+        "-0.64",
+        "[-3.13, 1.63]",
+        "3/10"
+      ],
+      [
+        "Fusion",
+        "CO",
+        "3.24",
+        "[-0.57, 7.00]",
+        "7/10"
+      ],
+      [
+        "Fusion",
+        "CO₂",
+        "0.89",
+        "[-1.58, 3.65]",
+        "5/10"
+      ]
+    ],
+    "source": "final/tables/paired_comparisons.csv"
+  }
+]

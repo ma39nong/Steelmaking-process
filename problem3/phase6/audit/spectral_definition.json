@@ -1,0 +1,13 @@
+{
+  "background": "wavelength grey opening(61 channels) -> Gaussian sigma5 -> clip[0,S]",
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.grey_opening.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.gaussian_filter1d.html"
+  ],
+  "interpretation": "operational broad-envelope/positive-structure decomposition, not calibrated physical continuum or identified atomic emission",
+  "causal_in_time": true,
+  "axis": "wavelength only",
+  "kernel_selected_by_labels": false,
+  "source": "same common-grid raw spectrum as frozen models",
+  "new_prediction_fits": 0
+}

@@ -1,0 +1,421 @@
+{
+  "commit": "4926a6d04fc8264eafc69deb1ceacb23b1808535",
+  "files": [
+    {
+      "path": "problem3/phase5/README.md",
+      "sha256": "c0795101a77342c97bbcc737bab8c6db28ef00ce8df1d658270228649c21598b"
+    },
+    {
+      "path": "problem3/phase5/audit/ablation_completion.json",
+      "sha256": "74cd5d775ce13727a34dbc8a2726692dabaaee0bb3fddfc6f32fff0359e23e0a"
+    },
+    {
+      "path": "problem3/phase5/audit/ablation_cpu_jobs.json",
+      "sha256": "880db08ea61e3e29b1be41217cf9230fa883d8f07b3b26341be464dda3792100"
+    },
+    {
+      "path": "problem3/phase5/audit/ablation_nn_jobs.json",
+      "sha256": "f711b50815f874cbcda7de11bd5877a7fe50264d51e207a8ed5c2de30cee1df1"
+    },
+    {
+      "path": "problem3/phase5/audit/ablation_registration.json",
+      "sha256": "f03d87cec239d5fa07cf7b4bda7d318adf193da42ae7e5759bb6d3638de73dc1"
+    },
+    {
+      "path": "problem3/phase5/audit/deployment_completion.json",
+      "sha256": "88166c780580afc95daa499d57bd84d4215837c844c6d9330f2297b5593f78c7"
+    },
+    {
+      "path": "problem3/phase5/audit/deployment_jobs.json",
+      "sha256": "2cf0bb05e0fda60c146555bc19c0193786502a78a4898405c170c270d8bdbf65"
+    },
+    {
+      "path": "problem3/phase5/audit/implementation_corrections.json",
+      "sha256": "4ccba92512247fa14fac645a908b8b35d5658ccb0b37e4aeb178dbfdef22d089"
+    },
+    {
+      "path": "problem3/phase5/audit/registration.json",
+      "sha256": "5116292b7afa232874aa37bab6f55c86b38e44a0fa75db80ed20973415e97c51"
+    },
+    {
+      "path": "problem3/phase5/audit/replay_checks.json",
+      "sha256": "2dafd8b50d857f02216f61dcf86717371e58e10124db4c040da8f9545d96eb71"
+    },
+    {
+      "path": "problem3/phase5/audit/replay_completion.json",
+      "sha256": "20cf44870302caedbcc66f2bfac71e4b09efe84d727d20122549d05b4cf89e48"
+    },
+    {
+      "path": "problem3/phase5/audit/robustness_checks.json",
+      "sha256": "69423c92044fb93f61f7d995738eb9ebaf6a9e2301f05698da2a064d9a32dcc9"
+    },
+    {
+      "path": "problem3/phase5/audit/robustness_completion.json",
+      "sha256": "b26c9467ddb93c429128668ec8467465c3a5ebd190c348cf2cf5bfbc5d8191e9"
+    },
+    {
+      "path": "problem3/phase5/audit/robustness_registration.json",
+      "sha256": "e934b1ad8316953509000ec376d5637e121ee1396a2e8b0080a4477d48c0d826"
+    },
+    {
+      "path": "problem3/phase5/audit/test_summary.json",
+      "sha256": "7e70d69ff84d6e3918f9fe76eb596a8a8d0e735ac3b18309aadfadf4b0b01d73"
+    },
+    {
+      "path": "problem3/phase5/audit/validation.json",
+      "sha256": "7043a6704ab97cb39ef0ebf505d2e7d28890d0be0aa65acbd4611eba3c0141a8"
+    },
+    {
+      "path": "problem3/phase5/reports/Phase5最终实验验证.md",
+      "sha256": "c0ff79d66c70e606fd0f0b7a1c48a4d411f8f30f6e5986a21e346ff3c9b71bf4"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_ablation_predictions.npz",
+      "sha256": "389e412b5e3766e2116826bdd634eb257798e36c35230df5fcadac1fa8109592"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_band_gap_10channels.npz",
+      "sha256": "1aef39224f2a345811005515246540b5031d0bb34e374e4a8e372ad2d2b1537e"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_brightness_drift_5pct.npz",
+      "sha256": "c6916700d7fb6522f891c59fb4ec72c1776323c7e2b734b12d1296592ecfc807"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_channel_dropout_0.05pct.npz",
+      "sha256": "d70c64e6d8e2f0d8fd9854afd429f68fd7d25cff6bd2d631c9535c651443fbf5"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_control.npz",
+      "sha256": "dfc8feabdeb13dc84a90cb2f8ecee6eb9a7df990ad0d6ac72deccdc708101734"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_frame_dropout_1pct.npz",
+      "sha256": "fc1ae94befb826a4fb4e28f536ce800045c313bdbf504e98d018703e25f8ad00"
+    },
+    {
+      "path": "problem3/phase5/results/6B03205_stress_noise_0.5pct.npz",
+      "sha256": "2cc9a10b503ce4fe60eca5e9cb5288b5d867f87f0c649ec38643dac54ff8d705"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_ablation_predictions.npz",
+      "sha256": "71b840ac003a0cd97a3db9cd463f15f3f1603fc9cd1b4525b1119a7df095faed"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_band_gap_10channels.npz",
+      "sha256": "e7e4d5551236174d770370d154e2de3af950e2629639432bdfcf06b3049bec47"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_brightness_drift_5pct.npz",
+      "sha256": "487b10993d37aa35e87a799e7e4fb7499f472d2d6e81fd3e887db14f4778864c"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_channel_dropout_0.05pct.npz",
+      "sha256": "aeecf5e3ac5f2b2cdd2e85304cf796f12fbbc23311ce52362e969467bf62127e"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_control.npz",
+      "sha256": "f3d38b12b8588dc035af7115b2ea6415a1eeebdc77c82c0080ef057e2c2578e7"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_frame_dropout_1pct.npz",
+      "sha256": "c0e8e7cd6d8d80c0182ab9463008b8071ec2f8ec6df8af54da243af1ce911d3f"
+    },
+    {
+      "path": "problem3/phase5/results/6B03206_stress_noise_0.5pct.npz",
+      "sha256": "43488743ecf7d69959220d5fcaf93e9857ac654325e8971ffe8c81f2a040a5d5"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_ablation_predictions.npz",
+      "sha256": "4f4b0ebd0b7a9a2d7663c6d1a843c2fc99c7664eab87c94ff45b0978f3dee563"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_band_gap_10channels.npz",
+      "sha256": "e7f14211a19f5011de1526a0ceb0262e86a47366bb549a020d46ec81b3503c59"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_brightness_drift_5pct.npz",
+      "sha256": "cb04c3bd91df8a451f091edad3c6ac7d19768d2952da225425da1645bdf274a2"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_channel_dropout_0.05pct.npz",
+      "sha256": "51346e7ef460ea0bc0d8638e20bc243fa1cc09fea8cb30c2ef21235a9ff6adaa"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_control.npz",
+      "sha256": "c49e82106be0f1ca1a8ba1ffc9e72a9115f28a4222a647bc01dd4226df25f28a"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_frame_dropout_1pct.npz",
+      "sha256": "261d9e333fa2648cea25a77ab236d6fe59e13f188b962c018125504ee3f82f81"
+    },
+    {
+      "path": "problem3/phase5/results/6B03270_stress_noise_0.5pct.npz",
+      "sha256": "b6dd67792b012a75b0785ee7611e672ff1d8ae308ce798418d091f5ad72bab4d"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_ablation_predictions.npz",
+      "sha256": "49d543dbd7796330136f160b4965a9e65d48657bc173b509c0c05251a5b116ac"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_band_gap_10channels.npz",
+      "sha256": "b91cb3891eceb9d2f01c73ab93b112d0e68f0e2b9cd1245c49d3a81e64f8ffff"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_brightness_drift_5pct.npz",
+      "sha256": "ffa7c1ce57d5e2f9fa42963b0237f171fcdb9cd553458eea0f1b4e51678dc420"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_channel_dropout_0.05pct.npz",
+      "sha256": "82a8be8ddebf2acffae74a3fe54b4a18e9e0d8e8f5dd37a7cfbaa48bd961b5b4"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_control.npz",
+      "sha256": "e0ebe4b07832bfbdb8b1f1eb9c5e005fd306faf2bcd4f13948f94bff8a6ed37b"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_frame_dropout_1pct.npz",
+      "sha256": "0ccb76ec40b83498e40dc2b3e33e1a97a9a279bd900803c7141ca824a1376271"
+    },
+    {
+      "path": "problem3/phase5/results/6B03271_stress_noise_0.5pct.npz",
+      "sha256": "4ce2ca969a2fca41281c50c576bafdf3f8389ed40c16192565b7169352ce82ab"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_ablation_predictions.npz",
+      "sha256": "8fe862a7d27940f2a292de7d49dac31314513611b50ae03e96bdc53072105b54"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_band_gap_10channels.npz",
+      "sha256": "90a0e0eb8ed95d5eb1d1cfda869e14bfc4c134fc63978374ef46e92fb510dad3"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_brightness_drift_5pct.npz",
+      "sha256": "70a1995adf0789c2848c21f59d9fec7ce10592afaa54720081fac9a8d771598f"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_channel_dropout_0.05pct.npz",
+      "sha256": "5a5addce8529ebcf63ba018d5133b45b52a2fcb5ea86ca68934640a597fbd5ac"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_control.npz",
+      "sha256": "e494d0d9b345037abd1fad71ea3fb2fb94a91218220cb9981f29aa2898af3a67"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_frame_dropout_1pct.npz",
+      "sha256": "221ab017ec4b77609fa1f9c27952fcbc3fb128914c16fb80ea346b717ed3b747"
+    },
+    {
+      "path": "problem3/phase5/results/6C02057_stress_noise_0.5pct.npz",
+      "sha256": "1f689287b414d10412e27d697433958ef3c5d4d7eaacc95fb284d907cae77846"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_ablation_predictions.npz",
+      "sha256": "56dcf5a1ac4335d2672c9a426d8e863c60c16e9b8032ef0de3e4e4595b10132c"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_band_gap_10channels.npz",
+      "sha256": "d0a017e7c21badd347a6b5cd286966784013d0dca2651c72a56f3507e737103f"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_brightness_drift_5pct.npz",
+      "sha256": "c82bb069c007680255b58c9e7ab1155a9fb1e0e44ec8c65bd8a6417b40a75488"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_channel_dropout_0.05pct.npz",
+      "sha256": "66a56926610b61e93b0defab419008cc96015eb75a92cfede307c2eed0345852"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_control.npz",
+      "sha256": "adf98f9c88c52219716ea7cdbba6e4b067daa4ba16887bfba827d941b1168ec9"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_frame_dropout_1pct.npz",
+      "sha256": "b7463024d630ee1a78543d5d5154e30e7e991f245faa3309b17198d79e9d95c3"
+    },
+    {
+      "path": "problem3/phase5/results/6C02058_stress_noise_0.5pct.npz",
+      "sha256": "26f4cdd5b2b8939e0e721098f4d3e81322a3c2faffa5b7e424d6e9efa0940c8b"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_ablation_predictions.npz",
+      "sha256": "645512dd7ce864ffb66ffcf812e994ace5cdb2bf2fcca856361df1d9f501904a"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_band_gap_10channels.npz",
+      "sha256": "35c407e9ff8b76d8d1f36fd497c1d374edb385115cd72b148c730186e03f756b"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_brightness_drift_5pct.npz",
+      "sha256": "d6194f656587feb1fcde5cfcf1bcdabef79dc77537b0a9829b35e39a9ff7d7bb"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_channel_dropout_0.05pct.npz",
+      "sha256": "30d79e6d24cfac9b317cf8307f24c3bad0eb83e98bf0932e8f3c612a7eefadc8"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_control.npz",
+      "sha256": "f25472c5d52c9118e0d53f349db5856c0e05e220c0c2c454903b5aeb6fcf4f8d"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_frame_dropout_1pct.npz",
+      "sha256": "83d61e3658c50433f1954555d1a607d0354736aa91f0fe3bef74876c0b449b3f"
+    },
+    {
+      "path": "problem3/phase5/results/6C02059_stress_noise_0.5pct.npz",
+      "sha256": "9319f4413b6865b7ad4a723555a13ac8c89ff3970cd7b431578775931119f44b"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_ablation_predictions.npz",
+      "sha256": "4e9057793d29c9555d36f9f2ce6fd7ec02f00392dcc2f0f378bbf267fb09a86c"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_band_gap_10channels.npz",
+      "sha256": "a9285526d2492fbc46459c5d2a53318bf8e0a66dc3106a201cccd772b608c8e8"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_brightness_drift_5pct.npz",
+      "sha256": "d10bed436aa8d69b45a0ba5a17b55c8cf137ec5a6efea1443044a3d072c76844"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_channel_dropout_0.05pct.npz",
+      "sha256": "285ca8832041a5875a4ef51d5903423b99444642bc9336df692c3289e7da7149"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_control.npz",
+      "sha256": "f1bb41172273903e203e37e9a8d78f8191a18abc587ee18a666dc3c8710a6ce6"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_frame_dropout_1pct.npz",
+      "sha256": "c7101935ad434042196db243daf8d7857c8717c6f8c898304fcd8ae71bf8b4d4"
+    },
+    {
+      "path": "problem3/phase5/results/6C02060_stress_noise_0.5pct.npz",
+      "sha256": "9d471c07a0de1cedfb5912e0aac17ce29b64ae8683f02838acdaaa78090008cc"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_ablation_predictions.npz",
+      "sha256": "07dc1ed2c640a472754775005888df3b1ae69108a981b96e5980356cf2faa9fa"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_band_gap_10channels.npz",
+      "sha256": "983122fe72ae83fae1b706c50654b15995fafd6e92501a3671ec1949f1d90063"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_brightness_drift_5pct.npz",
+      "sha256": "f5fc59e28a664145a2ce59404536017f328ba4816b43c7715a39331039576fd0"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_channel_dropout_0.05pct.npz",
+      "sha256": "8abc09251c4caed3135b4593ccf274c691253fc78a092686c84d56a1b04d9a35"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_control.npz",
+      "sha256": "8604fdda14e226ed919f1592c1a12e2061e7fbdc58419e5cc807367592785157"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_frame_dropout_1pct.npz",
+      "sha256": "d40d8e4cbdd8ef66f43f47183fef6bffe993738f2e196653af81509d016d3e55"
+    },
+    {
+      "path": "problem3/phase5/results/6C02107_stress_noise_0.5pct.npz",
+      "sha256": "10ac925a98c6ac61b4d762543bfb9f351b52644dd9a4b2f02e9441606b39dd6f"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_ablation_predictions.npz",
+      "sha256": "a7db9319c183a3c6159626fd5ea9440480ab9c429cfedcef84d29b0d30858e5d"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_band_gap_10channels.npz",
+      "sha256": "6cc9b8cff05000d51b892a17b0b933e8188f62e044db6af016ae350c6cc930a4"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_brightness_drift_5pct.npz",
+      "sha256": "f4d482a93db5864654a2e8814e8badf51d2aa034a4d7dca6fbeaecbb81f67dda"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_channel_dropout_0.05pct.npz",
+      "sha256": "5cf04e92678337009cc96a44ce7c54b7df88194619dba06178c65d6ec43e8972"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_control.npz",
+      "sha256": "899714ca3febac89bf861e40b34b6a7bdb38ea9267c380dafb900a70505f8900"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_frame_dropout_1pct.npz",
+      "sha256": "d1ac41e7c1a8993d7ad8f908493f338467c27ba756293e3e7822f09cdef1da19"
+    },
+    {
+      "path": "problem3/phase5/results/6C02108_stress_noise_0.5pct.npz",
+      "sha256": "14bba44c382961dc8a569bbeecefe77985748382a038634c094b6c563ff696e8"
+    },
+    {
+      "path": "problem3/phase5/results/ablation_cpu_inner.csv",
+      "sha256": "91806f39e44aaa2abcaf8d15d4104c2a5da542cecb1c394c9ec4b7ca503eb739"
+    },
+    {
+      "path": "problem3/phase5/results/choices.csv",
+      "sha256": "0f2a537cdcf224ee54270599532f9354a51b92c816d4010b64ede6b74b1c5807"
+    },
+    {
+      "path": "problem3/phase5/results/macro_metrics.csv",
+      "sha256": "9ca4327344e2706609daa76c3e0c1c144f5dec93a67441e414b8e116d3d8c6b3"
+    },
+    {
+      "path": "problem3/phase5/results/outer_metrics.csv",
+      "sha256": "374e0cd958cf2aee488fa64fc0827038ed018336a9125d13bc378321609b655d"
+    },
+    {
+      "path": "problem3/phase5/src/ablations.py",
+      "sha256": "4dcbd1ead78e3ef6fa3b4e1b45de3a6204e49726a0c6cafbd8ad1ef7c7887a62"
+    },
+    {
+      "path": "problem3/phase5/src/deploy.py",
+      "sha256": "bf36c74d66fce4b7a349644643dd46d54566d675f716c973a785f7f98781aba0"
+    },
+    {
+      "path": "problem3/phase5/src/ensemble_figures.py",
+      "sha256": "49d309f2493b6ee753ca4e1ec14cea45497e408f4a5dc09c5e5693a992034c10"
+    },
+    {
+      "path": "problem3/phase5/src/export_predictions.py",
+      "sha256": "0aa8650d106f934f74e606b64ab2acef0d454d2396411e51196fec40e8d43164"
+    },
+    {
+      "path": "problem3/phase5/src/figures.py",
+      "sha256": "fa4176b19503a626f1b12cc72d48d17c28e402648538c01a1f2fe36a354c2ff1"
+    },
+    {
+      "path": "problem3/phase5/src/lead_policy.py",
+      "sha256": "6e534ea476f187d31378fecc3434e5d108e05502fd698dd14e9ddb78ee593d05"
+    },
+    {
+      "path": "problem3/phase5/src/replay.py",
+      "sha256": "0631720e7ffcd87d1984ab9bde53521d6919357a2fee96d7d8e5a2375890efdb"
+    },
+    {
+      "path": "problem3/phase5/src/reports.py",
+      "sha256": "ff632dda09e7345970a3391645145149eb13c917f90cefb180a1558f8a8a10f7"
+    },
+    {
+      "path": "problem3/phase5/src/robustness.py",
+      "sha256": "52e402ff695de418aea21be0a106f765683572e5b62a083a5aea375f71d6aa18"
+    },
+    {
+      "path": "problem3/phase5/src/runtime.py",
+      "sha256": "183837555c5a1f6cd8a897bbd8c44ce1895fafa716b569dc8b8235f37c33e21d"
+    },
+    {
+      "path": "problem3/phase5/src/select.py",
+      "sha256": "0f1b06c038ba8e9faee12752675ba7b716bc926cd032c44afcc1ccf53c10b5c1"
+    },
+    {
+      "path": "problem3/phase5/src/validate.py",
+      "sha256": "d2ea5b86f58c19db24df5a84f6611cc71189c0be6f0fe0173437fb84f9ae0ef6"
+    },
+    {
+      "path": "problem3/phase5/tests/test_stream.py",
+      "sha256": "ed0d530682fb137578c173d5d97c62f99a20869247b922220c84892f414219c9"
+    }
+  ]
+}

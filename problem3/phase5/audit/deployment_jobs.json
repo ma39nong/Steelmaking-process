@@ -1,0 +1,192 @@
+[
+  {
+    "status": "completed",
+    "job_id": "b90b3de33353b6131367b458",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "validation": null,
+    "config": {
+      "kind": "gru",
+      "feature": "shape_bright",
+      "history": 20,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "seed": 42,
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "best_epoch": 10,
+    "trained_epochs": 10,
+    "seconds": 0.991218094015494,
+    "parameters": 10854,
+    "peak_allocated_bytes": 59709440,
+    "peak_reserved_bytes": 77594624,
+    "precision": "bf16",
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/b90b3de33353b6131367b458/model.pt",
+    "prediction_heats": []
+  },
+  {
+    "status": "completed",
+    "job_id": "4537d4cb40e83b13923e190d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "validation": null,
+    "config": {
+      "kind": "mlp",
+      "feature": "fft",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "seed": 42,
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "best_epoch": 37,
+    "trained_epochs": 37,
+    "seconds": 0.6915251750033349,
+    "parameters": 5510,
+    "peak_allocated_bytes": 21630976,
+    "peak_reserved_bytes": 29360128,
+    "precision": "bf16",
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4537d4cb40e83b13923e190d/model.pt",
+    "prediction_heats": []
+  },
+  {
+    "status": "completed",
+    "job_id": "ca11ff1bee05b2651a3809f9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "xgb",
+      "feature": "fusion"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 1.0120722779538482,
+    "prediction_heats": [],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca11ff1bee05b2651a3809f9/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "a9c7dc8928a87aa7bf954d58",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.001
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.0014522469136863947,
+    "prediction_heats": [],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a9c7dc8928a87aa7bf954d58/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "770ff6fc8695e2dc15b8a2b4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "seconds": 0.23023129208013415,
+    "prediction_heats": [],
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/770ff6fc8695e2dc15b8a2b4/model.joblib"
+  },
+  {
+    "status": "completed",
+    "job_id": "4755b4117bc90e06f48c5263",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "validation": null,
+    "config": {
+      "kind": "mlp",
+      "feature": "process",
+      "history": 1,
+      "hidden": 32,
+      "batch": 512,
+      "lr": 0.001,
+      "max_epochs": 80,
+      "patience": 10,
+      "precision": "bf16"
+    },
+    "seed": 42,
+    "data_tag": "627b3f811e04c546d6a06a4e",
+    "best_epoch": 18,
+    "trained_epochs": 18,
+    "seconds": 0.8802900640293956,
+    "parameters": 3846,
+    "peak_allocated_bytes": 20091904,
+    "peak_reserved_bytes": 25165824,
+    "precision": "bf16",
+    "checkpoint": "/home/user/APMCM-B/problem3/research/cache/continuous/nn/4755b4117bc90e06f48c5263/model.pt",
+    "prediction_heats": []
+  }
+]

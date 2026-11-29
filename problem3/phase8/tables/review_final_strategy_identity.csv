@@ -1,0 +1,61 @@
+outer,gas,horizon_s,chosen,uses_ensemble,input_role,q2_delay_input,target_time
+6B03205,co,0,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03205,co2,0,global:L_P,False,process only,False,t+h in the original observation clock
+6B03205,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03205,co2,15,global:L_P,False,process only,False,t+h in the original observation clock
+6B03205,co,30,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03205,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03206,co,0,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03206,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03206,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03206,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03206,co,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03206,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03270,co,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03270,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03270,co,15,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03270,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03270,co,30,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03270,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03271,co,0,global:ET_F,False,optical plus process,False,t+h in the original observation clock
+6B03271,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6B03271,co,15,global:ET_F,False,optical plus process,False,t+h in the original observation clock
+6B03271,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6B03271,co,30,global:ET_F,False,optical plus process,False,t+h in the original observation clock
+6B03271,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02057,co,0,ensemble:blend_0.25,True,global-local/algorithm expert strategy,False,t+h in the original observation clock
+6C02057,co2,0,ensemble:blend_0.25,True,global-local/algorithm expert strategy,False,t+h in the original observation clock
+6C02057,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02057,co2,15,ensemble:algorithm_stack,True,global-local/algorithm expert strategy,False,t+h in the original observation clock
+6C02057,co,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02057,co2,30,ensemble:algorithm_stack,True,global-local/algorithm expert strategy,False,t+h in the original observation clock
+6C02058,co,0,global:ET_F,False,optical plus process,False,t+h in the original observation clock
+6C02058,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02058,co,15,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02058,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02058,co,30,ensemble:algorithm_equal,True,global-local/algorithm expert strategy,False,t+h in the original observation clock
+6C02058,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02059,co,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02059,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02059,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02059,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02059,co,30,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02059,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co,0,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co2,0,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co2,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02060,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02107,co,0,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02107,co2,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02107,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02107,co2,15,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02107,co,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02107,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02108,co,0,global:XGB_F,False,optical plus process,False,t+h in the original observation clock
+6C02108,co2,0,global:L_P,False,process only,False,t+h in the original observation clock
+6C02108,co,15,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02108,co2,15,global:L_P,False,process only,False,t+h in the original observation clock
+6C02108,co,30,global:Process_MLP,False,process only,False,t+h in the original observation clock
+6C02108,co2,30,global:Process_MLP,False,process only,False,t+h in the original observation clock

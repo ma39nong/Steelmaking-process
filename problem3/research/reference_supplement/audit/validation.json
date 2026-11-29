@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": {
+    "frozen_tracked_files": 941,
+    "vip_input_fingerprints": 40,
+    "original_and_interface_fingerprints": 30,
+    "vip_models_independently_recomputed": 20,
+    "history_input_fingerprints": 20,
+    "history_fit_scope_and_checkpoints": 440,
+    "history_outer_predictions_independent_normal_equations": 240,
+    "history_inner_validation_rows": 6480,
+    "history_max_prediction_difference": 7.691127734688052e-10,
+    "history_max_metric_difference": 0.0,
+    "history_macro_rows": 24,
+    "whole_heat_paired_bootstrap_contrasts": 24,
+    "all_heat_deletion_cases": 240,
+    "inherited_Final_and_pure_selection_rows": 120,
+    "inherited_convex_weight_contexts": 10,
+    "verified_figure_export_sets": 3,
+    "local_markdown_links": 68,
+    "frozen_tracked_files_after_validation": 941
+  },
+  "focused_tests": {
+    "passed": 36,
+    "log": "audit/tests.txt"
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "01_A_method_comparison",
+    "caption": "Zero lead, ten outer heats. Blue points: individual heat; red diamond: equal-heat mean. Every policy uses only inner whole-heat validation. hist5 is the primary expression; shape_bright is a prespecified sensitivity control. Both use identical expressions across A0-A3.",
+    "data": [
+      "/home/user/APMCM-B/problem3/phase7/results/A_outer_metrics.csv"
+    ],
+    "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDZHVYX+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     35  0\n"
+  },
+  {
+    "name": "02_A_paired_gains",
+    "caption": "Primary hist5, zero lead. Mean of ten per-heat percentage gains with 2000-resample descriptive heat-bootstrap intervals. All ten heat-deletion results are retained; no special handling of any single heat.",
+    "data": [
+      "/home/user/APMCM-B/problem3/phase7/results/paired_comparisons.csv",
+      "/home/user/APMCM-B/problem3/phase7/results/leave_one_heat_sensitivity.csv"
+    ],
+    "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBNMRFK+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     17  0\n"
+  },
+  {
+    "name": "03_matched_input_addition",
+    "caption": "Whole-heat nested Ridge comparison, zero lead. Optical columns and hist5 history are identical before and after process addition; all arms tune lambda on the same grid. Flow denotes causal2s/10s oxygen differences. The separate single-source controlled matrix is in matched_single_source_transfer.csv.",
+    "data": [
+      "/home/user/APMCM-B/problem3/phase7/results/A_outer_metrics.csv",
+      "/home/user/APMCM-B/problem3/phase7/results/matched_transfer_summary.csv"
+    ],
+    "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBHCKJX+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     25  0\n"
+  },
+  {
+    "name": "04_correction_error_geometry",
+    "caption": "For the selected A3 correction, compare against global at the same lambda. Before clipping, MSE change equals -2 gamma E[e delta] + gamma^2 E[delta^2]. The first term rewards alignment; the second penalizes correction amplitude. Clipping changes are saved separately. Heat indices use sorted official heat IDs.",
+    "data": [
+      "/home/user/APMCM-B/problem3/phase7/results/A3_correction_geometry.csv"
+    ],
+    "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCMSGEX+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     19  0\n"
+  },
+  {
+    "name": "05_B_trigger_and_predictions",
+    "caption": "All ten outer heats at zero lead. Shading marks outputs for which training-only signal and gain gates triggered an optical correction. Otherwise the method is exactly the process baseline. Two CO2 outputs trigger; no CO output triggers. Inner gain gates also compare against a state-only residual calibration control.",
+    "data": [
+      "/home/user/APMCM-B/problem3/phase7/results/B_outer_metrics.csv",
+      "/home/user/APMCM-B/problem3/phase7/results/B_gate_decisions.csv",
+      "/home/user/APMCM-B/problem3/phase7/results/B_choices.csv"
+    ],
+    "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCHXXJQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     21  0\n"
+  }
+]

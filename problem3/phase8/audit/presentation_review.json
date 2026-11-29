@@ -1,0 +1,137 @@
+{
+  "scope": "information hierarchy and print-width redesign of the current 5 main + 6 appendix figures",
+  "palette": {
+    "observed": "#222222",
+    "time": "#8A8A8A",
+    "process": "#D55E00",
+    "pure": "#0072B2",
+    "fusion": "#009E73",
+    "domain": "#7B61A8",
+    "final": "#222222",
+    "heat": "#686D73",
+    "grid": "#E3E3E3"
+  },
+  "input_role_colors": {
+    "P": "#D55E00",
+    "F": "#009E73",
+    "E": "#7B61A8"
+  },
+  "figures": [
+    {
+      "name": "01_temporal_mapping",
+      "width_inches": 7.2,
+      "height_inches": 2.8,
+      "png_sha256": "46d471d785cb90b6fc2c62aca2d69f7482ef7067cb41d9b459a5512011ded08d",
+      "pdf_sha256": "d6be371a8d9318c23ebbfcd3651c0d547e418d3024a669d7454bd8d9868b1433",
+      "preview_sha256": "fff61d3274aabb7c0b7ce7088f0c7367413fcc14e6a8f2b98a03676abbb1298b",
+      "reviewed": true
+    },
+    {
+      "name": "02_combination_solver",
+      "width_inches": 7.2,
+      "height_inches": 3.0,
+      "png_sha256": "d84c3ecf218b64f7aeddbb81dde0f5dfe78517d4cb26fa44661b74e06d39ed9a",
+      "pdf_sha256": "06fb7a64d93a79c81a1c1ac4436b789447212be8ebc6442a1e509f3d945638aa",
+      "preview_sha256": "3c4a67d1658d1bedabf2802e0a9636541e841f726efa1ef618efa5d5467a9cee",
+      "reviewed": true
+    },
+    {
+      "name": "03_all_heat_co",
+      "width_inches": 7.2,
+      "height_inches": 7.55,
+      "png_sha256": "7fdea3dbb5e40e5b077248aecda5061f3caee65fefb5ed8277d85aa438a18734",
+      "pdf_sha256": "5826b97ea9118582934835a8f0381ec0f27e29ced114df511a57bc1298b2c8e3",
+      "preview_sha256": "e8a428e1945d554e3f49bc39d69406722a48cf6e2c21810e68a35ccbfc2a2b2a",
+      "reviewed": true
+    },
+    {
+      "name": "04_all_heat_co2",
+      "width_inches": 7.2,
+      "height_inches": 7.55,
+      "png_sha256": "f96c8f75fe430f9a25be1f6d685f854c7a6635e0e4090e93c4569d7a6cf75548",
+      "pdf_sha256": "2175eecc7b5bb00ab80991b191f2817f0179ef67beea69ab272c87e3cece9ba9",
+      "preview_sha256": "72188f7066a5877e8b77fd6bf344c15e22e1df9a10e4ee971c1f86172fd44bad",
+      "reviewed": true
+    },
+    {
+      "name": "05_information_sources",
+      "width_inches": 7.2,
+      "height_inches": 2.95,
+      "png_sha256": "a6920c92979efd9f26f988c1b98c1477eb5b86fb094e6e9d0f70feb5590e3681",
+      "pdf_sha256": "b499b6941aa3b58024d93e52052a3a6fcb7d26e6711d32f897e460ee2849c938",
+      "preview_sha256": "363b478ea7919ccd88f3f79067a941b2c96dae5c6eed9a9b3ef8d3645f31c5e9",
+      "reviewed": true
+    },
+    {
+      "name": "A1_spectral_structure",
+      "width_inches": 7.2,
+      "height_inches": 3.35,
+      "png_sha256": "4282c210bd53932358f8b45a76607a58fc193d04e20da4e68cbb6ac53395e67f",
+      "pdf_sha256": "124755cf9238c1c77a51c25c6bdc094682260f17269b023fbbe7afd1ca3a4f4f",
+      "preview_sha256": "9d70523c94d70ab188807339e6c3643ddfb61aa547bbea7093f14abd544957af",
+      "reviewed": true
+    },
+    {
+      "name": "A2_cross_heat_transfer",
+      "width_inches": 7.2,
+      "height_inches": 8.0,
+      "png_sha256": "bb788f24a4f255b4704945085b313fb0029323363eb279de31ee41d8aa7a54ed",
+      "pdf_sha256": "fc56f50a952a849d3b6125fd581fb71a4e03780abb585516ea6aa33a9b70deaa",
+      "preview_sha256": "be22f454aa358d9c5216e65bc58d5ae88c8891206f5040186c8623368c3e959d",
+      "reviewed": true
+    },
+    {
+      "name": "A3_domain_process_pairs",
+      "width_inches": 7.2,
+      "height_inches": 5.25,
+      "png_sha256": "1955525e05730b80a290c6714ba15e9e160f74bc133c2527ec5dc26e2d1fde50",
+      "pdf_sha256": "03d2d86e4be7b7b5ccc36fd68c5f1dd6b77a11e295d4439ba654bd5e39bc92b3",
+      "preview_sha256": "292ffdc0005ae4b52535858a9cfcd75457289ade05d9a0285dddd29b059a8758",
+      "reviewed": true
+    },
+    {
+      "name": "A4_representative_predictions",
+      "width_inches": 7.2,
+      "height_inches": 6.8,
+      "png_sha256": "e744875e23e0273b9fa93ca0eb3f9dd163c6534f98015182ab5c99c06087cf49",
+      "pdf_sha256": "0f5f63f81211c5ba3e6b9b520cac7eff196db007f10d72058f35cf649600573b",
+      "preview_sha256": "13565662138844640eaa84eb3467e977e8cff3ba52e81c9b50f48026c5dac65d",
+      "reviewed": true
+    },
+    {
+      "name": "A5_expert_combinations",
+      "width_inches": 7.2,
+      "height_inches": 6.2,
+      "png_sha256": "7dcce1e65548be625a0ecdb3eb7acc1b2e5203bc7847bd1ffc0da83f824ab28c",
+      "pdf_sha256": "418bf54d621d9d20f882521b114a55be20b0ee8df6b8ea4e76e0b73f8f0f3eae",
+      "preview_sha256": "90cb3e88daf3e28958d996b2c1696c0ab5aee10e68cc9b8c22dd42868e8728f6",
+      "reviewed": true
+    },
+    {
+      "name": "A6_residual_diagnostics",
+      "width_inches": 7.2,
+      "height_inches": 5.7,
+      "png_sha256": "4d7a2b7b48ffc9ef525443d93e262f52aa73ae264c6434c79057f37bb0cabaa4",
+      "pdf_sha256": "eda42cb74da0ed9a74dff326f5e6c91202f0b94e4476cd352a527f97de5874af",
+      "preview_sha256": "4bc479cb275e6317b63921087cfb589012f886a9621732bd45a605d89a7a4566",
+      "reviewed": true
+    }
+  ],
+  "checks": [
+    "Figure 1 defines available optical/process information and future observation targets, without the H60 parameter list",
+    "Figure 2 separates training candidate relationships from unseen-heat prediction; centered panel titles, in-box model labels, solid input edges and a dashed fitted-configuration edge",
+    "Final records: 55 G and 5 E; blend 2, algorithm_stack 2, algorithm_equal 1; blend still includes adaptive local weights",
+    "Curve tags: P 7, F 11, E 2 at zero lead; labels and colors independently match original Final decisions",
+    "All ten unsmoothed curves per gas retained on the original primary support; line widths 1.25/1.30 pt",
+    "Figure 5 retains 100 original heat errors for five information-source policies; means match the frozen macro table",
+    "The former global/context comparison is retained in Appendix Table A1 and all 120 heat-level values",
+    "A2 retains its linear full-range scale and absent diagonal; A5 retains all existing plotted bootstrap summaries",
+    "All 11 PDF previews inspected at the stated paper width; Times New Roman embedded; captions outside images",
+    "Old main Figure 5 and superseded plotting data removed, references updated",
+    "Figure 2 redesigned after actual visual inspection of LFME Fig.1 and MISAEL / Local Migration Fig.5; the five-box serial draft was discarded"
+  ],
+  "protected_scientific_files": 910,
+  "new_fits": 0,
+  "validation_checks": 24492,
+  "regression_tests": "Prior 108-test model-regression record retained; no retraining or model-search tests run for this display-only task"
+}

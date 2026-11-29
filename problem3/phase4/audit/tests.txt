@@ -1,0 +1,8 @@
+..................................................                       [100%]
+=============================== warnings summary ===============================
+problem3/phase4/tests/test_context_scope.py: 264 warnings
+  /home/user/APMCM-B/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 264 warnings in 6.11s
