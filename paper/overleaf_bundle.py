@@ -133,7 +133,7 @@ def main():
 \pagestyle{frontmatterstyle}
 \begin{abstract}
 '''
-    files['main.tex']=(preamble+'\\begin{center}\\Large\\bfseries '+title+'\\end{center}\n'+abstract+'\n'+r'\keywords{'+keywords+'}'+r'''
+    files['main.tex']=(preamble+'\\begin{center}\\Large\\bfseries '+title+'\\end{center}\n'+r'\noindent\hspace*{2em}'+abstract+'\n'+r'\keywords{'+keywords+'}'+r'''
 \end{abstract}
 \newpage\tableofcontents\newpage
 \pagestyle{mainmatterstyle}\setcounter{page}{1}
