@@ -4,6 +4,7 @@
 
 - **阅读论文：** [统一论文 PDF](paper/论文.pdf)
 - **编辑正文：** [论文正文.md](paper/论文正文.md)，包含三问正文、18幅主图、全部正文表与公式、顺序编号参考文献及精简附录。
+- **独立 Overleaf：** [APMCM_B_Chinese](https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a)，当前默认展示已验收PDF；可编辑LaTeX导出待核验。
 - **复建与检查：** [paper/README.md](paper/README.md)
 - **独立支撑材料：** 本地 `paper/supporting_materials.zip`，由 [打包脚本](paper/package_support.py)生成；压缩包不进入 Git，清单与校验见 [support_manifest.json](paper/support_manifest.json)。
 

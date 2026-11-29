@@ -32,7 +32,7 @@ def main():
         if 'Times New Roman' not in family:
             raise ValueError(f'Unexpected font family: {family}')
     text = (P / '论文正文.md').read_text()
-    for chapter in [4,5,6]:
+    for chapter in [entry['chapter'] for entry in json.loads((P/'sources.json').read_text())['frozen_sources']]:
         section=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
         blocks=re.findall(r'\$\$(.*?)\$\$',section,re.S)
         labels=[re.findall(r'\\tag\{([^}]+)\}',block) for block in blocks]
@@ -49,10 +49,11 @@ def main():
     failed = [str(x)[:160] for x in warnings if not x.find('math')]
     if failed:
         raise ValueError(f'Unconverted equations: {failed}')
-    notation=soup.find('table')
-    notation['class']=['notation']
-    for col in notation.find_all('colgroup'):
-        col.decompose()
+    notation=next((t for t in soup.find_all('table') if t.find('th') and t.find('th').get_text()=='Symbol'),None)
+    if notation is not None:
+        notation['class']=['notation']
+        for col in notation.find_all('colgroup'):
+            col.decompose()
     for img in soup.find_all('img'):
         src = img['src']
         path = (P / src).resolve()
@@ -80,7 +81,7 @@ def main():
     title = soup.find('h1')
     title['class'] = ['paper-title']
     for heading in soup.find_all('h1'):
-        if re.match(r'^[456] |^参考文献|^附录', heading.get_text()):
+        if re.match(r'^[567] |^参考文献|^附录', heading.get_text()):
             heading['class'] = ['major-chapter']
     # TOC follows the one-page abstract. It lists the actual current section hierarchy.
     toc = soup.new_tag('nav', attrs={'class': 'toc'})
@@ -110,6 +111,7 @@ h2{font-size:13pt;margin:6mm 0 2.5mm}h3{font-size:11.5pt;margin:4mm 0 2mm}h4{fon
 h1.paper-title{font-size:21pt;text-align:center;line-height:1.5;margin:8mm 0 9mm;break-before:auto}
 p{margin:0 0 2.7mm;orphans:3;widows:3}ol,ul{padding-left:6mm;margin:2mm 0 4mm}li{margin:1.8mm 0}
 a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.framework-placeholder{height:55mm;margin:5mm 0 2mm;border:1px dashed #999;display:flex;align-items:center;justify-content:center;font-family:TNR;font-size:12pt;break-inside:avoid}
 figure{margin:4mm 0 5mm;break-inside:avoid;text-align:center}
 figure p{margin:0}img{max-width:100%;max-height:210mm;object-fit:contain}
 figcaption{font-size:9pt;line-height:1.35;margin:2mm auto 0;text-align:left}

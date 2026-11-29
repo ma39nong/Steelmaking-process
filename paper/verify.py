@@ -39,31 +39,32 @@ def main():
     text=(P/'论文正文.md').read_text()
     report={'frozen_sources':[], 'main_results':[], 'appendix_code':[]}
     sources=json.loads((P/'sources.json').read_text())['frozen_sources']
-    for chapter,source in zip([4,5,6],sources):
+    for question,source in enumerate(sources,1):
+        chapter=source['chapter']
         f=ROOT/source['path']
         frozen=subprocess.check_output(['git','show',source['commit']+':'+source['path']],cwd=ROOT)
         assert frozen==f.read_bytes(), f'Frozen source changed: {f}'
         report['frozen_sources'].append({'path':source['path'],'sha256':hashlib.sha256(frozen).hexdigest()})
         original=f.read_text().split('## 附录A')[0]
         merged=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
-        assert decimals(original)==decimals(merged), f'Scientific decimals changed in Q{chapter-3}'
-        assert table_numbers(original)==table_numbers(merged), f'Numeric table changed in Q{chapter-3}'
+        assert decimals(original)==decimals(merged), f'Scientific decimals changed in Q{question}'
+        assert table_numbers(original)==table_numbers(merged), f'Numeric table changed in Q{question}'
         original_math=re.findall(r'\$\$(.*?)\$\$|\\\[(.*?)\\\]',original,re.S)
         merged_math=re.findall(r'\$\$(.*?)\$\$',merged,re.S)
-        assert len(original_math)==len(merged_math), f'Display equation missing in Q{chapter-3}'
+        assert len(original_math)==len(merged_math), f'Display equation missing in Q{question}'
         # Formula contents must agree, except displayed equation numbering.
         def normalize_math(m):
             return re.sub(r'\s+','',re.sub(r'\\tag\{[^}]*\}','',m))
         for a,b in zip(original_math,merged_math):
-            assert normalize_math(''.join(a))==normalize_math(b), f'Formula changed in Q{chapter-3}'
+            assert normalize_math(''.join(a))==normalize_math(b), f'Formula changed in Q{question}'
         def inline_math(value):
             value=value.replace('\\(','$').replace('\\)','$').replace('\\[','$$').replace('\\]','$$')
             value=re.sub(r'\$\$.*?\$\$','',value,flags=re.S)
             return [re.sub(r'\s+','',m) for m in re.findall(r'(?<!\$)\$(?!\$)(.*?)\$',value,re.S)]
-        assert inline_math(original)==inline_math(merged), f'Inline formula changed in Q{chapter-3}'
-        report['main_results'].append({'question':chapter-3,'decimal_values':sum(decimals(original).values()),'tables':len(table_numbers(original)),'display_equations':len(original_math),'unchanged':True})
+        assert inline_math(original)==inline_math(merged), f'Inline formula changed in Q{question}'
+        report['main_results'].append({'question':question,'decimal_values':sum(decimals(original).values()),'tables':len(table_numbers(original)),'display_equations':len(original_math),'unchanged':True})
     report['equation_numbering']={}
-    for chapter in [4,5,6]:
+    for chapter in [entry['chapter'] for entry in sources]:
         section=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
         blocks=re.findall(r'\$\$(.*?)\$\$',section,re.S)
         labels=[re.findall(r'\\tag\{([^}]+)\}',block) for block in blocks]
@@ -123,7 +124,7 @@ def main():
     reference_page=next(i+1 for i,page in enumerate(pdf) if page.get_text().startswith('参考文献'))
     assert re.search(r'参考文献\s*'+str(reference_page)+r'\b',pdf[1].get_text()), 'Incorrect contents reference page'
     assert '\ufffd' not in alltext
-    for needle in ['1,043','63.76%','6.5995','2.3240','Table 4-5','Table 5-6','Table 6-1','参考文献','附录D']:
+    for needle in ['1,043','63.76%','6.5995','2.3240','Table 5-5','Table 6-6','Table 7-1','参考文献','附录D']:
         assert needle in alltext, f'PDF content missing: {needle}'
     # A text-span audit confirms ordinary English/numbers use actual TNR, including math tokens.
     fonts=Counter();overflow=[]
@@ -138,10 +139,12 @@ def main():
                         overflow.append({'page':i+1,'text':span['text'][:70]})
     assert all('TimesNewRoman' in f for f in fonts),f'Ordinary-text fallback fonts: {fonts}'
     assert not overflow,f'Page overflow: {overflow}'
+    report['framework_status']='Reserved figure; Our Work to be aligned after final body review'
+    report['notation_status']='Chapter 4 reserved until symbols are unified after body review'
     report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
-    picks=[next(i for i,p in enumerate(pdf) if p.get_text().startswith('4 问题一'))]
-    for needle in ['Figure 4-7.','Figure 5-1.','Figure 6-3.','参考文献\n[1]','Table C-1.']:
+    picks=[next(i for i,p in enumerate(pdf) if p.get_text().startswith('5 问题一'))]
+    for needle in ['Figure 5-7.','Figure 6-1.','Figure 7-3.','参考文献\n[1]','Table C-1.']:
         picks.append(next(i for i,p in enumerate(pdf) if needle in p.get_text()))
     preview=Image.new('RGB',(1200,870*3),'#e3e3e3')
     for j,i in enumerate(picks):

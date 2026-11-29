@@ -2,17 +2,41 @@
   "frozen_sources": [
     {
       "path": "problem1/final/reports/问题一_中文论文_V4_机制与结果图优化版.md",
-      "commit": "399c4ed"
+      "commit": "399c4ed",
+      "chapter": 5
     },
     {
       "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
-      "commit": "3f8f5b9"
+      "commit": "3f8f5b9",
+      "chapter": 6
     },
     {
       "path": "problem3/phase8/paper/第三问论文正文.md",
-      "commit": "5202935"
+      "commit": "5202935",
+      "chapter": 7
     }
   ],
   "organization_reference": "往年的优秀论文/APMCM亚太地区大学生数学建模竞赛历年优秀论文(1)/APMCM亚太地区大学生数学建模竞赛历年优秀论文/2024年优秀论文/2024年B题优秀论文.pdf",
-  "policy": "Frozen chapter sources remain research evidence; paper/论文正文.md is the only editable current manuscript."
+  "policy": "Frozen chapter sources remain research evidence; paper/论文正文.md is the only editable current manuscript.",
+  "editorial_inputs": [
+    {
+      "file": "论文模板(3)(3).docx",
+      "sha256": "6ad9f4b1081dabee237959d20719ae5635519a43d5f956b77679816684a36afb",
+      "role": "Colleague revision for editorial comparison; not the numerical authority."
+    },
+    {
+      "file": "document (1)(1).pdf",
+      "sha256": "fdd96f7c0f8bba943a349b680daceeebdff9e8f7a3d69493148b53fb1ee5f5e3",
+      "role": "Chapter 1-3 structure and argument, translated and revised in Chinese."
+    },
+    {
+      "file": "APMCM LaTeX 模板(1).zip",
+      "sha256": "57fa1db1d47d7138901491bd4e794bfb45c9f9e277d80d29566916eb5c44252f",
+      "role": "Layout reference only; example content not adopted."
+    }
+  ],
+  "pending": [
+    "Overall framework figure and final Our Work alignment",
+    "Unified notation after body and formula review"
+  ]
 }

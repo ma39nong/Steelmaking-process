@@ -1,0 +1,71 @@
+{
+  "conclusion": "采用前三章PDF的组织框架和同事稿的简洁表达，统一中文主稿仍以冻结公式、实验表和原始实现为依据，不整篇覆盖。",
+  "latex_status": {
+    "path": "problem2/final/reports/problem2_section.tex",
+    "kind": "English includable section; not a standalone paper",
+    "contains_complete_chapter_figures_tables": false
+  },
+  "overleaf_status": {
+    "project_name": "APMCM_B_Chinese",
+    "project_url": "https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a",
+    "created_separately": true,
+    "ccc_modified": false,
+    "default_entry": "Audited PDF preview",
+    "editable_export": "Prepared but not yet compiled and visually verified"
+  },
+  "review": [
+    {
+      "item": "Word表5-3",
+      "decision": "保留其对比组织方式",
+      "finding": "已直接核对原始单元格，CO线性/二次MAE分别为8.923/6.204，数值正确。"
+    },
+    {
+      "item": "Word问题一压缩稿",
+      "decision": "采用简洁总述，保留现有完整模型与验证",
+      "finding": "压缩稿省略条件性截顶估计的完整模型及较多稳定性、端到端验证证据；不能据此删除冻结方法的必要定义。"
+    },
+    {
+      "item": "Word问题二图表",
+      "decision": "保留现有十炉六类连续工艺曲线",
+      "finding": "过程流程图与四类关系图不能替代直接回答题目要求的十炉六类曲线。"
+    },
+    {
+      "item": "Word式(5-57)",
+      "decision": "不直接复制，沿用已核验表达",
+      "finding": "外层按验证炉v求和，目标仍写为C_{g,h}^{obs}，与该式的预测列P_{vri}下标不一致；统一符号时应改为同一验证炉下标。"
+    },
+    {
+      "item": "Word GRU与Ridge说明",
+      "decision": "已核对，不能依据纯文本提取认定其错误",
+      "finding": "原始Word数学结构含目标标准化记号，GRU原实现联合六输出；简化文本提取会遗漏数学重音。"
+    },
+    {
+      "item": "PDF第2章单一静态模型判断",
+      "decision": "改为待比较的问题",
+      "finding": "不能在问题分析中预先断言共享模型不足或动态组合更优。现有外层结果中部分全局候选优于Final，须与正文结论一致。"
+    },
+    {
+      "item": "PDF时间轴和实时信息边界",
+      "decision": "补充限定",
+      "finding": "统一采样坐标不等于物理无迟延同步；离线双侧补全不得直接作为实时输入，软件处理时间不等于现场端到端延迟。"
+    },
+    {
+      "item": "模板示例内容",
+      "decision": "不采纳",
+      "finding": "仅参考章节与样式。111占位、排队论示例、示例图、示例结论和参考文献不并入本题。"
+    }
+  ],
+  "implemented": [
+    "中文第1章引言及Our Work草稿",
+    "中文第2章逐问分析",
+    "中文第3章七项假设与信息边界",
+    "第4章符号说明保留待填",
+    "三问正文顺延第5-7章，图表公式及引用同步",
+    "框架图位置保留，待正文和整体图统一"
+  ],
+  "pending": [
+    "完成三问正文最终编辑后统一Framework和Our Work",
+    "逐式核对后统一Notations",
+    "完成可编辑LaTeX导出的真实字体配置、编译与版式核验后，再切换新工程的正式编译入口"
+  ]
+}
