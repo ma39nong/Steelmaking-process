@@ -29,10 +29,10 @@
     {
       "name": "02_combination_solver",
       "width_inches": 7.2,
-      "height_inches": 4.3,
-      "png_sha256": "0a8dbba4c258131cae0a16511a39214b0078932ae7bf7fb2aea2d36cb6d3653f",
-      "pdf_sha256": "423e256eb8f31279c869015edcb4eac6a26822cc1ea9715f9f8fc7e10d16dbc2",
-      "preview_sha256": "1052a5d1e1c0ec4c9c87771d3caea3ceaa6960a5c722e1288bff5d91a6a84ab3",
+      "height_inches": 3.0,
+      "png_sha256": "d84c3ecf218b64f7aeddbb81dde0f5dfe78517d4cb26fa44661b74e06d39ed9a",
+      "pdf_sha256": "06fb7a64d93a79c81a1c1ac4436b789447212be8ebc6442a1e509f3d945638aa",
+      "preview_sha256": "3c4a67d1658d1bedabf2802e0a9636541e841f726efa1ef618efa5d5467a9cee",
       "reviewed": true
     },
     {
@@ -119,7 +119,7 @@
   ],
   "checks": [
     "Figure 1 defines available optical/process information and future observation targets, without the H60 parameter list",
-    "Figure 2 shows training/inner comparison/path locking/unseen-heat prediction, without candidate routing as its main architecture",
+    "Figure 2 separates training candidate relationships from unseen-heat prediction; centered panel titles, in-box model labels, solid input edges and a dashed fitted-configuration edge",
     "Final records: 55 G and 5 E; blend 2, algorithm_stack 2, algorithm_equal 1; blend still includes adaptive local weights",
     "Curve tags: P 7, F 11, E 2 at zero lead; labels and colors independently match original Final decisions",
     "All ten unsmoothed curves per gas retained on the original primary support; line widths 1.25/1.30 pt",
@@ -127,10 +127,11 @@
     "The former global/context comparison is retained in Appendix Table A1 and all 120 heat-level values",
     "A2 retains its linear full-range scale and absent diagonal; A5 retains all existing plotted bootstrap summaries",
     "All 11 PDF previews inspected at the stated paper width; Times New Roman embedded; captions outside images",
-    "Old main Figure 5 and superseded plotting data removed, references updated"
+    "Old main Figure 5 and superseded plotting data removed, references updated",
+    "Figure 2 redesigned after actual visual inspection of LFME Fig.1 and MISAEL / Local Migration Fig.5; the five-box serial draft was discarded"
   ],
   "protected_scientific_files": 910,
   "new_fits": 0,
-  "validation_checks": 24483,
+  "validation_checks": 24492,
   "regression_tests": "Prior 108-test model-regression record retained; no retraining or model-search tests run for this display-only task"
 }

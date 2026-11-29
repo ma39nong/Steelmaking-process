@@ -112,30 +112,38 @@ class Figures:
         self.save(fig,'1','01_temporal_mapping','Available optical history and process state up to t, and raw CO/CO2 flow targets at t, t + 15 s and t + 30 s. L is candidate-specific. History dimensions and common evaluation support are defined in Section 3.1, separately from this input-output definition.')
 
     def solver(self):
-        fig,ax=plt.subplots(figsize=(7.2,4.3));ax.set(xlim=(0,100),ylim=(-1,102));ax.axis('off')
-        fig.subplots_adjust(left=.02,right=.98,bottom=.025,top=.985)
-        self.box(ax,21,87,58,13,'1  Training heats '+r'$T_i$'+' (9 heats)\nSpectra, process inputs and gas supervision',color=C['observed'],size=9)
-        self.arrow(ax,[(50,87),(50,83),(25,83),(25,78)])
-        self.arrow(ax,[(50,83),(75,83),(75,78)])
-        ax.text(50,81.6,'2  Inner LOHO: 8 fit + 1 validation',ha='center',fontsize=9,
-                bbox=dict(fc='white',ec='none',pad=1))
-        self.box(ax,3,62,43,16,'G: global candidate selection\nOptical / process / fusion / residual\n'+r'$J(G)$',color=C['observed'],size=9)
-        self.box(ax,54,62,43,16,'E: fusion-context selection\nGlobal / experts / groups / blend / stacking\n'+r'$J(E)$',color=C['domain'],size=8.8)
-        self.arrow(ax,[(25,62),(25,59),(44,59),(44,56)])
-        self.arrow(ax,[(75,62),(75,59),(56,59),(56,56)])
-        self.box(ax,14,39,72,17,'3  Lock the path for each gas and prediction lead\n'+r'$\eta=1\{J(E)<J(G)\}$'+'; ties retain G\nRefit chosen configuration on 9 training heats',color=C['observed'],size=9)
-        ax.text(1,34,'4  Predict the unseen heat',ha='left',fontsize=9.5)
-        self.box(ax,1,16,27,13,'Current / past inputs\nAs required by locked path',size=8.8)
-        self.box(ax,37,16,29,13,'Locked prediction rule\n'+r'$(1-\eta)G+\eta E$',color=C['observed'],size=9)
-        self.box(ax,75,16,24,13,r'$y_g^{pred}(t+h)$'+'\nCO / CO'+r'$_2$'+', 0 / 15 / 30 s',color=C['observed'],size=8.8)
-        self.arrow(ax,[(50,39),(50,29)])
-        self.arrow(ax,[(28,22.5),(37,22.5)])
-        self.arrow(ax,[(66,22.5),(75,22.5)])
-        self.box(ax,1,0,27,8,'Held-out gas labels',color=C['time'],size=8.5)
-        self.box(ax,42,0,57,8,'Test evaluation only',color=C['time'],size=8.7)
-        self.arrow(ax,[(28,4),(42,4)])
-        self.arrow(ax,[(87,16),(87,8)])
-        self.save(fig,'2','02_combination_solver','Four-step solution of the registered Final policy: nine training heats, inner comparison of G and E, locked branch selection/refit, and unseen-heat prediction. E is the Phase 4 Fusion-Context Selected Candidate and includes global candidates. Input use follows the chosen model. Held-out gas labels enter evaluation only; candidate routing and stacking mechanisms remain in equations and Appendix A.')
+        from matplotlib.patches import ConnectionPatch
+        fig,(train,predict)=plt.subplots(1,2,figsize=(7.2,3.0),
+            gridspec_kw={'width_ratios':[1.55,1]})
+        fig.subplots_adjust(left=.025,right=.975,bottom=.06,top=.86,wspace=.30)
+        for ax in (train,predict):
+            ax.set(xlim=(0,100),ylim=(0,100));ax.axis('off')
+        train.set_title('(a) Learn from nine training heats',pad=10,loc='center')
+        predict.set_title('(b) Predict an unseen heat',pad=10,loc='center')
+        # Heat tiles encode the independent source batches, rather than workflow steps.
+        for i in range(9):
+            x=2+i*10.8
+            self.box(train,x,80,9.6,14,'H'+str(i+1),color=C['heat'],size=9)
+            train.plot([x+4.8,x+4.8],[80,73],color=C['observed'],lw=.65)
+        train.plot([6.8,93.2],[73,73],color=C['observed'],lw=.65)
+        self.arrow(train,[(24,73),(24,65)],color=C['observed'])
+        self.arrow(train,[(76,73),(76,65)],color=C['observed'])
+        self.box(train,1,39,46,26,'G: global selection\nOptical / process / fusion\nand residual candidates',color=C['observed'],size=9)
+        self.box(train,53,39,46,26,'E: fusion-context selection\nGlobal / experts / groups\nBlend / algorithm ensembles',color=C['domain'],size=9)
+        self.arrow(train,[(24,39),(24,31),(41,31),(41,25)],color=C['observed'])
+        self.arrow(train,[(76,39),(76,31),(59,31),(59,25)],color=C['observed'])
+        self.box(train,19,3,62,22,'Inner validation: compare J(G), J(E)\nSelect G or E; refit on nine heats',color=C['observed'],size=9)
+        self.box(predict,5,73,90,21,'Current and past observations\nInputs required by selected model',color=C['observed'],size=9)
+        self.box(predict,5,38,90,23,'Selected predictor\nG or E',color=C['observed'],size=9.5)
+        self.box(predict,5,3,90,21,'CO and CO'+r'$_2$'+' flow at t + h\nh = 0, 15 or 30 s',color=C['observed'],size=9.5)
+        self.arrow(predict,[(50,73),(50,61)],color=C['observed'])
+        self.arrow(predict,[(50,38),(50,24)],color=C['observed'])
+        # Dashed edge transfers a fitted configuration, not target-heat observations.
+        fig.add_artist(ConnectionPatch(xyA=(81,14),coordsA=train.transData,
+            xyB=(5,49.5),coordsB=predict.transData,
+            arrowstyle='->',lw=1,color=C['observed'],linestyle='--',
+            connectionstyle='arc3,rad=0',clip_on=False))
+        self.save(fig,'2','02_combination_solver','Training and prediction of the Final policy. (a) Inner validation selects G or E, followed by refitting on all nine training heats, locally indexed H1-H9. (b) Current/past observations enter the selected predictor. The dashed arrow transfers its fitted configuration. Decisions are gas- and lead-specific; ties retain G. E may be a global or combined candidate.')
 
     def spectra(self):
         examples=self.d.spectral_examples();fig,axs=plt.subplots(1,2,figsize=(7.2,3.35))
@@ -317,14 +325,24 @@ class Figures:
         pd.DataFrame(summary).to_csv(P/'tables/plot_rapid_intervals.csv',index=False)
         self.save(fig,'A6','A6_residual_diagnostics','Final-policy residual distributions and ordinary versus rapid-change errors on common support. Boxes show within-heat median and interquartile range with 1.5-IQR whiskers; outliers are omitted from the drawing, not from error calculations. Rapid intervals use the frozen training-derived thresholds. Thin gray lines are heats; the thick black diamond line joins equal-heat RMSE means.',placement='附录')
 
-    def finish(self):
-        self.d.finish();manifest=P/'audit/figure_data_manifest.json'
+    def finish(self, selected_only=False):
+        manifest=P/'audit/figure_data_manifest.json'
+        rendered=list(self.entries)
+        if selected_only:
+            previous=pd.read_csv(P/'tables/figure_registry.csv').to_dict('records')
+            replacements={r['figure']:r for r in rendered}
+            self.entries=[replacements.get(str(r['figure']),r) for r in previous]
+            previous_fonts=json.loads((P/'audit/figure_fonts.json').read_text())['new_figures']
+            font_replacements={r['name']:r for r in self.font_checks}
+            self.font_checks=[font_replacements.get(r['name'],r) for r in previous_fonts]
+        else:
+            self.d.finish()
         for row in self.entries:row['data_sha256']=sha(manifest);row.pop('sources',None)
         pd.DataFrame(self.entries).to_csv(P/'tables/figure_registry.csv',index=False)
         dump(P/'audit/figure_fonts.json',dict(shared_config=FONT_INFO,semantic_palette=C,input_role_colors=ROLE_COLORS,new_figures=self.font_checks))
         # One current preview per figure, rasterized from its exported PDF at paper width.
         previews=OUT/'previews';previews.mkdir(exist_ok=True)
-        for row in self.entries:
+        for row in rendered:
             name=Path(row['png']).stem
             subprocess.run(['pdftoppm','-singlefile','-scale-to-x','1000','-scale-to-y','-1','-png',str(OUT/f'{name}.pdf'),str(previews/name)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         valid={Path(r['png']).stem for r in self.entries}
@@ -332,14 +350,22 @@ class Figures:
             if path.is_file() and (path.name=='layout_preview.png' or (path.suffix in ['.png','.svg','.pdf'] and path.stem not in valid)):path.unlink()
         for path in previews.glob('*.png'):
             if path.stem not in valid:path.unlink()
-        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n当前正文四小节、五图，附录六图。图1定义输入时钟，图2展示四步求解流程，图3—4呈现全部十炉及P/F/E输入身份，图5比较不同信息源对应策略。图内英文及数字统一真实Times New Roman，整图图题保留在可编辑正文。\n\n'+
+        (P/'notes/论文图表清单.md').write_text('# 第三问论文图表清单\n\n当前正文四小节、五图，附录六图。图1定义输入时钟，图2区分训练中的模型关系与未见炉次预测，图3—4呈现全部十炉及P/F/E输入身份，图5比较不同信息源对应策略。图内英文及数字统一真实Times New Roman，整图图题保留在可编辑正文。\n\n'+
             '\n\n'.join(f"## Figure {r['figure']}\n\n{r['caption']}\n\n位置：{r['placement']}；[PNG](../{r['png']})；[SVG](../{r['png'][:-4]}.svg)；[PDF](../{r['png'][:-4]}.pdf)。" for r in self.entries)+
             '\n\nVIP与H图复用[补充研究图集](../../research/reference_supplement/figures/)，不复制数值或图片。数据来源与本机绘图CSV见[绘图数据清单](../audit/figure_data_manifest.json)。全部十炉原始观测与逐帧绘图值仅存本地缓存，未上传Git。\n')
-        print('Five main figures and six appendix figures exported with embedded Times New Roman')
+        print(f'{len(rendered)} figures exported; {len(self.entries)} retained in the current registry')
 
 
 def run():
     f=Figures();f.temporal();f.solver();f.all_heat_curves();f.information_sources();f.spectra();f.transfer();f.controlled();f.representative();f.expert_appendix();f.residual_appendix();f.finish()
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--figure',choices=['2'],help='Regenerate Figure 2 without changing other exports or source data')
+    args=parser.parse_args()
+    if args.figure=='2':
+        f=Figures();f.solver();f.finish(selected_only=True)
+    else:
+        run()

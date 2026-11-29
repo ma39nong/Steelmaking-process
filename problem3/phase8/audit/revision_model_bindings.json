@@ -30,10 +30,10 @@
   },
   "E_display_name": "Phase 4 Fusion-Context Selected Candidate",
   "main_solver_steps": [
-    "nine training heats",
-    "inner G/E comparison",
-    "locked branch and refit",
-    "unseen heat prediction"
+    "nine training heats and G/E candidates",
+    "inner selection and nine-heat refit",
+    "selected configuration transferred to predictor",
+    "current/past observations to selected predictor to gas outputs"
   ],
   "candidate_routing_input_edges": [
     "expert predictions",

@@ -135,7 +135,7 @@ def run():
     second=(P/'figures/02_combination_solver.svg').read_text()
     check(all(v in first for v in ['Spectral history','Process state','Input cutoff','Gas-flow targets']), 'temporal_figure_input_identities')
     check(not any(v in first for v in ['Phase2_H60','264-D','32 / 64 / 112']), 'temporal_figure_avoids_experiment_parameters')
-    check(all(v in second for v in ['Training heats','Inner LOHO','Lock the path','Predict the unseen heat','Test evaluation only']), 'solver_four_step_flow')
+    check(all(v in second for v in ['Learn from nine training heats','Predict an unseen heat','G: global selection','E: fusion-context selection','Selected predictor','Inner validation']), 'solver_training_prediction_relationships')
     check(not any(v in second for v in ['State distances','Current weights','softmax','Expert predictions']), 'candidate_routing_not_the_Final_main_diagram')
     figures = pd.read_csv(P/'tables/figure_registry.csv')
     check(len(figures)==11 and figures.placement.eq('正文').sum()==5, 'figure_registry_roles')

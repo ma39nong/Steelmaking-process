@@ -79,7 +79,7 @@ def run():
                   H60_dimensions={str(k):int(v) for k,v in dims.history_feature_dim.value_counts().items()},H60_selections=counts,
                   source_start_index=59,source_end='N-121 inclusive',horizons_s=[0,15,30],q2_label_shift=False),
         E_display_name='Phase 4 Fusion-Context Selected Candidate',
-        main_solver_steps=['nine training heats','inner G/E comparison','locked branch and refit','unseen heat prediction'],
+        main_solver_steps=['nine training heats and G/E candidates', 'inner selection and nine-heat refit', 'selected configuration transferred to predictor', 'current/past observations to selected predictor to gas outputs'],
         candidate_routing_input_edges=['expert predictions','state distances'],
         dynamic_weight_edges=['state distances -> weights','training reliability -> weights','weights -> selected E','expert predictions -> selected E'],
         test_label_edges=['test evaluation only'],

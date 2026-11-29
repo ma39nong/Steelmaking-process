@@ -10,7 +10,7 @@
 - [数学推导](notes/数学推导与模型定位.md)与[Final数学表达](../research/reference_supplement/final_strategy_math.md)：模型身份、权重优化和实际选择规则。
 - [四节正文论证审查](notes/四节正文论证审查.md)：第二问衔接、候选包含关系、Final与外层最优行的区别，以及公式和图表职责。
 
-正文主线：由当前与历史观测定义动态监督映射，以训练内约束组合与G/E决策求解，在全部十炉上检验，再解释共享程度和条件信息贡献。图1只定义截至t的光谱/工艺输入与t+h目标，窗口参数留在公式中；图2展示训练、内选、锁定路径和未见炉次预测四步，候选路由留在公式与附录。十炉曲线标注P/F/E实际输入身份，图5比较时间、光谱、工艺、融合与Final策略。
+正文主线：由当前与历史观测定义动态监督映射，以训练内约束组合与G/E决策求解，在全部十炉上检验，再解释共享程度和条件信息贡献。图1只定义截至t的光谱/工艺输入与t+h目标，窗口参数留在公式中；图2用两个并列面板区分训练中的G/E候选关系与未见炉次预测，候选路由留在公式与附录。十炉曲线标注P/F/E实际输入身份，图5比较时间、光谱、工艺、融合与Final策略。
 
 ## 可复现数值与来源
 
@@ -28,6 +28,8 @@
 /home/user/.cache/apmcm-b/venv-q3/bin/python -m problem3.phase8.src.figures
 /home/user/.cache/apmcm-b/venv-q3/bin/python -m problem3.phase8.src.verify
 ```
+
+单独重画图2可运行`/home/user/.cache/apmcm-b/venv-q3/bin/python -m problem3.phase8.src.figures --figure 2`，其余图和绘图数据清单保持原样。
 
 上述入口只读取已保存结果、绑定文字表格和绘图，没有模型拟合。共享字体配置要求真实Times New Roman；PDF嵌入字体并逐图验收。图内英文，整图图题在可编辑正文中；一张图只保留一份PDF版宽预览，已替代图的旧路径不再由入口生成。
 
