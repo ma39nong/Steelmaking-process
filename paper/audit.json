@@ -1,0 +1,93 @@
+{
+  "frozen_sources": [
+    {
+      "path": "problem1/final/reports/问题一_中文论文_V4_机制与结果图优化版.md",
+      "sha256": "55d5cda051318edfb9cb5b7cd2ff34743e22a67d406ad21323e22407acab4ece"
+    },
+    {
+      "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
+      "sha256": "a7580842d96c8ad69b451e6bb51098b9336f037a065cc8d0f0bb9b14a1c32d62"
+    },
+    {
+      "path": "problem3/phase8/paper/第三问论文正文.md",
+      "sha256": "af8707be545ec867ff91d067644d9d743e6772dd87c1fffc72d2aa948386622e"
+    }
+  ],
+  "main_results": [
+    {
+      "question": 1,
+      "decimal_values": 239,
+      "tables": 6,
+      "display_equations": 23,
+      "unchanged": true
+    },
+    {
+      "question": 2,
+      "decimal_values": 186,
+      "tables": 6,
+      "display_equations": 8,
+      "unchanged": true
+    },
+    {
+      "question": 3,
+      "decimal_values": 141,
+      "tables": 4,
+      "display_equations": 17,
+      "unchanged": true
+    }
+  ],
+  "appendix_code": [
+    {
+      "path": "paper/code/q1_solver.py",
+      "sha256": "e506fcab110c011d72214429a919bfafab9eb73863afdd74b15584e0223e2bb8",
+      "executed_from_archive": true
+    },
+    {
+      "path": "paper/code/q2_process.py",
+      "sha256": "7de799fcea5ed1bcc5a954d9043d8bacd38a9b010a1ba45b9c4d88408a12ad1b",
+      "executed_from_archive": true
+    },
+    {
+      "path": "paper/code/q3_weights.py",
+      "sha256": "0e350f1b6514ca46d1eeb5d6d88fec04a5f3a26b14851ad9911b07e51feb2193",
+      "executed_from_archive": true
+    }
+  ],
+  "code_checks": [
+    "Q1 core solver: finite rank-four completion verified.",
+    "Q2 derivative and cumulative emission verified.",
+    "Q3 nonnegative OOF sum-one weights verified."
+  ],
+  "support_archive": {
+    "archive": "supporting_materials.zip",
+    "files": 549,
+    "bytes": 17243802,
+    "sha256": "699e4f9e5ee898f73a157c176c189ab6556be881fb1e5cbd4e679f5e7d548e8b",
+    "excluded": [
+      "original data",
+      "fonts",
+      "credentials",
+      "model checkpoints",
+      "temporary files"
+    ],
+    "code_is_identical_to_pdf_appendix": true
+  },
+  "pdf": {
+    "pages": 56,
+    "figures": 18,
+    "references": 14,
+    "ascii_span_fonts": {
+      "TimesNewRomanPSMT": 32558,
+      "TimesNewRomanPS-BoldMT": 4179
+    },
+    "overflow": []
+  },
+  "preview_pages": [
+    4,
+    22,
+    25,
+    38,
+    43,
+    54
+  ]
+}

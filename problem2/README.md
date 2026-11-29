@@ -1,5 +1,9 @@
 # Problem 2
 
+<!-- unified-paper -->
+
+**main合稿后的当前论文入口：** [统一正文](../paper/论文正文.md) · [统一PDF](../paper/论文.pdf)。以下分问生成器与稿件为冻结研究记录；当前论文不再由旧生成器维护。
+
 当前定稿入口为 `python -m problem2.src.final_delivery`，配置见 [final_analysis.json](configs/final_analysis.json)。[中文正式章节](final/reports/问题二_中文论文_正式章节版.md)包含九张统计表、六组核心图；[最终验收](final/reports/第二问最终验收报告.md)给出十炉接口检查。时滞算法开发暂停，正式V2保留，尚未验证流量—时滞物理函数。
 
 本目录实现 APMCM 2026 B 题第二问的工艺信号分析。输入是十炉原始 XLSB；输出是连续工艺信号、氧枪流量、累计烟气排放、可靠性筛选后的局部响应时滞、时间映射和可供后续问题调用的 NPZ 接口。原始 XLSB 只读读取，所有结果写入 `problem2/final/`。
