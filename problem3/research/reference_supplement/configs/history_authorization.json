@@ -1,0 +1,10 @@
+{
+  "diagnostic_mode": "retrospective_sampling_clock",
+  "raw_past_values_confirmed": true,
+  "raw_history_available": false,
+  "observation_timestamp_is_availability_time": false,
+  "actual_arrival_times_present": false,
+  "source": "User supplementary reply: sampling-time retrospective diagnostic is authorized even without arrival times; strictly separate from Final and real-time deployment",
+  "research_scope": "offline retrospective incremental-information diagnosis only",
+  "input_clock": "0.5*(sequence-sequence0); past raw observations only; actual packet/measurement arrival not recorded"
+}
