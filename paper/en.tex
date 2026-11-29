@@ -1,4 +1,4 @@
-% Editable Chinese manuscript exported from manuscript.md.
+% English submission manuscript. Edited independently of the Chinese working draft.
 % Compiler: XeLaTeX. Real Times New Roman must be available.
 % Genuine template typesetting; no embedded preview PDF.
 \PassOptionsToPackage{no-math}{fontspec}
@@ -30,21 +30,25 @@
 \normalem
 \tihao{B}
 \baominghao{apmcm26307466}
+% Place the official summary-sheet label below the paper title.
+\patchcmd{\abstract}{\begin{center} \the\year\ APMCM summary sheet \end{center}}{}{}{\PackageError{EnglishLayout}{Cannot relocate summary label}{Check the template abstract environment.}}
+\patchcmd{\abstract}{\begin{center} \the\year\ APMCM summary sheet \end{center}}{}{}{\PackageError{EnglishLayout}{Cannot relocate summary label}{Check the template abstract environment.}}
 \begin{document}
 \pagestyle{frontmatterstyle}
 \begin{abstract}
-\begin{center}\Large\bfseries Spectral and Process Time-Series Modeling for Basic Oxygen Steelmaking and Cross-Heat Off-Gas Prediction\end{center}
-\noindent\hspace*{2em}To address spectral anomalies, discrete updates of process signals, and differences between heats in basic oxygen steelmaking, this study uses 13,589 frames of spectral and process records from ten heats sampled at 0.5 s intervals. Models are developed for \textbf{continuous spectral reconstruction, oxygen supply--off-gas relationship analysis, and cross-heat off-gas prediction}, and evaluated through controlled experiments, numerical consistency checks, and whole-heat holdout validation.
+\begin{center}\Large\bfseries Temporal Modeling of Spectral and Process Signals for Cross-Heat Flue-Gas Prediction in Converter Steelmaking\end{center}
+\begin{center}\the\year\ APMCM summary sheet\end{center}
+\noindent\hspace*{2em}Flame spectra and process records describe complementary aspects of converter steelmaking. Using 13,589 frames from ten heats sampled at 0.5 s intervals, this study develops models for \textbf{continuous spectral reconstruction, oxygen--off-gas relationship analysis, and cross-heat prediction}, evaluated through controlled experiments, consistency checks, and whole-heat holdouts.
 
-\textbf{For Problem 1}, an adaptive anomaly score combines temporal and wavelength neighborhoods with a low-rank background to distinguish local anomalies from persistent spectral lines. \textbf{Rank-4 Huber robust low-rank completion} estimates anomalous nodes, while observation fidelity and local support constraints preserve valid records. A continuous bilinear function is then constructed on the actual time and nonuniform wavelength coordinates. In the ten heats, 1,043 nodes are repaired, accounting for 0.00375\% of all observations. In controlled contamination tests, the root mean square error in contaminated regions \textbf{decreases by 63.76\%}. Masking and downsampling tests on the actual coordinates further verify recovery and continuous reconstruction performance.
+\textbf{For Problem 1}, temporal, wavelength, and low-rank evidence distinguish local anomalies from persistent spectral lines. \textbf{Rank-4 Huber completion}, observation fidelity, and local support constraints repair anomalous nodes; bilinear interpolation on actual coordinates yields continuous spectra. Only 1,043 nodes (0.00375\% of observations) are modified, with no frames deleted. The final pipeline reduces contaminated-region RMSE from 6,510.69 to 2,359.80 counts, a \textbf{63.76\% reduction}. Masking and coordinate-based downsampling tests further validate reconstruction.
 
-\textbf{For Problem 2}, Hampel anomaly detection, shape-preserving PCHIP reconstruction, Savitzky--Golay smoothed differentiation, and trapezoidal integration yield six types of continuous process curves: oxygen lance flow rate, cumulative oxygen consumption, and instantaneous flow rates and cumulative emissions of CO and CO\textsubscript{2}. After reintegration of the reconstructed oxygen lance flow rate, the absolute relative consistency errors in total oxygen supply are all \textbf{below 0.08\%}. Common-trend controls, oxygen consumption progress intervals, and multiscale increment analysis characterize overall emission trends and local dynamic relationships. At 10 and 20 s scales, the cross-heat median correlations between detrended increments of CO\textsubscript{2} emissions and oxygen consumption are 0.565 and 0.644, respectively; in nine heats, both exceed the corresponding CO correlations. Local cross-correlation analysis identifies 13 candidate windows for CO and 11 for CO\textsubscript{2}, characterizing candidate response lags under different oxygen supply conditions.
+\textbf{For Problem 2}, Hampel screening, PCHIP reconstruction, Savitzky--Golay differentiation, and trapezoidal integration produce six continuous process curves. Reintegration gives absolute relative total-oxygen consistency errors \textbf{below 0.08\%} in every heat. Common-trend controls and multiscale increments distinguish accumulation from local association. At 10 and 20 s scales, median detrended increment correlations for CO\textsubscript{2} and oxygen consumption are 0.565 and 0.644, exceeding CO in nine heats at each scale. Local cross-correlation identifies 13 CO and 11 CO\textsubscript{2} candidate windows for flow-stratified response analysis.
 
-\textbf{For Problem 3}, current and historical spectra provide radiative intensity, relative spectral shape, and recent variation features. Together with process information such as time and cumulative oxygen consumption, these features are used to compare spectral-only, process-only, and fusion predictors. Feature processing, candidate selection, and constrained model combination are performed within the training heats. \textbf{Nested leave-one-heat-out validation} evaluates cross-heat prediction. At zero lead time (concurrent estimation), the equally weighted ten-heat RMSEs for CO and CO\textsubscript{2} are 6.5995 and 2.3240 m\textsuperscript{3}/s, respectively, with mean paired improvements over matched time-trend baselines of \textbf{20.31\% and 41.15\%}. At a 30 s lead time, the improvements remain 12.08\% and 30.81\%. Input comparisons indicate that process state provides the primary predictive information, while the additional value of spectral history and model combination depends on the gas, baseline, and input conditions.
+\textbf{For Problem 3}, spectral-only, process-only, and fusion predictors use current and past observations. \textbf{Nested leave-one-heat-out validation} confines feature processing, candidate selection, and constrained combination to training heats. At zero lead (concurrent estimation), equal-heat RMSEs for CO and CO\textsubscript{2} are 6.5995 and 2.3240 m\textsuperscript{3}/s. Mean paired improvements over matched time-trend baselines are \textbf{20.31\% and 41.15\%}, remaining 12.08\% and 30.81\% at a 30 s lead. Input comparisons identify process state as the primary predictive information source, with conditional contributions from spectral history and model combination.
 
-The study establishes a continuous representation of spectra, distinguishes dynamic process relationships, and predicts off-gas flow rates in unseen heats, providing computational methods and quantitative evidence for process state analysis and advance off-gas prediction in basic oxygen steelmaking.
+Together, the models provide continuous process representations, distinguish scale-dependent oxygen--off-gas associations, and support advance prediction in unseen heats while respecting the information boundaries of offline reconstruction and causal prediction.
 
-\keywords{Flame spectra\enspace Robust low-rank completion\enspace Oxygen supply--off-gas relationship\enspace Cross-heat prediction\enspace Spectral and process information fusion}
+\keywords{Flame spectra\enspace Robust low-rank completion\enspace Oxygen--off-gas relationship\enspace Cross-heat prediction\enspace Information fusion}
 \end{abstract}
 \newpage\tableofcontents\newpage
 \pagestyle{mainmatterstyle}\setcounter{page}{1}
@@ -52,11 +56,11 @@ The study establishes a continuous representation of spectra, distinguishes dyna
 
 \subsection{Problem Background}\label{ux95eeux9898ux80ccux666f}
 
-Basic oxygen steelmaking involves oxidation reactions, mass transfer, and energy exchange at high temperatures. During oxygen blowing, the molten bath state and reaction progress influence both the radiative intensity and spectral shape of the flame at the converter mouth, as well as the generation and emission of CO and CO\textsubscript{2}. Characterizing the steelmaking state using flame spectra and process records helps establish quantitative relationships between process observations and off-gas information. Previous studies have used spectral features to predict converter temperature and carbon content\paperCite{[\hyperlink{ref-1}{1}]}, demonstrating the potential of spectroscopy for modeling steelmaking states.
+In converter steelmaking, oxidation, mass transfer, and energy exchange influence both flame radiation and CO/CO\textsubscript{2} generation. Flame spectra and process records therefore provide complementary observations of process evolution. Spectral features have previously been used to predict converter temperature and carbon content\paperCite{[\hyperlink{ref-1}{1}]}, motivating their use in process modeling.
 
-Spectra at the converter mouth provide noncontact measurements of radiation, whereas off-gas records may reflect the combined effects of reactions, transport, sampling, and instrument response. Discrete sampling, local anomalies, and inter-heat differences complicate modeling: spectral anomalies disrupt local time--wavelength structure, shared growth in cumulative quantities can inflate apparent correlations, and distribution shifts between heats can impair model transfer.
+Noncontact spectra and off-gas measurements reflect different sensing mechanisms. Local anomalies disrupt spectral structure, shared accumulation can inflate correlations, and inter-heat distribution shifts complicate prediction. Off-gas records may also include reaction, transport, sampling, and instrument delays.
 
-Using data from ten heats, this study addresses continuous spectral reconstruction, process variable calculation and response analysis, and dynamic cross-heat off-gas prediction. The models must establish how to process observations, interpret process relationships, and determine whether currently observable information supports prediction in unseen heats.
+This study addresses continuous reconstruction, oxygen--off-gas relationships, and prediction in unseen heats using ten heats of spectral and process data.
 
 \subsection{Problem Restatement}\label{ux95eeux9898ux91cdux8ff0}
 
@@ -77,9 +81,9 @@ Using the spectral and process data in Attachments 1--10, the following tasks ar
 
 This paper addresses three tasks: continuous spectral reconstruction, process dynamics analysis, and cross-heat prediction. The overall framework is illustrated in \hyperlink{fig-1-1}{Figure~1-1}. AI assistance was used to organize and refine the text of this section\paperCite{[\hyperlink{ref-2}{2}]}.
 
-First, temporal, wavelength, and low-rank background evidence is combined to identify local anomalies. Huber robust low-rank completion estimates nodes requiring repair, and observation fidelity, local support, and bilinear interpolation yield continuous spectra. Second, robust anomaly detection, shape-preserving reconstruction, smoothed differentiation, and numerical integration yield six types of process curves. Common-trend controls, multiscale increments, and local cross-correlation are then used to analyze oxygen consumption relationships and candidate lags. Third, current and historical features are constructed exclusively from spectral and process observations available up to the prediction time. Global mappings and constrained combinations are selected within training heats, and prediction performance is evaluated using whole-heat holdouts, input ablations, and frame-by-frame replay.
+Local and low-rank evidence guide anomaly repair and continuous spectral reconstruction. Robust process reconstruction then supports integration, differentiation, and multiscale relationship analysis. Independently, current and past raw observations supply causal predictive features; training-only selection and whole-heat holdouts evaluate cross-heat generalization.
 
-The three problems share heat identifiers, coordinates, and variable definitions while retaining distinct information boundaries. Problems 1 and 2 permit offline analysis with two-sided neighborhoods, whereas Problem 3 constructs causal inputs from raw observations. Since the candidate lags in Problem 2 lack independent physical confirmation, Problem 3 retains the original target timestamps and evaluates different prediction horizons separately.
+The tasks share heat identifiers, coordinates, and variable definitions. Problems 1--2 permit two-sided offline processing; Problem 3 uses only observations available by prediction time and retains the original gas timestamps.
 
 \begin{figure}[!htbp]\centering
 \hypertarget{fig-1-1}{}
@@ -91,21 +95,21 @@ The three problems share heat identifiers, coordinates, and variable definitions
 
 \subsection{Analysis of Problem 1}\label{ux95eeux9898ux4e00ux5206ux6790}
 
-The key to Problem 1 is to distinguish local contamination, persistent spectral lines, and possible upper-range clipping before constructing a continuous function from repaired discrete nodes. Intensity scales vary across wavelength bands and steelmaking stages. A fixed amplitude threshold may therefore miss anomalies or incorrectly modify valid observations, while smoothing the entire spectrum may attenuate genuine narrow peaks and rapid variations.
+Problem 1 must distinguish local anomalies, persistent spectral lines, and suspected clipping. Variable intensity scales require local calibration; indiscriminate smoothing can suppress genuine peaks.
 
-Local temporal and wavelength references are first constructed on the actual coordinates. Deviations are calibrated using local robust scales, supplemented by a common low-rank background and spectral-line persistence. Robust low-rank completion is applied to the identified repair set, leaving all other records unchanged. Suspected clipping is flagged separately and estimated conditionally. Bilinear interpolation on the actual nonuniform grid provides a continuous representation; anomaly injection, masking, and downsampling on actual coordinates evaluate detection, completion, and continuous query performance, respectively.
+Actual-coordinate neighborhood references and a low-rank background identify a restricted repair set. Valid observations remain unchanged. Injection, masking, and downsampling tests evaluate detection, completion, and continuous interpolation separately.
 
 \subsection{Analysis of Problem 2}\label{ux95eeux9898ux4e8cux5206ux6790}
 
-Problem 2 first concerns the differential and integral relationships among process variables. Oxygen lance flow rate is estimated from the rate of change of cumulative oxygen consumption, while cumulative emissions of both gases are obtained by integrating their instantaneous volumetric flow rates. Differentiation amplifies discrete updates in cumulative records, whereas interpolation and smoothing may attenuate short-lived responses. Flow stability, cumulative consistency, and preservation of local dynamics must therefore be evaluated together.
+Problem 2 derives oxygen flow from cumulative consumption and gas emissions from instantaneous flow. Discrete updates amplify differentiation noise, making stability, integral consistency, and short-response preservation essential checks.
 
-The oxygen consumption--emission relationship also involves nonstationary trends. High correlation between cumulative quantities does not necessarily indicate strong local association. Constant-emission references, detrending, multiscale increments, and equal oxygen consumption progress intervals help distinguish these effects. Candidate lags are estimated by local cross-correlation of dynamic components, and their identifiability is assessed through screening coverage, overlapping-window checks, and injection of known signals. Flow-rate strata describe the candidate results without interpreting statistical offsets directly as independent physical transport times.
+Common-trend controls, detrended increments, and equal oxygen-progress intervals distinguish accumulation from local association. Local cross-correlation yields candidate lags; overlapping-window checks and known-delay injection assess their interpretability.
 
 \subsection{Analysis of Problem 3}\label{ux95eeux9898ux4e09ux5206ux6790}
 
-Problem 3 concerns dynamic soft sensing and cross-heat generalization under temporal information constraints. Current spectra characterize radiative states, historical windows capture recent variations, and time and cumulative oxygen consumption indicate process progress. Differences in mappings across heats require whole-heat holdout validation. Training goodness of fit alone cannot establish predictive performance, nor can dynamic combinations be assumed superior to shared models.
+Problem 3 compares spectral-only, process-only, and fusion predictors under causal information constraints. Whole-heat holdouts assess transfer across varying heat distributions.
 
-Spectral-only, process-only, and fusion candidates are constructed. In addition to global mappings, single-heat experts, grouped models, and nonnegative normalized combinations are considered. Feature standardization, projections, hyperparameters, and candidate selection are determined within training heats; concurrent estimation and positive-horizon prediction are evaluated separately on held-out heats. The offline completion in Problem 1 uses two-sided observations and cannot directly serve as real-time prediction input. Candidate lags from Problem 2 likewise cannot replace original off-gas labels. Comparisons on matched evaluation support, fixed-model input ablations, and frame-by-frame replay distinguish prediction errors, conditional information contributions, and software processing time.
+Global mappings, single-heat experts, and constrained combinations are selected entirely within training heats. Matched-support comparisons, fixed-model ablations, and frame-by-frame replay assess accuracy, information contributions, and computational performance. Offline reconstructions and candidate physical lags do not redefine the prediction inputs or labels.
 
 \section{Model Assumptions}\label{ux6a21ux578bux5047ux8bbe}
 
@@ -133,11 +137,12 @@ Spectral-only, process-only, and fusion candidates are constructed. In addition 
 In this paper, h denotes the heat, and \(\tau_p\) denotes the prediction horizon in Problem 3. The candidate response lag in Problem 2 is denoted by \(\widehat\tau\) and has a distinct meaning. Symbols shared across sections are listed in the table; local variables are defined near their respective equations.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-4-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.64}}
   >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}@{}}
-\caption*{\hypertarget{tab-4-1}{}\textbf{Table 4-1 Common notation and units}}\\
+\caption*{\textbf{Table 4-1 Common notation and units}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Symbol
@@ -186,10 +191,6 @@ To address spectral anomalies and continuous reconstruction for ten heats, the d
 
 The data in Attachments 1--10 are organized by time and wavelength. Let the spectral matrix of heat \(h\) be \(Y_{h} = (Y_{ij}^{(h)}) \in \mathbb{R}^{n_{h} \times 2047}\), where \(n_{h}\) is the number of sampled frames and \(Y_{ij}^{(h)}\) is the recorded light intensity in counts at time \(t_{i}\) and wavelength \(\lambda_{j}\). The ten heats contain 13,589 frames sampled at 0.5 s intervals. The wavelength ranges of groups 6B and 6C are 340.535---1027.963 nm and 339.390---1023.303 nm, respectively. Wavelength spacings are nonuniform, and subsequent calculations use the actual time and wavelength coordinates.
 
-Detailed results are listed in \hyperlink{tab-A-9}{Table~A-9} of \hyperlink{app-A}{Appendix~A}.
-
-The complete illustration is provided in \hyperlink{fig-A-3}{Figure~A-3} of \hyperlink{app-A}{Appendix~A}.
-
 \hyperlink{fig-A-3}{Figure~A-3}(a) shows that the spectra comprise a broadband background superimposed with local spectral peaks. Intensity and spectral shape differ between the two heat groups. \hyperlink{fig-A-3}{Figure~A-3}(c) and (d) show that the amplitudes of background and peak variations differ between dark and bright periods, indicating the need for local fluctuation scales in anomaly detection. Under a consistent sampling protocol, adjacent-wavelength correlations exceed 0.9995, and adjacent-time correlations range from 0.5945 to 0.8560. Correlations in both directions provide a basis for local predictive references.
 
 To examine the common spectral structure, the original matrix of each heat is sampled every eight frames to obtain \(Y_{h,s}\). Singular value decomposition is performed, and the cumulative energy fraction of the first \(r\) components is defined as follows:
@@ -206,7 +207,7 @@ E_h(r)=\frac{\sum_{k=1}^r\sigma_{h,k}^2}{\sum_{k=1}^{p_h}\sigma_{h,k}^2}
 \tag{5-2}
 \]
 
-Here, \(\sigma_{h,k}\) denotes the singular values in descending order and \(p_{h}\) is their number. As shown in \hyperlink{fig-A-3}{Figure~A-3}(b), the cumulative energy of the first four components exceeds 99.95\% for all ten heats, indicating that the principal spectral structure is concentrated in a few common components. Low-rank energy guides background selection but does not justify removing genuine low-energy narrow spectral lines. A rank-4 model is therefore used to estimate the spectral background, supplemented by local information in time and wavelength for anomaly detection and repair.
+Here, \(\sigma_{h,k}\) are descending singular values and \(p_h\) is their count. Four components explain over 99.95\% of energy in every heat (\hyperlink{fig-A-3}{Figure~A-3}b). Rank four models the common background; neighborhood evidence and observation fidelity protect low-energy narrow lines.
 
 \subsubsection{Adaptive Multi-Evidence Anomaly Treatment}\label{ux57faux4e8eux81eaux9002ux5e94ux591aux8bc1ux636eux7684ux5f02ux5e38ux503cux5904ux7406}
 
@@ -236,7 +237,7 @@ h_\eta(u)=\begin{cases}\tfrac12u^2,&|u|\le\eta,\\\eta|u|-\tfrac12\eta^2,&|u|>\et
 \tag{5-5}
 \]
 
-At each projected gradient step, truncated SVD retains four components, with backtracking ensuring objective descent. After rescaling to the recorded scale, estimates are projected onto a nonnegative local support interval defined by the nearest retained observations. Checkpoints at 600 and 1200 iterations are compared. Nodes with changes exceeding 65.535 counts or without paired checkpoints fall back to bidirectional local linear estimates. Denoting the final repaired value by \(\widetilde Y_{ij}\), the output matrix is
+Truncated SVD and backtracking solve the rank-constrained problem. Rescaled estimates are constrained to nonnegative local support. Nodes changing by more than 65.535 counts between 600/1200-iteration checkpoints, or lacking paired checkpoints, use bidirectional local linear estimates. The final matrix is
 
 \hypertarget{eq-5-6}{}
 \[
@@ -244,7 +245,7 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 \tag{5-6}
 \]
 
-Only anomalous nodes in the repair set are replaced; all remaining records retain their original values. The 14,805 suspected clipped records remain in the recorded-scale surfaces. Conditional estimates above the measurement range are excluded from the final reconstruction; the estimation and derivation are provided in \hyperlink{app-A}{Appendix~A}.
+Only \(\mathcal A\) is modified. All 14,805 suspected clipped records retain their recorded values; conditional above-range estimates are reported separately in \hyperlink{app-A}{Appendix~A}.
 
 \hyperlink{fig-5-2}{Figure~5-2} illustrates the treatment of two representative node types. An isolated spike deviates from neighborhood trends in both time and wavelength and returns to the local variation range after repair. A persistent spectral peak exhibits coherent responses across adjacent times and channels, with coincident curves before and after treatment. These examples distinguish anomaly repair from preservation of genuine peaks. The distribution of all repaired nodes and fallback magnitudes is further illustrated in the diagnostic plots in \hyperlink{app-A}{Appendix~A}.
 
@@ -260,43 +261,15 @@ Only anomalous nodes in the repair set are replaced; all remaining records retai
 
 After anomaly repair, matrix \(D\) contains the spectral intensity at each sampling node. To describe variations between nodes, bilinear interpolation is performed on the actual time--wavelength grid, reconstructing discrete records as a continuous spectral surface\paperCite{[\hyperlink{ref-8}{8}]}.
 
-Consider a single heat. For any query point \((t,\lambda)\), identify the enclosing cell \(\lbrack t_{i},t_{i + 1}\rbrack \times \lbrack\lambda_{j},\lambda_{j + 1}\rbrack\). Its relative positions along the two dimensions are defined as
+For a query in cell \([t_i,t_{i+1}]\times[\lambda_j,\lambda_{j+1}]\), define \(\alpha=(t-t_i)/(t_{i+1}-t_i)\) and \(\beta=(\lambda-\lambda_j)/(\lambda_{j+1}-\lambda_j)\). The continuous function is
 
 \hypertarget{eq-5-7}{}
 \[
-\alpha=\frac{t-t_i}{t_{i+1}-t_i}
+\begin{aligned}\widehat F(t,\lambda)={}&(1-\alpha)(1-\beta)D_{ij}+\alpha(1-\beta)D_{i+1,j}\\&+(1-\alpha)\beta D_{i,j+1}+\alpha\beta D_{i+1,j+1}.\end{aligned}
 \tag{5-7}
 \]
 
-\hypertarget{eq-5-8}{}
-\[
-\beta=\frac{\lambda-\lambda_j}{\lambda_{j+1}-\lambda_j}
-\tag{5-8}
-\]
-
-where \(\alpha,\beta \in \lbrack 0,1\rbrack\). The denominators use actual coordinate spacings, directly accounting for nonuniform wavelength sampling. Using the intensities at the four cell corners, the continuous spectral function is constructed as
-
-\hypertarget{eq-5-9}{}
-\[
-\begin{aligned}\widehat F(t,\lambda)={}&(1-\alpha)(1-\beta)D_{ij}+\alpha(1-\beta)D_{i+1,j}\\&+(1-\alpha)\beta D_{i,j+1}+\alpha\beta D_{i+1,j+1}.\end{aligned}
-\tag{5-9}
-\]
-
-This expression corresponds to successive linear interpolation along time and wavelength. At the original sampling nodes, the function equals the repaired records. Adjacent cells share the same two endpoints along their common edge, ensuring matching boundary values and C\textsuperscript{0} continuity of the entire surface.
-
-All four interpolation weights are nonnegative and sum to one. The reconstructed value within each cell therefore satisfies
-
-\hypertarget{eq-5-10}{}
-\[
-\min_{(a,b)\in C_{ij}}D_{ab}\le\widehat F(t,\lambda)\le\max_{(a,b)\in C_{ij}}D_{ab}
-\tag{5-10}
-\]
-
-where \(C_{ij} = \{(i,j),(i + 1,j),(i,j + 1),(i + 1,j + 1)\}\) is the index set of the four corners. The continuous surface thus remains nonnegative, with intensities inside each cell bounded by its corner values.
-
-Bilinear, PCHIP, and cubic interpolation are compared using the same retained nodes, with errors calculated at the actual coordinates of held-out nodes. \hyperlink{fig-A-4}{Figure~A-4} shows that bilinear interpolation yields relatively small errors at time intervals of 1.5 and 2.0 s and under both wavelength downsampling settings. Given its continuity, nonnegativity, and local boundedness, it is selected to reconstruct the ten heats. Each heat uses its own time and wavelength coordinates, defining \(\mathcal D_h=[0,T_h]\times[\lambda_{h,1},\lambda_{h,2047}]\), with the final function \(\widehat F_h=\operatorname{Bilinear}(t_h,\lambda_h,D_h)\). Queries and plotting share the same node parameters, and interpolation is restricted to the observed domain.
-
-The complete illustration is provided in \hyperlink{fig-A-4}{Figure~A-4} of \hyperlink{app-A}{Appendix~A}.
+The nonnegative weights sum to one, preserving nodal values, nonnegativity, and bounds given by the cell corners. Shared edge values ensure global \(C^0\) continuity. Bilinear interpolation performs favorably against PCHIP and cubic interpolation in actual-coordinate downsampling tests (\hyperlink{fig-A-4}{Figure~A-4}). Each heat uses its own observed coordinate domain; no extrapolation is performed. The derivation and comparison are provided in \hyperlink{app-A}{Appendix~A}.
 
 \subsubsection{Reconstruction Results and Model Validation}\label{ux91cdux6784ux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c}
 
@@ -304,37 +277,27 @@ The complete illustration is provided in \hyperlink{fig-A-4}{Figure~A-4} of \hyp
 
 Anomaly detection and repair across the ten heats identify 1,043 nodes for correction, representing 0.00375\% of the 27,816,683 records. Intensities are reduced at 797 nodes and increased at 246. Records outside the repair set are unchanged, and all sampled frames are retained.
 
-Detailed results are listed in \hyperlink{tab-A-10}{Table~A-10} of \hyperlink{app-A}{Appendix~A}.
-
-Heats 6C02057 and 6C02058 account for 722 repaired nodes, or 69.22\% of the total. The other eight heats account for 321. Anomalies are unevenly distributed across heats, and local scale estimation allows detection criteria to adapt to background fluctuations in each heat.
-
-Low-rank completion estimates 578 nodes, while 465 use bidirectional local linear estimates after stability checks. Both estimates are inserted at their respective positions to form a complete spectral matrix together with retained observations. None of the 1,129 retained frame-level candidates is deleted as an entire frame. The 465 fallback nodes are a subset of the 1,043 repaired nodes and must not be counted twice.
-
-\hyperlink{fig-5-2}{Figure~5-2} shows the treatment of representative nodes. Isolated spikes deviate markedly from neighborhoods along both time and wavelength and return to the local variation range after repair. Persistent spectral peaks exhibit coherent neighboring responses, with overlapping curves before and after treatment. Local anomalies are thereby corrected while major spectral lines and overall temporal variation are preserved.
+Heats 6C02057 and 6C02058 contain 722 repairs (69.22\%). Of all repaired nodes, 578 use low-rank estimates and 465 use stability-based local fallback. Fallback nodes are part of the 1,043 repairs; no frame is deleted.
 
 \textbf{(2) Continuous three-dimensional spectra for ten heats}
 
-Substituting the repaired matrices into \hyperlink{eq-5-9}{Eq.~(5-9)} yields continuous spectral surfaces over the actual time and wavelength ranges, as shown in \hyperlink{fig-5-4}{Figure~5-4}. Each subplot uses wavelength, time, and recorded intensity as its axes, with a common viewing angle and intensity color scale while retaining the actual acquisition range of each heat.
+Substituting the repaired matrices into \hyperlink{eq-5-7}{Eq.~(5-7)} yields continuous spectral surfaces over the actual time and wavelength ranges, as shown in \hyperlink{fig-5-4}{Figure~5-4}. Each subplot uses wavelength, time, and recorded intensity as its axes, with a common viewing angle and intensity color scale while retaining the actual acquisition range of each heat.
 
-All ten spectra comprise broadband backgrounds and local spectral peaks. The broadband background fluctuates over time, reflecting overall intensity changes, while local spectral peaks form ridges that reflect persistent spectral lines. The continuous surfaces capture both temporal evolution and wavelength characteristics.
-
-The surfaces differ substantially across heats. Group 6B has lower overall intensity and more distinct local peaks, whereas group 6C exhibits higher broadband intensity in the main radiation bands and more pronounced temporal fluctuations in some heats. Reconstruction preserves the inter-heat differences in intensity and spectral shape.
-
-The continuous function matches the repaired matrix at original sampling nodes, and adjacent cells join continuously at their boundaries. Valid records are preserved, and light intensity can be queried at arbitrary time and wavelength coordinates within the acquisition range.
+Broadband backgrounds and persistent spectral ridges evolve over time. Group 6B shows lower overall intensity and clearer local peaks; group 6C shows stronger broadband radiation and, in some heats, larger temporal fluctuations. Reconstruction preserves these inter-heat differences.
 
 \textbf{(3) Validation of anomaly detection and reconstruction accuracy}
 
-Anomaly treatment is evaluated through synthetic injection. Local patches in the blue-end, middle, and red-end wavelength regions of the ten heats are contaminated with isolated spikes and proportional drops at a contamination rate of 0.5\%. The protocol uses 32×128 patches across three wavelength regions in ten heats, with separate development and confirmation locations and seeds. Spike and drop magnitudes are 0.3 and 0.7. Evaluation patches are separate from those used for parameter selection; all methods receive identical contaminated inputs and use pre-injection records as references.
+Controlled contamination inserts spikes and proportional drops into separate development and confirmation patches across three wavelength regions and all ten heats. Methods share contaminated inputs and pre-injection references; the full protocol is in \hyperlink{app-A}{Appendix~A}.
 
-Precision, recall, and the F\textsubscript{1} score evaluate anomaly localization. Precision measures detection accuracy, recall measures the fraction of contaminated nodes detected, and the F\textsubscript{1} score combines the two. Root mean square error (RMSE) measures agreement between repaired values and reference records:
+Precision, recall, and F\textsubscript{1} assess localization; recovery is evaluated by
 
-\hypertarget{eq-5-11}{}
+\hypertarget{eq-5-8}{}
 \[
 \mathrm{RMSE}_Q=\sqrt{\frac1{|Q|}\sum_{(i,j)\in Q}(\widehat Y_{ij}-Y^{\mathrm{ref}}_{ij})^2}
-\tag{5-11}
+\tag{5-8}
 \]
 
-Here, \(Q\) is the set of evaluated nodes, \({\widehat{Y}}_{ij}\) is the recovered value, and \({Y^{ref}}_{ij}\) is the reference record. Detection metrics are calculated from counts aggregated across all evaluation cases. Recovery errors are averaged within each heat and then equally across the ten heats. All detection strategies use a common completion limit of 300 iterations. Results are given in \hyperlink{tab-5-1}{Table~5-1}.
+Here, \(Q\) is the scored set and \(Y^{\mathrm{ref}}\) the reference. Detection counts are pooled; recovery errors are averaged within heat and then equally across heats. Detection strategies share a 300-iteration completion budget (\hyperlink{tab-5-1}{Table~5-1}).
 
 \begin{figure}[!htbp]\centering
 \hypertarget{fig-5-3}{}
@@ -343,8 +306,9 @@ Here, \(Q\) is the set of evaluated nodes, \({\widehat{Y}}_{ij}\) is the recover
 \end{figure}
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrr@{}}
-\caption*{\hypertarget{tab-5-1}{}\textbf{Table 5-1 Detection performance and introduced peaks}}\\
+\caption*{\textbf{Table 5-1 Detection performance and introduced peaks}}\\
 \toprule\noalign{}
 Strategy & Precision ↑ & Recall ↑ & F1 ↑ & New peaks ↓ \\
 \midrule\noalign{}
@@ -362,8 +326,9 @@ Adaptive S=6 & 0.961 & 0.517 & 0.672 & 17 \\
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-2}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
-\caption*{\hypertarget{tab-5-2}{}\textbf{Table 5-2 Recovery errors under matched contamination}}\\
+\caption*{\textbf{Table 5-2 Recovery errors under matched contamination}}\\
 \toprule\noalign{}
 Strategy & Polluted RMSE ↓ & Overall RMSE ↓ & Unpolluted RMSE ↓ \\
 \midrule\noalign{}
@@ -380,19 +345,20 @@ Adaptive S=6 & 3440.22 & 250.51 & 25.85 \\
 \end{longtable}
 }
 
-The adaptive multi-evidence strategy achieves a precision of 89.3\% and a recall of 70.5\%, both exceeding bidirectional MAD, with an F\textsubscript{1} score of 78.8\%. Combining the three evidence sources improves detection accuracy and coverage. The strict multi-condition strategy achieves relatively high precision but a recall of only 18.1\%, detecting fewer contaminated nodes.
+The adaptive strategy achieves precision 0.893, recall 0.705, and F\textsubscript{1} 0.788, exceeding bidirectional MAD. The conservative strategy attains precision 1.000 but recall only 0.181 (\hyperlink{tab-5-1}{Table~5-1}).
 
 Numerical recovery results agree with the detection results. The adaptive strategy reduces contaminated-region RMSE from 6510.69 to 2390.39 counts, a reduction of approximately 63.3\%, and reduces RMSE over all nodes from 454.95 to 198.50 counts. Improved anomaly localization translates into lower repair errors. On the same confirmation cases, the final pipeline uses 600/1200 iterations and stability-based fallback, obtaining a contaminated-region RMSE of 2359.80 counts, a reduction of 63.76\%. Overall and uncontaminated-region RMSEs are 195.80 and 66.68 counts, respectively, with 17 newly introduced peaks. The 300-iteration strategy comparison and final pipeline confirmation use different computational budgets; 63.3\% and 63.76\% are therefore reported separately.
 
 A separate missing-data test uses independent 96×192 local patches and evaluates masked, unobserved nodes. The following results must not be pooled with contamination recovery statistics.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-3}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
-\caption*{\hypertarget{tab-5-3}{}\textbf{Table 5-3 Independent reconstruction comparisons}}\\
+\caption*{\textbf{Table 5-3 Independent reconstruction comparisons}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Mask scenario
@@ -441,207 +407,133 @@ Correlation analysis, statistics over equal oxygen consumption progress interval
 
 \subsubsection{Process Signal Reconstruction and Continuous Variable Calculation}\label{ux5de5ux827aux4fe1ux53f7ux91cdux6784ux4e0eux8fdeux7eedux5de5ux827aux91cfux8ba1ux7b97}
 
-Spectral and process records are matched by heat identifier and time index. With the first record as the time origin, the common sampling coordinates are \(t_{i} = i\Delta t\), where \(\Delta t = 0.5\ s\) and \(i = 0,\ldots,n_{h} - 1\). For heat \(h\), let \(O_{h,i}\) denote observed cumulative oxygen consumption and \(C_{g,h,i}\) denote instantaneous off-gas volumetric flow rate, where \(g \in \{ CO,\mathrm{CO}_2\}\), with units of \(m^{3}\) and \(m^{3}/s\), respectively. Anomaly treatment, continuous reconstruction, and process variable calculation share the same time axis, preserving temporal correspondence with the spectral data.
+For heat \(h\), use \(t_i=0.5i\) s, observed cumulative oxygen \(O_{h,i}\) (m\textsuperscript{3}), and gas flow \(C_{g,h,i}\) (m\textsuperscript{3}/s), \(g\in\{\mathrm{CO},\mathrm{CO}_2\}\). Processing retains the original heat and time coordinates.
 
 \textbf{(1) Hampel anomaly detection and continuous PCHIP reconstruction}
 
 Cumulative oxygen consumption and off-gas series contain plateaus, steps, and isolated spikes. The Hampel method\paperCite{[\hyperlink{ref-9}{9}]} uses the local median and median absolute deviation to identify records that deviate from their neighborhoods. For any process series \(x_{i}\), the local median is calculated in a nine-point neighborhood \(N_{i}\) centered at i:
 
-\hypertarget{eq-5-12}{}
+\hypertarget{eq-5-9}{}
 \[
 m_i=\operatorname{median}_{j\in\mathcal N_i}x_j
-\tag{5-12}
+\tag{5-9}
 \]
 
 The corresponding robust scale is
 
-\hypertarget{eq-5-13}{}
+\hypertarget{eq-5-10}{}
 \[
 \sigma_i=1.4826\operatorname{median}_{j\in\mathcal N_i}|x_j-m_i|
-\tag{5-13}
+\tag{5-10}
 \]
 
 When \(\sigma_{i} > 0\), the anomaly criterion is\\
-\hypertarget{eq-5-14}{}
+\hypertarget{eq-5-11}{}
 \[
 |x_i-m_i|>6\sigma_i\quad(\sigma_i>0)
-\tag{5-14}
+\tag{5-11}
 \]
 
 For zero-scale plateaus, medians on either side of the center and neighborhood scales are compared to distinguish isolated spikes from genuine steps. Nonfinite and negative values are also removed. After anomaly detection, retained nodes are connected using the shape-preserving piecewise cubic Hermite interpolating polynomial (PCHIP)\paperCite{[\hyperlink{ref-10}{10}]}.
 
 Let adjacent retained nodes be \(\tau_{k}\) and \(\tau_{k + 1}\). The continuous function within the interval is expressed as
 
-\hypertarget{eq-5-15}{}
+\hypertarget{eq-5-12}{}
 \[
 \widehat x(t)=\sum_{r=0}^3 b_{k,r}(t-\tau_k)^r,\qquad t\in[\tau_k,\tau_{k+1}]
-\tag{5-15}
+\tag{5-12}
 \]
 
-Coefficients are determined by nodal values and shape-preserving slopes, ensuring continuity of the function and its first derivative at interval boundaries. PCHIP preserves local monotonicity, describing plateaus and growth in cumulative oxygen consumption as well as peaks and declines in off-gas flow. Nonnegativity is imposed on reconstructed values. Where valid nodes are missing at the observation boundaries, the nearest valid value is extended. This yields the continuous cumulative oxygen consumption function \({\widehat{O}}_{h}(t)\) and off-gas flow function \({\widehat{C}}_{g,h}(t)\).
+Nodal values and shape-preserving slopes define a continuously differentiable PCHIP function. Nonnegativity is imposed; boundary gaps use nearest valid values. The outputs are \(\widehat O_h(t)\) and \(\widehat C_{g,h}(t)\).
 
 \textbf{(2) Savitzky--Golay smoothed differentiation and off-gas emission integration}
 
 Oxygen lance flow rate is estimated from the temporal derivative of cumulative oxygen consumption. Approximately half of adjacent cumulative oxygen consumption records are identical, and intermittent updates cause pulses in direct finite differences. To estimate the local oxygen supply rate, the Savitzky--Golay method\paperCite{[\hyperlink{ref-11}{11}]} fits a cubic polynomial within a 31-point window. Denote the window by \(W_{i}\). The fitted coefficients satisfy
 
-\hypertarget{eq-5-16}{}
+\hypertarget{eq-5-13}{}
 \[
 a^*_{h,i}=\arg\min_a\sum_{j\in W_i}\left[\widehat O_h(t_j)-\sum_{r=0}^3a_r(t_j-t_i)^r\right]^2
-\tag{5-16}
+\tag{5-13}
 \]
 
 The window spans 15 s between its endpoints, and the nearest 31 points are used at the boundaries. The polynomial derivative at \(t_{i}\) is the linear coefficient, giving the oxygen lance flow rate estimate
 
-\hypertarget{eq-5-17}{}
+\hypertarget{eq-5-14}{}
 \[
 \widehat q_h(t_i)=\max\{0,a^*_{h,i,1}\}
-\tag{5-17}
+\tag{5-14}
 \]
-
-\hyperlink{eq-5-17}{Eq.~(5-17)} estimates the oxygen lance flow rate from the overall variation within the window, reducing local pulses caused by updates of cumulative records. Flow rate is expressed in \(m^{3}/s\).
 
 Cumulative off-gas emissions are obtained by integrating instantaneous volumetric flow rates over time. Starting from zero cumulative emissions at the first record, the composite trapezoidal rule is applied at sampling nodes:
 
-\hypertarget{eq-5-18}{}
+\hypertarget{eq-5-15}{}
 \[
 \widehat E_{g,h}(t_i)=\sum_{j=1}^i\frac{\widehat C_{g,h}(t_{j-1})+\widehat C_{g,h}(t_j)}2(t_j-t_{j-1})
-\tag{5-18}
+\tag{5-15}
 \]
 
-Here, \({\widehat{E}}_{g,h}(t_{i})\) is expressed in \(m^{3}\). Since continuous off-gas flow is nonnegative, cumulative emissions are nondecreasing over time. The calculations yield six types of process curves: oxygen lance flow rate, cumulative oxygen consumption, and instantaneous flow rates and cumulative emissions of CO and CO\textsubscript{2}. These curves retain their original temporal correspondence with the spectra for oxygen consumption--emission analysis and local candidate lag estimation, and supply common sampling coordinates for Problem 3. Centered cleaning and smoothing use observations on both sides and are restricted to offline reconstruction. Real-time inputs in Problem 3 are constructed separately from current and past raw cumulative records rather than these offline smoothed values.
+Emissions are in m\textsuperscript{3} and are nondecreasing for nonnegative flows. Together, these operations yield six continuous process curves. Centered processing is restricted to offline analysis; Problem 3 constructs inputs separately from current and past raw records.
 
 \subsubsection{Polynomial Regression Based on Oxygen Consumption Progress}\label{ux57faux4e8eux8017ux6c27ux8fdbux5ea6ux7684ux591aux9879ux5f0fux56deux5f52ux6a21ux578b}
 
 With instantaneous flow rates and cumulative emissions of CO and CO\textsubscript{2} as response variables, full-record correlations, local increments, and oxygen consumption progress intervals are used to analyze four oxygen consumption relationships and develop polynomial regression models.
 
-For each heat, Pearson and Spearman correlations between cumulative oxygen consumption and the four off-gas variables quantify linear and monotonic associations, respectively. For cumulative emissions, a constant-emission-rate reference with the same final total is constructed:
+Pearson and Spearman correlations describe full-record relationships. Constant-emission references with the same final totals, linear detrending, and nonoverlapping increments at 0.5, 5, 10, 15, and 20 s distinguish common accumulation from local association. Paired circular block bootstrap quantifies uncertainty; complete definitions and settings are given in \hyperlink{app-B}{Appendix~B}.
 
-\hypertarget{eq-5-19}{}
-\[
-E^{(0)}_{g,h}(t)=\widehat E_{g,h}(T_h)t/T_h
-\tag{5-19}
-\]
+To compare heats of different durations and oxygen totals, define normalized oxygen progress:
 
-Here, \(T_{h}\) is the time of the last record for the heat. This reference quantifies correlation arising from shared accumulation. Linear time trends are then fitted separately to cumulative oxygen consumption and cumulative emissions, and their residuals are correlated to examine associations beyond linear temporal progress.
-
-To analyze changes within the same interval, cumulative oxygen consumption increments are defined over nonoverlapping intervals of ℓ seconds:
-
-\hypertarget{eq-5-20}{}
-\[
-\Delta_\ell\widehat O_h(t)=\widehat O_h(t+\ell)-\widehat O_h(t)
-\tag{5-20}
-\]
-
-The corresponding cumulative emission increment is
-
-\hypertarget{eq-5-21}{}
-\[
-\Delta_\ell\widehat E_{g,h}(t)=\widehat E_{g,h}(t+\ell)-\widehat E_{g,h}(t)
-\tag{5-21}
-\]
-
-The values of ℓ are 0.5, 5, 10, 15, and 20 s, with interval endpoints located by interpolation on the time coordinates. Instantaneous flow rates use endpoint differences over the same intervals. Linear time trends are removed separately from cumulative increments at 10 and 20 s scales, and correlations between oxygen consumption and emission increments are calculated to compare local relationships at different scales.
-
-Paired circular block bootstrap estimates correlation uncertainty. Trend residuals from the two series are resampled in pairs and added back to the trends at their original time positions, followed by renewed detrending. Each setting uses 1,000 resamples and block lengths of 30, 60, and 120 s, with 60 s as the primary setting. Intervals are not calculated for records shorter than eight equivalent block lengths.
-
-Recording durations and total oxygen consumption vary across heats. Normalizing the oxygen consumption increment over the recording period defines oxygen consumption progress for heat h:
-
-\hypertarget{eq-5-22}{}
+\hypertarget{eq-5-16}{}
 \[
 p_h(t)=\frac{\widehat O_h(t)-\widehat O_h(0)}{\widehat O_h(T_h)-\widehat O_h(0)},\qquad 0\le t\le T_h
-\tag{5-22}
+\tag{5-16}
 \]
 
-where \(T_{h}\) is the time of the final record and \(p_{h}(t) \in \lbrack 0,1\rbrack\). Equal oxygen consumption progress means that heats have completed the same fraction of their recorded oxygen supply, placing the ten heats on a common process scale.
+Five equal progress intervals summarize mean gas flow and emission volume per unit oxygen. Boundary times follow cumulative oxygen interpolation, using the plateau endpoint when needed. Whole-heat bootstrap gives uncertainty intervals. For each response \(v\) (CO or CO\textsubscript{2} flow or cumulative emissions), equally heat-weighted linear and quadratic models are fitted:
 
-Oxygen consumption progress is divided into five equal intervals with boundaries at 0, 0.2, 0.4, 0.6, 0.8, and 1. Corresponding times are determined by interpolation of cumulative oxygen consumption. If an internal boundary coincides with a plateau, its endpoint is used. For progress interval k, the mean off-gas flow rate is calculated as
-
-\hypertarget{eq-5-23}{}
-\[
-\overline C_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{t_{h,k}-t_{h,k-1}}
-\tag{5-23}
-\]
-
-and the emission-to-oxygen volume ratio as
-
-\hypertarget{eq-5-24}{}
-\[
-\eta_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{\widehat O_h(t_{h,k})-\widehat O_h(t_{h,k-1})}
-\tag{5-24}
-\]
-
-Here, \(t_{h,k}\) denotes a progress interval boundary time. The two metrics describe emission intensity and emission volume per unit of oxygen consumed, respectively. Interval characteristics are summarized by medians across ten heats, with 95\% confidence intervals obtained from 2,000 whole-heat bootstrap replicates.
-
-Based on progress interval statistics, continuous oxygen consumption--emission trend models are fitted using all sampling nodes. Let \(v = 1,2,3,4\) denote instantaneous CO flow, instantaneous CO\textsubscript{2} flow, cumulative CO emissions, and cumulative CO\textsubscript{2} emissions, respectively. For each response, a linear model is constructed:
-
-\hypertarget{eq-5-25}{}
-\[
-f_{v,1}(p)=c^{(1)}_{v,0}+c^{(1)}_{v,1}p
-\tag{5-25}
-\]
-
-and a quadratic model:
-
-\hypertarget{eq-5-26}{}
-\[
-f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
-\tag{5-26}
-\]
-
-The linear term describes the overall trend with oxygen consumption progress, and the quadratic term captures curvature and stage transitions. Let the response at node i of heat h be \(z_{v,h,i}\). Parameters are estimated using equally heat-weighted least squares:
-
-\hypertarget{eq-5-27}{}
+\hypertarget{eq-5-17}{}
 \[
 \widehat c_v^{(d)}=\arg\min_c\sum_{h=1}^{10}\frac1{n_h}\sum_{i=0}^{n_h-1}\left[z_{v,h,i}-\sum_{r=0}^dc_rp_h(t_i)^r\right]^2,\qquad d\in\{1,2\}
-\tag{5-27}
+\tag{5-17}
 \]
 
-The weight \(\frac{1}{n_{h}}\) ensures equal total contributions of individual heats to the objective, preventing longer records from dominating the fit. The four responses are fitted separately to obtain regression relationships between oxygen consumption progress and off-gas variables, as shown in \hyperlink{fig-B-3}{Figure~B-3}.
-
-The complete illustration is provided in \hyperlink{fig-B-3}{Figure~B-3} of \hyperlink{app-B}{Appendix~B}.
-
-In \hyperlink{fig-B-3}{Figure~B-3}, ochre dashed and blue solid lines represent equally heat-weighted linear and quadratic fits, respectively. The quadratic term captures the initial rise and subsequent decline in instantaneous CO\textsubscript{2} flow. Cumulative CO emissions show pronounced curvature, whereas the two fits for cumulative CO\textsubscript{2} emissions are similar. Total cumulative emissions are determined by \hyperlink{eq-5-18}{Eq.~(5-18)}, and linear and quadratic model coefficients are listed in \hyperlink{tab-B-5}{Table~B-5}. These fits permit locally negative predictions and are used for trend description within the progress domain. They do not replace nonnegative flow reconstruction or numerical integration, nor are they used for real-time prediction requiring future total oxygen consumption.
-
-Detailed results are listed in \hyperlink{tab-B-5}{Table~B-5} of \hyperlink{app-B}{Appendix~B}.
-
-Leave-one-heat-out validation re-estimates parameters on nine heats and evaluates prediction errors on the remaining heat, cycling through all ten heats. Arithmetic means of heat-level MAE and coefficients of determination \(R^{2}\) compare linear and quadratic models and assess their ability to describe cross-heat emission trends. Correlation analysis, progress interval statistics, and cross-heat validation are discussed together in Section 5.2.4.
+Here, \(z_{v,h,i}\) is the response at node \(i\) of heat \(h\). Weighting by \(1/n_h\) gives each heat equal influence. Leave-one-heat-out MAE and \(R^2\) compare trend generalization. The fitted curves and coefficients appear in \hyperlink{fig-B-3}{Figure~B-3} and \hyperlink{tab-B-5}{Table~B-5}. These descriptive fits may be locally negative and do not replace nonnegative reconstruction or supply real-time features requiring future total oxygen consumption.
 
 \subsubsection{Candidate Lag Estimation by Local Cross-Correlation}\label{ux57faux4e8eux5c40ux90e8ux4e92ux76f8ux5173ux7684ux5019ux9009ux65f6ux6edeux4f30ux8ba1ux6a21ux578b}
 
 Oxygen lance and off-gas flow rates share process trends. Lag estimation targets short-term variations: first differences are computed, and a centered 21-point rolling median removes the local baseline of the differenced series. For any reconstructed sequence \(x_{i}\), the dynamic component is defined as
 
-\hypertarget{eq-5-28}{}
+\hypertarget{eq-5-18}{}
 \[
 z_i=x_i-x_{i-1}-\operatorname{median}_{j\in\mathcal J_i}(x_j-x_{j-1})
-\tag{5-28}
+\tag{5-18}
 \]
 
 where \(\mathcal{J}_{i}\) is a centered 21-point neighborhood, truncated to available nodes at the boundaries, and the initial difference is set to zero. Oxygen lance flow and off-gas flow are processed separately to obtain dynamic components \(u_{h}(t_{i})\) and \(v_{g,h}(t_{i})\).
 
 Within the \(k\)th 121-point window \(W_{k}\), normalized local cross-correlation measures temporal correspondence between the two dynamic components:
 
-\hypertarget{eq-5-29}{}
+\hypertarget{eq-5-19}{}
 \[
 \rho_{g,h,k}(\tau)=\frac{\sum_{i\in W_k}[u_h(t_i)-\overline u_{h,k}][v_{g,h}(t_i+\tau)-\overline v_{g,h,k}(\tau)]}{\sqrt{\sum_{i\in W_k}[u_h(t_i)-\overline u_{h,k}]^2\sum_{i\in W_k}[v_{g,h}(t_i+\tau)-\overline v_{g,h,k}(\tau)]^2}}
-\tag{5-29}
+\tag{5-19}
 \]
 
-Here, \({\overline{u}}_{h,k}\) and \({\overline{v}}_{g,h,k}(\tau)\) are the means of the corresponding windows. Normalization removes the effect of amplitude scales, and the location of the correlation peak determines the candidate lag:
+Bars denote window means. The correlation peak gives the candidate lag:
 
-\hypertarget{eq-5-30}{}
+\hypertarget{eq-5-20}{}
 \[
 \widehat\tau_{g,h,k}=\arg\max_{\tau\in\{0,0.5,\ldots,60\}}\rho_{g,h,k}(\tau)
-\tag{5-30}
+\tag{5-20}
 \]
 
-With sampling interval \(\Delta t = 0.5\ s\), the search range is 0---60 s. A positive lag indicates that off-gas variations follow oxygen supply variations. The window spans 60 s between its endpoints, and its center advances by 2.5 s. The source window and all shifted target windows lie within the observation range.
+Positive lags associate oxygen variations with subsequent gas variations. Source windows span 60 s and advance by 2.5 s; source and shifted targets remain inside the observed record.
 
 Periodic fluctuations may produce multiple correlation peaks. To assess the distinguishability of the optimal location, the main-peak separation is defined as
 
-\hypertarget{eq-5-31}{}
+\hypertarget{eq-5-21}{}
 \[
 \Delta\rho_{g,h,k}=\rho_{g,h,k}(\widehat\tau_{g,h,k})-\max_{\substack{\tau\in\{0,0.5,\ldots,60\}\\|\tau-\widehat\tau_{g,h,k}|\ge2.5}}\rho_{g,h,k}(\tau)
-\tag{5-31}
+\tag{5-21}
 \]
 
 Screening considers dynamic intensity, correlation strength, and peak uniqueness. The standard deviations of the dynamic components in both the source window and unshifted off-gas window must reach 5\% of their respective whole-heat standard deviations. The maximum correlation must be at least 0.35, main-peak separation at least 0.05, and the optimal lag must lie inside the search interval. Accepted estimates are labeled by the flow rate at the window center. Low, medium, and high flow-rate strata are defined by the tertiles of flow rates at all 2,241 candidate centers, with common boundaries for both gases.
@@ -651,8 +543,6 @@ Screening considers dynamic intensity, correlation strength, and peak uniqueness
 \textbf{(1) Six types of continuous process curves for ten heats}
 
 The six types of continuous process curves for the ten heats are shown in \hyperlink{fig-5-6}{Figure~5-6}. Cumulative oxygen consumption increases as oxygen is supplied, and cumulative emissions of both gases are obtained by integrating their instantaneous flow rates. During the recording period, cumulative CO emissions range from \(1.103 \times 10^{4}\) to \(2.487 \times 10^{4}\ m^{3}\) and CO\textsubscript{2} emissions from \(4.843 \times 10^{3}\) to \(1.099 \times 10^{4}\ m^{3}\). Total CO emissions exceed CO\textsubscript{2} emissions in every heat.
-
-Detailed results are listed in \hyperlink{tab-B-6}{Table~B-6} of \hyperlink{app-B}{Appendix~B}.
 
 \begin{figure}[!htbp]\centering
 \hypertarget{fig-5-6}{}
@@ -665,8 +555,9 @@ CO\textsubscript{2} flow increases rapidly early in oxygen blowing and subsequen
 A controlled comparison of the two smoothing windows is presented in the following table.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-4}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\hypertarget{tab-5-4}{}\textbf{Table 5-4 Short-pulse preservation and spurious flow fluctuations}}\\
+\caption*{\textbf{Table 5-4 Short-pulse preservation and spurious flow fluctuations}}\\
 \toprule\noalign{}
 Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
 \midrule\noalign{}
@@ -687,12 +578,13 @@ The nine-point Hampel method achieves a mean recall of 96.5\% in 90 isolated-spi
 The correlations and constant-emission controls are presented below.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-5}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption*{\hypertarget{tab-5-5}{}\textbf{Table 5-5 Correlations and constant-emission controls}}\\
+\caption*{\textbf{Table 5-5 Correlations and constant-emission controls}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -720,32 +612,25 @@ Pearson correlations between instantaneous CO flow and cumulative oxygen consump
 
 Statistics and uncertainty estimates for the five equal oxygen consumption stages are provided in \hyperlink{tab-B-7}{Table~B-7} of \hyperlink{app-B}{Appendix~B}.
 
-The cross-heat medians and 95\% intervals of mean flow rates in the five intervals are obtained from 2,000 whole-heat bootstrap replicates. From the first to the fifth interval, the CO values are 2.11 (1.52---2.93), 21.70 (16.73---27.04), 42.61 (40.89---47.04), 43.33 (39.72---45.52), and 42.86 (37.97---44.98) m\textsuperscript{3}/s.
-
-The corresponding CO\textsubscript{2} values are 9.50 (8.77---10.26), 19.58 (17.86---21.57), 15.11 (13.23---15.93), 13.96 (12.84---15.08), and 12.20 (9.92---13.66) m\textsuperscript{3}/s, with 95\% intervals in parentheses.
-
-The complete illustration is provided in \hyperlink{fig-B-4}{Figure~B-4} of \hyperlink{app-B}{Appendix~B}.
-
 Pearson correlations between cumulative oxygen consumption and cumulative emissions of CO and CO\textsubscript{2} range from 0.958 to 0.985 and from 0.992 to 0.999, respectively. Constant-emission references with the same final totals also attain correlations of 0.997---1.000, showing that shared accumulation can produce high correlations. In \hyperlink{fig-B-4}{Figure~B-4}(a), removing linear time trends reduces the cross-heat median correlations from 0.973 and 0.996 to 0.354 and 0.340, respectively, with greater inter-heat variability.
 
 In \hyperlink{fig-B-4}{Figure~B-4}(b), the cross-heat median correlations of detrended increments at 10 and 20 s scales are 0.177 and 0.179 for CO, and 0.565 and 0.644 for CO\textsubscript{2}. At both scales, the CO\textsubscript{2} correlation exceeds the CO correlation in nine heats. CO more strongly reflects overall oxygen consumption progress, whereas CO\textsubscript{2} exhibits stronger within-interval increment associations at 10---20 s scales. Circles represent individual heat correlations, thin lines connect values for the same heat, and thick horizontal lines denote ten-heat medians.
-
-Detailed results are listed in \hyperlink{tab-B-8}{Table~B-8} of \hyperlink{app-B}{Appendix~B}.
 
 \textbf{(3) Candidate lags at different oxygen lance flow rates and their validation}
 
 Among 2,241 candidate centers across ten heats, 13 windows for CO and 11 for CO\textsubscript{2} pass screening, corresponding to 0.58\% and 0.49\%, respectively. The low, medium, and high flow-rate intervals are {[}1.988, 4.652), {[}4.652, 5.199), and {[}5.199, 15.090{]} m\textsuperscript{3}/s, each containing 747 candidate centers. The distribution of accepted windows is shown in \hyperlink{fig-5-7}{Figure~5-7}, together with the number of heats covered and lag range in each stratum.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-6}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
-\caption*{\hypertarget{tab-5-6}{}\textbf{Table 5-6 Candidate gas-response delays by oxygen-flow stratum}}\\
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}@{}}
+\caption*{\textbf{Table 5-6 Candidate gas-response delays by oxygen-flow stratum}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Stratum
@@ -793,27 +678,21 @@ The estimates in the three flow-rate strata are therefore reported as window-lev
 
 \subsubsection{Temporal Relationships Between Spectra and Off-Gas}\label{ux5149ux8c31ux70dfux6c14ux65f6ux5e8fux5173ux8054ux5206ux6790}
 
-Converter-mouth spectra provide observations of radiative states, while off-gas records reflect the combined effects of reactions, transport, sampling, and instrument response. A shared sampling index does not establish physical synchronization. Statistical temporal correspondence is first analyzed, followed by an examination of whether current and historical spectra improve off-gas prediction. The records are matched within each heat using the time coordinates from the preceding two problems and a sampling interval of 0.5 s.
+Spectra and off-gas series are matched on the recorded 0.5 s grid without assuming physically delay-free synchronization. For mean spectral intensity \(\overline S_{h,B}(t)\) in band \(B\) and observed gas flow \(C^{\mathrm{obs}}_{g,h}(t)\), define
 
-Let the mean light intensity of heat \(h\) within wavelength band \(B\) be \({\overline{S}}_{h,B}(t)\), obtained by trapezoidal integration along wavelength divided by the band width. The observed volumetric flow rate of gas \(g\) is denoted by \(C_{g,h}^{obs}(t)\), where \(g \in \{ CO,{CO}_{2}\}\), in \(m^{3}/s\). The time-shifted correlation coefficient is defined as
-
-\hypertarget{eq-5-32}{}
+\hypertarget{eq-5-22}{}
 \[
 \rho_{h,g,B}(\tau)=\operatorname{corr}_{t\in\mathcal T_h(\tau)}\left[\overline S_{h,B}(t),C^{\mathrm{obs}}_{g,h}(t+\tau)\right]
-\tag{5-32}
+\tag{5-22}
 \]
 
 Here, \(\mathcal{T}_{h}(\tau)\) denotes the common observation times of the two shifted series. The search range extends from −120 to 120 s in 1 s increments. Each calculation uses overlapping samples, with means and standard deviations re-estimated. A positive shift associates current spectra with subsequent off-gas observations.
 
 Correlations are calculated for both original and linearly detrended series. Raw correlations reflect overall covariation, whereas detrended correlations examine associations beyond linear time trends. \hyperlink{fig-C-3}{Figure~C-3} presents zero-shift results for seven wavelength bands. Each metric is calculated for individual heats and summarized by the ten-heat median.
 
-The complete illustration is provided in \hyperlink{fig-C-3}{Figure~C-3} of \hyperlink{app-C}{Appendix~C}.
-
-Circles and squares represent median correlations before and after linear detrending, respectively, and gray lines connect the two statistics for each wavelength band.
-
 Median raw correlations for CO in the 450---550 and 550---650 nm bands are 0.3680 and 0.3495, respectively, decreasing to 0.1059 and 0.0752 after detrending. The associations between CO and these bands thus primarily reflect overall process evolution. Spectral brightness and its temporal evolution can serve as inputs characterizing the steelmaking state.
 
-CO\textsubscript{2} exhibits different associations. In the 650---750 and 850---950 nm bands, median detrended correlations are 0.2519 and 0.2525, with positive correlations in ten and nine heats, respectively, indicating relatively consistent directions across heats. Broad-band associations between spectra and CO\textsubscript{2} remain after linear detrending. Both overall brightness and local spectral shape are therefore retained as features, and the gases are modeled separately.
+For CO\textsubscript{2}, median detrended correlations in 650--750 and 850--950 nm are 0.2519 and 0.2525, positive in ten and nine heats. Brightness and relative spectral shape are therefore retained, with separate gas models.
 
 Many correlation peaks are broad, have nearby competing peaks, or occur at search boundaries. Peak locations vary with heat and process stage and cannot directly calibrate physical transport lags. Current spectra and preceding observations are used together to characterize instantaneous states and recent variations. Candidate oxygen supply--off-gas offsets from Problem 2 provide a temporal reference; prediction horizons determine the correspondence between spectral inputs and off-gas targets in this problem.
 
@@ -829,101 +708,69 @@ The ten heats use two wavelength grids. To unify inputs, each frame is linearly 
 
 Overall spectral brightness and relative spectral shape are calculated separately. Let \(S_{h}(t,\lambda)\) denote light intensity for heat \(h\) at time \(t\). Mean full-spectrum brightness is defined as
 
-\hypertarget{eq-5-33}{}
+\hypertarget{eq-5-23}{}
 \[
 A_h(t)=\frac1{\lambda_{\max}-\lambda_{\min}}\int_{\lambda_{\min}}^{\lambda_{\max}}S_h(t,\lambda)\,\mathrm d\lambda
-\tag{5-33}
+\tag{5-23}
 \]
 
 For wavelength band \(b\), denoted by \(I_{b}\), the relative spectral shape component is defined as
 
-\hypertarget{eq-5-34}{}
+\hypertarget{eq-5-24}{}
 \[
 s_{h,b}(t)=\frac{|I_b|^{-1}\int_{I_b}S_h(t,\lambda)\,\mathrm d\lambda}{\max\{A_h(t),1\}},\qquad b=1,\ldots,64
-\tag{5-34}
+\tag{5-24}
 \]
 
-All integrals use the trapezoidal rule on wavelength coordinates. A denominator floor of 1 count stabilizes normalization of low-brightness frames. Concatenating the 64 shape components with \(A_{h}(t)\) and \(\log\lbrack 1 + A_{h}(t)\rbrack\) gives the 66-dimensional single-frame vector \(\mathbf{\varphi}_{h}(t)\). Relative spectral shape describes the intensity distribution across bands, while the two brightness components retain the radiation level and its logarithmic scale.
+Trapezoidal integration uses physical wavelength coordinates. A floor of 1 count stabilizes shape normalization. Concatenating 64 relative band means, \(A_h(t)\), and \(\log[1+A_h(t)]\) gives the 66-dimensional frame vector \(\phi_h(t)\).
 
 To capture recent variations, means, standard deviations, and temporal slopes are computed for each feature dimension within a window of \(L\) frames ending at \(t\). The historical statistics vector is
 
-\hypertarget{eq-5-35}{}
+\hypertarget{eq-5-25}{}
 \[
 z_{h,L}(t)=[\phi_h(t),\overline\phi_{h,L}(t),\sigma_{h,L}(t),\dot\phi_{h,L}(t)]\in\mathbb R^{264}
-\tag{5-35}
+\tag{5-25}
 \]
 
-The standard deviation is calculated from the population second moment within the window, and the temporal slope is obtained by least-squares linear regression of each feature against sampling time. For \(L = 5\) and \(L = 20\), the endpoint-to-endpoint window durations are 2 s and 9.5 s, respectively. Current values, window means, standard deviations, and slopes describe instantaneous states, recent levels, fluctuation magnitudes, and directions of change, respectively.
+Standard deviations use population second moments; slopes are least-squares time coefficients. Windows of 5 and 20 frames span 2 and 9.5 s, respectively.
 
-Two encodings of historical information are used. Regression and tree models receive 264-dimensional historical statistics, while a unidirectional GRU receives 20 frames of 66-dimensional features. GRU inputs are standardized within the training fold and clipped to {[}−10,10{]}. The 32-dimensional hidden state is updated chronologically from a zero initial state for each window. The final state passes through a 32-unit GELU hidden layer and a linear output layer, yielding six outputs for two gases and three horizons. This allows comparison of historical statistics and recurrent sequence modeling.
+Regression/tree candidates use 264-dimensional history statistics; a unidirectional GRU encodes 20 ordered frames of 66 features. Architecture and optimization settings are provided in \hyperlink{app-C}{Appendix~C}.
 
-The complete illustration is provided in \hyperlink{fig-C-4}{Figure~C-4} of \hyperlink{app-C}{Appendix~C}.
-
-Single-frame features comprise 64 relative band components and two brightness components. Historical statistics form a 264-dimensional input, and 20 ordered feature frames form the GRU sequence input.
-
-Previous research has combined FFT spectral features and neural networks for converter off-gas prediction\paperCite{[\hyperlink{ref-12}{12}]}. A frequency-domain representation is constructed as a comparator. FFT is applied to each normalized spectrum along wavelength, retaining the first 32 non-DC magnitudes and adding log brightness. The resulting 33-dimensional vector is fed to an MLP to examine the predictive value of overall spectral shape. Additional conventional candidates include training-fold PCA/PLS, CNN, and causal TCN, with the latter convolving over historical observations\paperCite{[\hyperlink{ref-13}{13}]}. The complete finite candidate pool, dimensions, and configurations are listed in \hyperlink{app-C}{Appendix~C}. Outer test labels are excluded from candidate comparison.
+Following prior FFT-based off-gas prediction\paperCite{[\hyperlink{ref-12}{12}]}, a 33-dimensional FFT--brightness input feeds an MLP comparator. Training-fold PCA/PLS, CNN, and causal TCN\paperCite{[\hyperlink{ref-13}{13}]} complete the finite candidate pool in \hyperlink{app-C}{Appendix~C}. Outer labels are excluded from candidate selection.
 
 \textbf{(2) Fusion of spectral and process information}
 
 Spectra characterize flame state, while cumulative oxygen consumption characterizes oxygen supply progress. Here, features are extracted frame by frame from raw spectra; two-sided offline completion in Problem 1 is used only for reconstruction and comparison. Real-time process inputs are constructed from raw cumulative oxygen consumption \(O_{h}^{obs}(t)\) supplied by the interface in Problem 2. Fixed scales \(u = \frac{t}{600}\) and \(v = \frac{O_{h}^{obs}(t)}{3500}\) are used, where 600 s and 3500 m\textsuperscript{3} are time and volume scale constants. The trailing mean oxygen supply flow rates over 2 and 10 s are then calculated:
 
-\hypertarget{eq-5-36}{}
+\hypertarget{eq-5-26}{}
 \[
 q^\leftarrow_{h,a}(t)=\begin{cases}\dfrac{\max\{O_h^{\mathrm{obs}}(t)-O_h^{\mathrm{obs}}(t_a),0\}}{t-t_a},&t>0,\\0,&t=0,\end{cases}\quad t_a=\max(0,t-a),\quad a\in\{2,10\}\ \mathrm s
-\tag{5-36}
+\tag{5-26}
 \]
 
-Here, \(t_{a} = \max(0,t - a)\), \(a\) takes 2 s or 10 s, and flow rate at the first frame is set to zero. A seven-dimensional process vector is constructed from time polynomials, cumulative oxygen consumption, and oxygen supply flow rates:
+Time, oxygen consumption, and trailing flow form the process vector:
 
-\hypertarget{eq-5-37}{}
+\hypertarget{eq-5-27}{}
 \[
 \mathbf p_h(t)=[u,u^2,u^3,v,v^2,q^\leftarrow_{h,10}(t)/10,q^\leftarrow_{h,2}(t)/10]^{\mathsf T}
-\tag{5-37}
+\tag{5-27}
 \]
 
-Both flow rates are scaled by 10 m\textsuperscript{3}/s. Time and oxygen consumption terms characterize process progress, while backward differences describe recent oxygen supply variations. The first five terms additionally form a five-dimensional process comparator to assess the contribution of flow-rate differences. All features can be calculated directly from current and past records.
+Flows are scaled by 10 m\textsuperscript{3}/s. The first five terms form a no-difference comparator. Every feature is available from current and past records.
 
 Concatenating \(\mathbf{p}_{h}(t)\) with the single-frame spectral vector gives a 73-dimensional current fusion input, and concatenating it with \(\mathbf{z}_{h,20}(t)\) gives a 271-dimensional historical fusion input. The process-only predictor uses \(\mathbf{p}_{h}(t)\), while spectral-only predictors use their respective spectral representations. For prediction horizon \(\tau_{p} \in \{ 0,15,30\}\ s\), the supervision target is the original off-gas observation \(C_{g,h}^{obs}(t + \tau _{p})\).
 
-The complete illustration is provided in \hyperlink{fig-C-5}{Figure~C-5} of \hyperlink{app-C}{Appendix~C}.
-
-Current and historical fusion inputs have 73 and 271 dimensions, respectively. Models in the boxes are trained and compared as separate candidates.
-
 Before training, the means and standard deviations of inputs and targets are calculated with equal heat weights and used for standardization. With standardized input denoted by \({\widetilde{\mathbf{x}}}_{h}(t)\), predictions are uniformly expressed as
 
-\hypertarget{eq-5-38}{}
+\hypertarget{eq-5-28}{}
 \[
 \widehat C^{(\tau_p)}_{g,h}(t+\tau_p)=\max\{0,\mu_{g,\tau_p}+\sigma_{g,\tau_p}F_{g,\tau_p}(\widetilde{\mathbf x}_h(t))\}
-\tag{5-38}
+\tag{5-28}
 \]
 
-Here, \(\mu_{g,\tau _{p}}\) and \(\sigma_{g,\tau _{p}}\) denote the mean and standard deviation of the corresponding training targets, and \(F_{g,\tau _{p}}\) is the prediction mapping on the standardized scale. Outputs are rescaled to m\textsuperscript{3}/s and constrained to be nonnegative. Neural networks jointly calculate six outputs, which are subsequently evaluated and selected separately by gas and prediction horizon.
+Training-target moments \(\mu_{g,\tau_p}\), \(\sigma_{g,\tau_p}\) restore physical units, with nonnegative outputs. Six-output neural models are evaluated separately by gas and horizon.
 
-Ridge regression establishes a regularized linear mapping. Let the training heat set be \(\mathcal{H}\), containing \(K\) heats, with \(m_{h}\) valid samples in heat \(h\). For a fixed gas and prediction horizon, the parameters satisfy
-
-\hypertarget{eq-5-39}{}
-\[
-\widehat\beta=\arg\min_\beta\left\{\sum_{h\in\mathcal H}\frac1{Km_h}\sum_i[\widetilde C^{\mathrm{obs}}_{g,h}(t_i+\tau_p)-\beta^{\mathsf T}\widetilde{\mathbf x}_h(t_i)]^2+\alpha\|\beta\|_2^2\right\}
-\tag{5-39}
-\]
-
-Sample weights sum to \(\frac{1}{K}\) for each heat, giving heats of different record lengths equal training weights. The regularization term constrains coefficients of correlated features, with \(\alpha \in \{ 0.001,0.1,10\}\). Standardized variables are centered using training-heat weights, so the intercept is zero, and parameters are obtained from \((X^{\mathsf T}WX+\alpha I)\widehat\beta=X^{\mathsf T}W\widetilde C\). Feature and target means, variances, and PCA/PLS projections must be re-estimated within each training fold.
-
-Boosted trees are further used to learn nonlinear interactions between spectral and process variables. The prediction mapping is
-
-\hypertarget{eq-5-40}{}
-\[
-F_{g,\tau_p}(\widetilde{\mathbf x})=F_{0,g,\tau_p}+\nu\sum_{r=1}^M T_{r,g,\tau_p}(\widetilde{\mathbf x})
-\tag{5-40}
-\]
-
-where \(T_{r}\) is regression tree \(r\) and \(\nu\) is the learning rate. Each boosting round optimizes squared loss relative to the current model, progressively correcting prediction errors. The XGBoost fusion predictor uses 140 trees, tree depth 3, learning rate 0.05, and L2 regularization parameter 10.
-
-ExtraTrees receives 271-dimensional historical fusion inputs and averages the outputs of 120 randomized regression trees. Tree depth is 12, with a minimum of 20 samples per leaf. LightGBM uses process-only or current fusion inputs, with 160 trees, 15 leaves, a learning rate of 0.04, a minimum of 80 samples per leaf, and L2 regularization parameter 10.
-
-The process MLP and FFT-MLP both have hidden layers of widths 64, 32, and 32 with GELU activation. They receive seven-dimensional process vectors and 33-dimensional frequency-domain vectors, respectively, to compare the nonlinear predictive value of oxygen supply state and spectral shape.
-
-Neural networks are trained by mean squared error over six standardized targets, using the same equal heat-weighting principle. AdamW is used with a learning rate of 0.001, weight decay of 0.0001, and batch size of 512. Training is limited to 80 epochs, with early stopping based on inner held-out heat errors. Candidate comparison, epoch selection, and cross-heat combination are addressed jointly in the next section.
+Ridge, ExtraTrees, LightGBM, XGBoost, MLP, and recurrent candidates represent linear, nonlinear, and temporal mappings. All use equal heat weighting; feature statistics and projections are fitted within training folds. The finite candidate pool, architectures, objectives, and optimization settings are specified in \hyperlink{app-C}{Appendix~C}. Candidate and epoch selection use inner held-out heats.
 
 \subsubsection{Operating-State-Weighted Cross-Heat Model Combination}\label{ux57faux4e8eux5de5ux51b5ux52a0ux6743ux7684ux8de8ux7089ux6b21ux6a21ux578bux7ec4ux5408}
 
@@ -933,80 +780,80 @@ Spectral distributions and oxygen supply trajectories differ across heats. Joint
 
 Let the training heat set \(\mathcal{H}\) contain \(K\) heats. The global model \(G\) is jointly trained on multiple heats and selected from the predefined candidate pool. Each single-heat expert \(f_{m}\) is fitted using data from heat \(m\), and the weighted output is
 
-\hypertarget{eq-5-41}{}
+\hypertarget{eq-5-29}{}
 \[
 \widehat C^{Ew}(t+\tau_p)=\sum_{m\in\mathcal H}w_m(t)f_m(\mathbf x(t)),\quad w_m(t)\ge0,\quad\sum_mw_m(t)=1
-\tag{5-41}
+\tag{5-29}
 \]
 
 Weights are nonnegative and sum to one. To assess the cross-heat applicability of each expert, it is evaluated on the remaining training heats, defining the standardized transfer error:
 
-\hypertarget{eq-5-42}{}
+\hypertarget{eq-5-30}{}
 \[
 \varepsilon_m=\frac1{K-1}\sum_{v\in\mathcal H\setminus\{m\}}\frac{\mathrm{RMSE}(f_m;v)}{\sigma_{\mathcal H}}
-\tag{5-42}
+\tag{5-30}
 \]
 
-Here, \(\sigma_{\mathcal{H}}\) is the standard deviation of the corresponding off-gas target in the training set. A smaller \(\varepsilon_{m}\) indicates more reliable prediction on other heats. This metric is calculated for Ridge, ExtraTrees, and LightGBM, and the family with the lowest mean expert transfer error is selected. All single-heat experts for a given target use that family. The jointly trained model family is selected separately by whole-heat cross-validation error.
+The target scale \(\sigma_{\mathcal H}\) normalizes transfer errors. Ridge, ExtraTrees, and LightGBM compete for a common expert family; the global family is selected separately by whole-heat validation.
 
 \textbf{(2) Expert weighting and grouped combination}
 
 Expert weights account for both transfer error and current operating state. Spectral-only settings use 66-dimensional single-frame features to represent state, while fusion settings use 73-dimensional current fusion features. After standardization with equal training-heat weights, the current state is denoted by \(\mathbf{s}(t)\). Each training heat is divided chronologically into three approximately equal consecutive segments, and their mean states serve as anchors \(\mathbf{b}_{mr}\). Define
 
-\hypertarget{eq-5-43}{}
+\hypertarget{eq-5-31}{}
 \[
 D_m(t)=\min_{r\in\{1,2,3\}}\|\mathbf s(t)-\mathbf b_{mr}\|_2^2/d
-\tag{5-43}
+\tag{5-31}
 \]
 
 where \(d\) is the state dimension. The distance measures proximity between the current state and the expert's training conditions. It is combined with transfer error to obtain weights:
 
-\hypertarget{eq-5-44}{}
+\hypertarget{eq-5-32}{}
 \[
 w_m(t)=\frac{\exp[-(D_m(t)+\varepsilon_m)/\theta]}{\sum_{k\in\mathcal H}\exp[-(D_k(t)+\varepsilon_k)/\theta]}
-\tag{5-44}
+\tag{5-32}
 \]
 
-The temperature parameter \(\theta\) takes values of 0.3, 1, and 3. Lower temperatures concentrate weights on fewer experts, whereas higher temperatures yield more uniform allocations. Equal weighting, error-only weighting, and distance-only weighting serve as comparators. Smoothed candidates weight the current and previous weights by 0.2 and 0.8, respectively.
+Temperatures \(\theta\in\{0.3,1,3\}\) control weight concentration. Comparators use equal, error-only, or distance-only weights; smoothed candidates weight current/previous estimates by 0.2/0.8.
 
 Heat descriptors are constructed from means and standard deviations of training-heat states and clustered into two or three groups using KMeans. Groups with fewer than two heats are merged into their nearest group, and predictors are trained on within-group data. At prediction time, hard selection or exponentially normalized soft combination is based on distances from the current state to group centers, balancing within-group data sharing and operating-condition differences.
 
 A global--local collaborative predictor is further constructed:
 
-\hypertarget{eq-5-45}{}
+\hypertarget{eq-5-33}{}
 \[
 \widehat C^B(t+\tau_p)=[1-\rho(t)]G_c(\mathbf x(t))+\rho(t)\widehat C^{Ew}_{\theta=1}(t+\tau_p)
-\tag{5-45}
+\tag{5-33}
 \]
 
 The global model \(G_{c}\) in this branch is selected from Ridge, ExtraTrees, and LightGBM, and the local proportion is 0.25, 0.5, or 1. The equally heat-weighted 99\% percentile of minimum distances from training samples to anchors of other heats is calculated. When the current minimum distance exceeds this threshold, \(\rho(t) = 0\), and the global model supplies the output. Otherwise, the specified local proportion is used.
 
 At the algorithm level, nonnegative constrained stacking is applied. Predictions \(P_{vri}\) from three algorithm families are first obtained by whole-heat cross-fitting, and the combination coefficients are then estimated:
 
-\hypertarget{eq-5-46}{}
+\hypertarget{eq-5-34}{}
 \[
 \widehat{\mathbf a}=\arg\min_{\substack{a_r\ge0\\\sum_{r=1}^3a_r=1}}\sum_{v\in\mathcal H}\frac1{Km_v}\sum_i\left[\frac{C^{\mathrm{obs}}_{g,v}(t_i+\tau_p)-\sum_{r=1}^3a_rP_{vri}}{\sigma_{\mathcal H}}\right]^2
-\tag{5-46}
+\tag{5-34}
 \]
 
-Here, \(\Delta_{3}\) is the set of three-dimensional nonnegative weights summing to one, and \(m_{v}\) is the sample count of heat \(v\). The constrained least-squares problem is solved using SLSQP. Prediction columns contain either global outputs or mean single-heat expert outputs from each algorithm, forming two stacking candidates. In \hyperlink{eq-5-46}{Eq.~(5-46)}, v denotes the outer validation heat, and both targets and prediction columns share this index. The combination is enabled only if its weighted RMSE improves by more than 1\% over the best single algorithm; otherwise, the compatible global prediction for that branch is used.
+Here, \(\Delta_{3}\) is the set of three-dimensional nonnegative weights summing to one, and \(m_{v}\) is the sample count of heat \(v\). The constrained least-squares problem is solved using SLSQP. Prediction columns contain either global outputs or mean single-heat expert outputs from each algorithm, forming two stacking candidates. In \hyperlink{eq-5-34}{Eq.~(5-34)}, v denotes a training-fold validation heat, and both targets and prediction columns share this index. The combination is enabled only if its weighted RMSE improves by more than 1\% over the best single algorithm; otherwise, the compatible global prediction for that branch is used.
 
 \textbf{(3) Training-internal selection and combination}
 
 Nested leave-one-heat-out validation is used. The outer loop holds out heat \(h_{0}\), leaving nine heats in \(\mathcal{H}_{- h_{0}}\). The inner loop rotates through eight training heats and one validation heat. Candidate strategy \(a\) is scored by its mean standardized error across validation heats:
 
-\hypertarget{eq-5-47}{}
+\hypertarget{eq-5-35}{}
 \[
 J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathcal H_{-h_0}\setminus\{v\})}{\sigma_{\mathcal H_{-h_0}\setminus\{v\}}}
-\tag{5-47}
+\tag{5-35}
 \]
 
 Standardization parameters, expert errors, operating-state anchors, and combination weights are recalculated for each inner training set. The global candidate \(G\) and combination candidate \(E\) are selected separately according to \(J\). The combination pool contains expert weighting, grouping, global--local collaboration, algorithm combination, and their compatible global models. G is global\_best selected from the entire predefined global pool; Global Fusion is selected only from the fusion subpool and is reported as a separate strategy. E is selected within the fusion context, and its candidate pool also includes compatible global models, so E does not necessarily perform expert weighting. The final prediction is
 
-\hypertarget{eq-5-48}{}
+\hypertarget{eq-5-36}{}
 \[
 \widehat C^{\mathrm{Final}}(t+\tau_p)=\begin{cases}\widehat C^E(t+\tau_p),&J_{h_0}(E)<J_{h_0}(G),\\\widehat C^G(t+\tau_p),&J_{h_0}(E)\ge J_{h_0}(G).\end{cases}
-\tag{5-48}
+\tag{5-36}
 \]
 
 \begin{figure}[!htbp]\centering
@@ -1015,15 +862,11 @@ Standardization parameters, expert errors, operating-state anchors, and combinat
 \par\small \textbf{Figure 5-8 Nested heat-wise selection of G or E and refitting before held-out prediction. E may itself be global}
 \end{figure}
 
-Candidate comparison and strategy selection are completed within the training heats. The model is refitted and then used to predict the outer held-out heat.
-
-After strategy selection, models and combination parameters are refitted on nine heats and applied to the held-out heat. The neural network retraining epoch count is the median of the optimal inner-loop epoch counts. Selection is performed separately for both gases and all three prediction horizons. Each of the ten heats is held out in turn, yielding an independent set of predictions for evaluating accuracy and generalization in the next section.
+After training-only selection, models are refitted on nine heats and applied to the outer held-out heat. Neural retraining uses the median optimal inner epoch. This procedure is repeated for both gases, three horizons, and all ten test heats.
 
 \subsubsection{Prediction Results and Model Validation Across Ten Heats}\label{ux5341ux7089ux6b21ux9884ux6d4bux7ed3ux679cux4e0eux6a21ux578bux68c0ux9a8c}
 
 \textbf{(1) Off-gas prediction results for ten heats}
-
-Leave-one-heat-out validation is used. Model selection and training are performed on nine heats, and prediction is performed on the remaining heat. Each heat serves as the test heat in turn, and evaluation metrics are averaged with equal heat weights.
 
 The predicted CO and CO\textsubscript{2} curves for the ten heats are shown in \hyperlink{fig-5-9}{Figure~5-9} and \hyperlink{fig-C-6}{Figure~C-6}, respectively. CO predictions capture flow increases and plateau variations, while CO\textsubscript{2} predictions track major stage transitions. At zero lead time, mean RMSEs are 6.5995 and 2.3240 m\textsuperscript{3}/s, mean MAEs are 5.022 and 1.910 m\textsuperscript{3}/s, and mean R\textsuperscript{2} values are 0.832 and 0.507, respectively. Compared with time-trend models, mean RMSEs decrease by 22.85\% and 39.10\%. These figures are based on ratios of ten-heat mean RMSEs; calculating relative improvements for individual heats before averaging gives 20.31\% and 41.15\%. These aggregation methods differ, and subsequent horizon comparisons use mean paired improvements across heats.
 
@@ -1033,17 +876,16 @@ The predicted CO and CO\textsubscript{2} curves for the ten heats are shown in \
 \par\small \textbf{Figure 5-9 Unsmoothened zero-lead CO predictions for all ten held-out heats; P/F/E indicate selected inputs or policy}
 \end{figure}
 
-The complete illustration is provided in \hyperlink{fig-C-6}{Figure~C-6} of \hyperlink{app-C}{Appendix~C}.
-
-Prediction accuracy varies across heats. In heat 6C02059, RMSEs for the two gases are 3.8171 and 0.9982 m\textsuperscript{3}/s, with predicted and measured curves in close agreement. CO predictions for heat 6B03205 underestimate the high plateau. Heat 6C02057 exhibits stage-dependent deviations, with the largest RMSEs among the ten heats, at 11.3304 and 4.8510 m\textsuperscript{3}/s. The curves indicate that the models capture major trends, with more pronounced deviations at high plateaus and stage transitions.
+Errors vary across heats: CO/CO\textsubscript{2} RMSEs are 3.8171/0.9982 m\textsuperscript{3}/s in 6C02059 and 11.3304/4.8510 in 6C02057. Main deviations occur at high plateaus and stage transitions.
 
 \textbf{(2) Model comparisons and evaluation of key mechanisms}
 
 The ten-heat mean RMSEs of all prediction strategies over the same evaluation range are given in \hyperlink{tab-5-7}{Table~5-7}.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-7}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\hypertarget{tab-5-7}{}\textbf{Table 5-7 Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s)}}\\
+\caption*{\textbf{Table 5-7 Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s)}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -1066,8 +908,6 @@ As shown in \hyperlink{tab-5-7}{Table~5-7}, process-only and fusion strategies b
 
 To assess historical information, single-frame and historical inputs are compared using a fixed model. Adding spectral history reduces CO RMSE from 12.9164 to 11.0436 m\textsuperscript{3}/s and CO\textsubscript{2} RMSE from 4.3350 to 4.0089 m\textsuperscript{3}/s, corresponding to reductions of 14.5\% and 7.5\%. Historical information captures spectral evolution and improves prediction accuracy.
 
-To separate input effects from model selection, each comparison fixes the model family and varies only input features. Complete results are given in \hyperlink{tab-C-4}{Table~C-4} of \hyperlink{app-C}{Appendix~C}.
-
 Process feature ablation uses a fixed LightGBM model. Removing oxygen consumption differences reduces RMSEs for CO and CO\textsubscript{2} from 6.2150 and 2.1097 to 5.7717 and 1.9575 m\textsuperscript{3}/s, respectively. The five-dimensional process representation retaining time and cumulative oxygen consumption yields lower errors in this experiment. This fixed-LightGBM comparison and the training-selected process-only strategy in \hyperlink{tab-5-7}{Table~5-7} use different selection rules and are not interchangeable. With fixed hist5-Ridge, adding process inputs improves CO\textsubscript{2} by a mean paired 26.84\%, whereas adding spectra to process-only Ridge improves CO\textsubscript{2} by only 4.12\%, with an interval spanning zero. The spectral contribution depends on baseline strength; detailed domain conditions and historical controls are presented in \hyperlink{app-C}{Appendix~C}.
 
 Model combination is further evaluated using the compatible global model for each input condition as the reference. Relative error improvements are calculated for each heat, and intervals are estimated from 2,000 paired whole-heat bootstrap replicates. Complete results are provided in \hyperlink{tab-C-5}{Table~C-5} of \hyperlink{app-C}{Appendix~C}.
@@ -1079,8 +919,9 @@ The clearest combination benefit occurs for spectral-only CO prediction. Errors 
 Results for prediction horizons of 0, 15, and 30 s are given in \hyperlink{tab-5-8}{Table~5-8}. Each horizon is compared with its corresponding time-trend model, and improvements are averaged across individual heats.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-5-8}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrr@{}}
-\caption*{\hypertarget{tab-5-8}{}\textbf{Table 5-8 Forecast leads, errors and paired gains}}\\
+\caption*{\textbf{Table 5-8 Forecast leads, errors and paired gains}}\\
 \toprule\noalign{}
 Gas & Lead (s) & Time RMSE & Final RMSE & Paired gain (\%) \\
 \midrule\noalign{}
@@ -1098,7 +939,7 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 \end{longtable}
 }
 
-Prediction errors for both gases increase as the horizon grows. At a 30 s lead time, RMSEs for CO and CO\textsubscript{2} are 7.8309 and 2.5645 m\textsuperscript{3}/s, with mean improvements of 12.08\% and 30.81\% over the time-trend models. The predictors retain their ability to characterize major off-gas variations at positive lead times.
+Errors increase with lead time, but mean paired gains remain 12.08\% and 30.81\% at 30 s (\hyperlink{tab-5-8}{Table~5-8}).
 
 To evaluate prediction during rapid variations, the threshold is set to the equally heat-weighted 90\% percentile of off-gas rates of change in the training heats. At zero lead time, mean RMSEs during rapid variations are 7.740 and 2.347 m\textsuperscript{3}/s for CO and CO\textsubscript{2}, respectively. The CO error exceeds its full-record mean, indicating greater sensitivity of CO prediction to rapid changes.
 
@@ -1110,23 +951,23 @@ Finally, frame-by-frame replay produces 12,999 predictions. The maximum differen
 
 AI assistance was used to refine the evaluation text in this section\paperCite{[\hyperlink{ref-2}{2}]}; all conclusions are based on the experimental results presented above.
 
-Problem 1 evaluates anomaly detection and continuous representation separately. Limited local repair and observation fidelity preserve principal spectral structures, while downsampling on actual coordinates supports the use of a nonnegative bilinear surface bounded by the cell's corner values. Problem 2 evaluates differential-integral consistency, controlled short-peak retention, common trends, and local increments, avoiding direct causal interpretations of cumulative correlations. Problem 3 uses whole-heat holdouts, performs candidate selection within training heats, reports complete results for all ten heats, and employs fixed-model input comparisons to explain the contributions of process information, spectra, and model combination.
+Problem 1 separately tests detection, completion, and coordinate-based interpolation while preserving valid observations. Problem 2 checks integral consistency and short-peak retention and distinguishes common trends from local increments. Problem 3 uses whole-heat holdouts, training-only selection, matched-support comparisons, and fixed-model ablations to evaluate information contributions.
 
 \subsection{Limitations and Future Improvements}\label{ux5c40ux9650ux53caux6539ux8fdbux65b9ux5411}
 
-In Problem 1, substantial numerical fallback occurs at high-intensity nodes, near clipped values, and where local references disagree. Latent peak intensities above the measurement range remain conditional on the clipping assumption, and low-rank backgrounds struggle to recover entire missing temporal segments. In Problem 2, smoothed reconstruction substantially attenuates short pulses, and reliable windows are sparse and overlapping, preventing identification of the independent effect of flow rate on physical lags. Problem 3 covers only ten heats with inter-heat distribution differences, and the training-selected Final strategy does not outperform every comparator on all outer-loop mean metrics. Future work should include independent heats, instrument configurations, and measurement arrival timestamps to assess cross-domain stability and physical response relationships.
+Clipped peaks require conditional interpretation, and entire missing temporal segments remain difficult to reconstruct. In Problem 2, smoothing attenuates short pulses and accepted lag windows overlap, limiting independent physical interpretation. Ten heats provide limited coverage of inter-heat variation. Additional heats, instrument configurations, and measurement-arrival timestamps would strengthen transfer and response assessment.
 
 \section{Conclusion}\label{ux7ed3ux8bba}
 
-Using 13,589 spectral frames and corresponding process records from ten heats, this study investigates continuous flame spectral reconstruction, dynamic oxygen supply--off-gas relationships, and cross-heat off-gas prediction. The following conclusions are drawn.
+Analysis of 13,589 spectral frames and corresponding process records from ten heats supports three conclusions.
 
-\textbf{(1) Combining local anomaly repair with observation fidelity yields a nonnegative continuous representation of flame spectra.} Temporal and wavelength neighborhoods and the low-rank background are combined for anomaly detection, followed by rank-4 Huber completion and local support constraints for repair. Across ten heats, 1,043 nodes are repaired, accounting for 0.00375\% of all observations, without deleting sampled frames. The final pipeline reduces RMSE in controlled contaminated regions by 63.76\%. Bilinear interpolation on actual time and nonuniform wavelength coordinates reconstructs continuous spectra for all ten heats; masking and downsampling tests verify recovery and continuous query performance.
+\textbf{(1) Local robust repair preserves observations while enabling continuous spectral representation.} Rank-4 Huber completion and local constraints repair 1,043 nodes (0.00375\%) without deleting frames. Contaminated-region RMSE falls by 63.76\%. Actual-coordinate bilinear interpolation preserves nonnegativity and nodal values, with masking and downsampling tests validating recovery and continuous queries.
 
-\textbf{(2) Oxygen supply--off-gas relationships vary across temporal scales, and continuous process characterization complements multiscale analysis.} The absolute relative consistency errors of total oxygen supply after reintegration are all below 0.08\% for the six types of continuous process curves. Common-trend controls distinguish shared accumulation from local associations. At 10 and 20 s scales, the cross-heat median correlations between detrended CO\textsubscript{2} emission and oxygen consumption increments are 0.565 and 0.644, respectively, with nine heats exceeding CO at both scales, indicating stronger short-term within-interval associations. Local cross-correlation and flow-rate stratification further characterize candidate response lags under different oxygen supply conditions. Together, these analyses describe oxygen supply--off-gas relationships in terms of cumulative progress, short-term variations, and temporal correspondence.
+\textbf{(2) Multiscale analysis distinguishes cumulative trends from local oxygen--off-gas associations.} Six continuous process curves achieve reintegrated total-oxygen consistency errors below 0.08\%. At 10 and 20 s scales, median detrended increment correlations for CO\textsubscript{2} and oxygen consumption are 0.565 and 0.644, exceeding CO in nine heats at each scale. Local cross-correlation and flow stratification complement these findings with window-level candidate response descriptions.
 
-\textbf{(3) Cross-heat prediction improves upon matched baselines for concurrent estimation and advance prediction, while clarifying the roles of different information sources.} Under nested leave-one-heat-out validation, the final training-selected strategy attains equally weighted ten-heat RMSEs of 6.5995 and 2.3240 m\textsuperscript{3}/s for CO and CO\textsubscript{2}, respectively, at zero lead time. Mean paired improvements over matched time-trend baselines are 20.31\% and 41.15\%, remaining at 12.08\% and 30.81\% at a 30 s lead time. Input comparisons indicate that process state supplies the primary predictive information, while spectral history captures recent variations. Its incremental value and the benefits of model combination depend on gas, prediction horizon, and input conditions.
+\textbf{(3) Causal cross-heat models support concurrent estimation and advance prediction.} Nested leave-one-heat-out validation gives zero-lead equal-heat RMSEs of 6.5995 and 2.3240 m\textsuperscript{3}/s for CO and CO\textsubscript{2}. Mean paired gains over matched time-trend baselines are 20.31\% and 41.15\%, remaining 12.08\% and 30.81\% at 30 s. Process state provides the primary predictive information, with conditional additional value from spectral history and model combination.
 
-The study uses common heat identifiers and time coordinates while respecting distinct information boundaries for offline reconstruction and prediction inputs, providing computational methods and quantitative evidence for continuous characterization, dynamic relationship analysis, and advance off-gas prediction in basic oxygen steelmaking.
+The tasks share heat and time coordinates while respecting separate information boundaries for offline reconstruction and causal prediction. Together, they provide quantitative methods for continuous characterization, dynamic relationship analysis, and prediction in unseen heats.
 
 \clearpage\section*{References}\label{ux53c2ux8003ux6587ux732e}
 \addcontentsline{toc}{section}{References}
@@ -1198,8 +1039,9 @@ The study uses common heat identifiers and time coordinates while respecting dis
 The main text reports the core repair metrics and spectral surfaces for ten heats. This appendix presents heat-level details, complete scoring definitions, implementation parameters, and supplementary diagnostics. All tables retain the frozen experimental results without recalculating or pooling different protocols.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrr@{}}
-\caption*{\hypertarget{tab-A-1}{}\textbf{Table A-1 Raw spectral statistics and rank-four energy}}\\
+\caption*{\textbf{Table A-1 Raw spectral statistics and rank-four energy}}\\
 \toprule\noalign{}
 Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 \midrule\noalign{}
@@ -1221,11 +1063,12 @@ Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
 \end{longtable}
 }
 
-The original matrices are sampled every eight frames without centering. Results under the centered convention are given in \nolinkurl{supplement_v1/results/svd_conventions.csv}. The complete original statistics are retained in data/A1\_full\_data\_statistics.csv.
+The original matrices are sampled every eight frames without centering. Centered-convention results and complete original statistics are retained in the research archive; the selected paper statistics are included in the supporting tables.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-2}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lr@{}}
-\caption*{\hypertarget{tab-A-2}{}\textbf{Table A-2 Implementation and solver parameters}}\\
+\caption*{\textbf{Table A-2 Implementation and solver parameters}}\\
 \toprule\noalign{}
 Parameter & Value \\
 \midrule\noalign{}
@@ -1252,8 +1095,9 @@ Core / halo & 96 x 192 / 8 x 16 \\
 All values are taken from the existing configurations and implementations. The original JSON configurations are retained in full. Random seeds, data protocols, and image parameters are specified in their respective source protocols and must not be removed when implementation-related columns are omitted from the main text.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-3}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
-\caption*{\hypertarget{tab-A-3}{}\textbf{Table A-3 Independent interpolation validation}}\\
+\caption*{\textbf{Table A-3 Independent interpolation validation}}\\
 \toprule\noalign{}
 Sampling & Bilinear & PCHIP & Cubic / tensor \\
 \midrule\noalign{}
@@ -1273,12 +1117,13 @@ Wave stride 3 & \textbf{206.65} & 214.64 & 231.40 \\
 RMSE in counts. Cubic splines and zero-smoothing tensor-product B-splines are numerically equivalent under these boundary settings and are combined in one column. PCHIP performs best at 1.0 s; the remaining results follow the source CSV.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-4}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
-\caption*{\hypertarget{tab-A-4}{}\textbf{Table A-4 Eleven local missing-data scenarios}}\\
+\caption*{\textbf{Table A-4 Eleven local missing-data scenarios}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Mask scenario
@@ -1312,8 +1157,9 @@ Wave 32 channels & 199.33 ± 69.86 & \textbf{190.13 ± 70.77} & 190.28 ± 70.76 
 Historical protocol using independent 96×192 local patches; RMSE in counts, mean ± inter-heat SD. Random, temporal, and wavelength masking represent distinct scenarios. Bold values indicate the best unrounded means. Huber loss performs similarly to squared loss in some scenarios, while final selection also considers contamination recovery. Paired full-matrix experiments are reported separately and not pooled with this table.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-5}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrcrrc@{}}
-\caption*{\hypertarget{tab-A-5}{}\textbf{Table A-5 Four high-evidence repair cases}}\\
+\caption*{\textbf{Table A-5 Four high-evidence repair cases}}\\
 \toprule\noalign{}
 Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fallback \\
 \midrule\noalign{}
@@ -1332,8 +1178,9 @@ Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fal
 Intensities and differences are expressed in counts; repaired values are model estimates. Actual bidirectional references and counterexamples illustrating persistent spectral-line preservation are provided in supplement\_v1/results/repair\_reliability\_points.csv.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-6}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrrc@{}}
-\caption*{\hypertarget{tab-A-6}{}\textbf{Table A-6 Saved iterations and output stability}}\\
+\caption*{\textbf{Table A-6 Saved iterations and output stability}}\\
 \toprule\noalign{}
 Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
 \midrule\noalign{}
@@ -1352,6 +1199,7 @@ Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
 Checkpoints under the same final original-grid configuration; relative objective change is (Φ1200−Φ600)/Φ600. Objective values are not compared across heats. Satisfaction of the change-rate criterion and local output stability are recorded separately.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-7}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
@@ -1359,7 +1207,7 @@ Checkpoints under the same final original-grid configuration; relative objective
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
-\caption*{\hypertarget{tab-A-7}{}\textbf{Table A-7 Released-pipeline confirmation on the same cases}}\\
+\caption*{\textbf{Table A-7 Released-pipeline confirmation on the same cases}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Configuration
@@ -1476,20 +1324,21 @@ The first expression uses elementwise division; \(\operatorname{SVT}_a\) replace
 \begin{lstlisting}
 Input: original matrix Y, actual time t and wavelength λ, fixed parameter table
 1  Check coordinates and values, flag suspected clipped records Ωs, and generate detection working matrix Z
-2  Compute bidirectional evidence, low-rank evidence, and the combined score using Eqs. (A-6)–(5-8)
+2  Compute bidirectional evidence, low-rank evidence, and the combined score using Eqs. (A-6)–(A-16) and Eq. (5-3)
 3  Perform connected component analysis and local review of candidate nodes to obtain repair set A and observed set Ωv
 4  Fill bidirectionally using data in Ωv and initialize L(0) by truncated SVD
 5  Repeat: compute Huber gradient → backtrack step size → rank-4 projection → save objective and change rate
 6  Save 600/1200-iteration checkpoints; apply local support and stability treatment to nodes requiring repair
 7  Preserve original values in Ωo and output nonnegative repaired matrix D and quality flags
 8  Apply ADMM to local blocks containing clipped records; save conditional estimates and lower-bound checks separately
-9  Construct continuous functions using Eq. (5-10) and save nodes, coordinates, and surfaces for ten heats
+9  Construct continuous functions using Eq. (5-7) and save nodes, coordinates, and surfaces for ten heats
 Output: D, continuous spectral functions, classification masks, and conditional estimates
 \end{lstlisting}
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-8}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}llll@{}}
-\caption*{\hypertarget{tab-A-8}{}\textbf{Table A-8 Detection and repair parameters}}\\
+\caption*{\textbf{Table A-8 Detection and repair parameters}}\\
 \toprule\noalign{}
 Module & Parameter & Value & Basis \\
 \midrule\noalign{}
@@ -1541,6 +1390,7 @@ def fill_training(y,t,w):
  if np.any(n==0):z[n==0]=np.median(y[good])
  z[good]=y[good]
  return z
+
 U = 65535.0
 
 def solve(y,t,w,mask,eta=.003,rank=4,weights=None,max_iter=300,checkpoints=(),wall_seconds=360):
@@ -1735,6 +1585,7 @@ The matrix uses completion estimates at anomalous positions and preserves origin
 (a) Time sampling intervals of 1.0, 1.5, and 2.0 s; (b) wavelength sampling with channel strides of 2 and 3. The vertical axis gives the mean RMSE at held-out nodes across ten heats. Cubic splines and zero-smoothing tensor-product B-splines yield identical results under this setting and are shown together.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-9}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
@@ -1743,7 +1594,7 @@ The matrix uses completion estimates at anomalous positions and preserves origin
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
-\caption*{\hypertarget{tab-A-9}{}\textbf{Table A-9 Data structure and quality characteristics}}\\
+\caption*{\textbf{Table A-9 Data structure and quality characteristics}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -1780,8 +1631,9 @@ Wave corr.
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-A-10}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrr@{}}
-\caption*{\hypertarget{tab-A-10}{}\textbf{Table A-10 Actual repairs and numerical fallback subsets}}\\
+\caption*{\textbf{Table A-10 Actual repairs and numerical fallback subsets}}\\
 \toprule\noalign{}
 Heat & Repaired & Rate (ppm) & Downward & Upward & Fallback subset \\
 \midrule\noalign{}
@@ -1804,6 +1656,48 @@ Total & 1,043 & 37.50 & 797 & 246 & 465 \\
 \end{longtable}
 }
 
+\subsection*{A.7 Interpolation Properties and Contamination Protocol}
+\addcontentsline{toc}{subsection}{A.7 Interpolation Properties and Contamination Protocol}
+
+Consider a single heat. For any query point \((t,\lambda)\), identify the enclosing cell \(\lbrack t_{i},t_{i + 1}\rbrack \times \lbrack\lambda_{j},\lambda_{j + 1}\rbrack\). Its relative positions along the two dimensions are defined as
+
+\hypertarget{eq-A-17}{}
+\[
+\alpha=\frac{t-t_i}{t_{i+1}-t_i}
+\tag{A-17}
+\]
+
+\hypertarget{eq-A-18}{}
+\[
+\beta=\frac{\lambda-\lambda_j}{\lambda_{j+1}-\lambda_j}
+\tag{A-18}
+\]
+
+where \(\alpha,\beta \in \lbrack 0,1\rbrack\). The denominators use actual coordinate spacings, directly accounting for nonuniform wavelength sampling. Using the intensities at the four cell corners, the continuous spectral function is constructed as
+
+The defining bilinear function is given in \hyperlink{eq-5-7}{Eq.~(5-7)}.
+
+This expression corresponds to successive linear interpolation along time and wavelength. At the original sampling nodes, the function equals the repaired records. Adjacent cells share the same two endpoints along their common edge, ensuring matching boundary values and C\textsuperscript{0} continuity of the entire surface.
+
+All four interpolation weights are nonnegative and sum to one. The reconstructed value within each cell therefore satisfies
+
+\hypertarget{eq-A-19}{}
+\[
+\min_{(a,b)\in C_{ij}}D_{ab}\le\widehat F(t,\lambda)\le\max_{(a,b)\in C_{ij}}D_{ab}
+\tag{A-19}
+\]
+
+where \(C_{ij} = \{(i,j),(i + 1,j),(i,j + 1),(i + 1,j + 1)\}\) is the index set of the four corners. The continuous surface thus remains nonnegative, with intensities inside each cell bounded by its corner values.
+
+Bilinear, PCHIP, and cubic interpolation are compared using the same retained nodes, with errors calculated at the actual coordinates of held-out nodes. \hyperlink{fig-A-4}{Figure~A-4} shows that bilinear interpolation yields relatively small errors at time intervals of 1.5 and 2.0 s and under both wavelength downsampling settings. Given its continuity, nonnegativity, and local boundedness, it is selected to reconstruct the ten heats. Each heat uses its own time and wavelength coordinates, defining \(\mathcal D_h=[0,T_h]\times[\lambda_{h,1},\lambda_{h,2047}]\), with the final function \(\widehat F_h=\operatorname{Bilinear}(t_h,\lambda_h,D_h)\). Queries and plotting share the same node parameters, and interpolation is restricted to the observed domain.
+
+The complete illustration is provided in \hyperlink{fig-A-4}{Figure~A-4} of \hyperlink{app-A}{Appendix~A}.
+
+Anomaly treatment is evaluated through synthetic injection. Local patches in the blue-end, middle, and red-end wavelength regions of the ten heats are contaminated with isolated spikes and proportional drops at a contamination rate of 0.5\%. The protocol uses 32×128 patches across three wavelength regions in ten heats, with separate development and confirmation locations and seeds. Spike and drop magnitudes are 0.3 and 0.7. Evaluation patches are separate from those used for parameter selection; all methods receive identical contaminated inputs and use pre-injection records as references.
+
+Here, \(Q\) is the set of evaluated nodes, \({\widehat{Y}}_{ij}\) is the recovered value, and \({Y^{ref}}_{ij}\) is the reference record. Detection metrics are calculated from counts aggregated across all evaluation cases. Recovery errors are averaged within each heat and then equally across the ten heats. All detection strategies use a common completion limit of 300 iterations. Results are given in \hyperlink{tab-5-1}{Table~5-1}.
+
+\clearpage
 \hypertarget{app-B}{}
 \section*{Appendix B. Problem 2: Validation Conditions and Detailed Statistics}\label{ux9644ux5f55b-ux7b2cux4e8cux95eeux9a8cux8bc1ux6761ux4ef6ux4e0eux8be6ux7ec6ux7edfux8ba1}
 \addcontentsline{toc}{section}{Appendix B. Problem 2: Validation Conditions and Detailed Statistics}
@@ -1814,16 +1708,17 @@ Anomaly detection recall is obtained from 90 isolated-spike injection trials cov
 
 The peak retention test in \hyperlink{tab-5-4}{Table~5-4} in the main text adds 4 s triangular flow pulses to the original backgrounds of ten heats, with amplitude set to each heat's median flow rate. Pulses are integrated into cumulative quantities, subjected to a storage quantization grid of 0.01 m\textsuperscript{3}, and reconstructed. The constant-flow control uses a true flow rate of 5 m\textsuperscript{3}/s and nonzero update times in each heat to construct a held input. Spurious fluctuation is the ratio of estimated flow standard deviation to true flow rate. Recorded update times are used solely to construct the sample-and-hold assumption, not to establish the instrument's actual update mechanism.
 
-The 1,200 paired conditions in Section 5.2.4 cover ten heats, two gases, 30 fixed seeds, and known delays of 15/30 s. Both input routes use identical oxygen supply pulses, off-gas injections, and cleaning results. Correct recovery requires passing local cross-correlation screening with a delay error no greater than 1 s. In the cumulative-input route, known flow is first integrated, added to raw cumulative oxygen consumption, and processed by Hampel, PCHIP, and 31-point SG. Conditions share sampled backgrounds and do not constitute 1,200 independent physical events. Complete numerical results are provided in the measurement-chain injection results (supporting materials: \nolinkurl{problem2/research/measurement_chain/results/background_trials.csv}).
+The 1,200 paired conditions in Section 5.2.4 cover ten heats, two gases, 30 fixed seeds, and known delays of 15/30 s. Both input routes use identical oxygen supply pulses, off-gas injections, and cleaning results. Correct recovery requires passing local cross-correlation screening with a delay error no greater than 1 s. In the cumulative-input route, known flow is first integrated, added to raw cumulative oxygen consumption, and processed by Hampel, PCHIP, and 31-point SG. Conditions share sampled backgrounds and do not constitute 1,200 independent physical events. Complete trial-level results are retained in the frozen research archive; the principal comparison is reported in Section 5.2.4.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-B-1}{}\textbf{Table B-1 Multiscale increment correlations}}\\
+\caption*{\textbf{Table B-1 Multiscale increment correlations}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -1860,6 +1755,7 @@ Oxygen vs CO2 emission & 15 & 0.5958 & 0.2179 & -0.184--0.789 \\
 The complete corresponding results are already presented in \hyperlink{tab-B-5}{Table~B-5} in the main text and are not repeated here.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-2}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -1867,7 +1763,7 @@ The complete corresponding results are already presented in \hyperlink{tab-B-5}{
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption*{\hypertarget{tab-B-2}{}\textbf{Table B-2 Flow reintegration and window sensitivity}}\\
+\caption*{\textbf{Table B-2 Flow reintegration and window sensitivity}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -1902,12 +1798,13 @@ Total difference (\%)
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-3}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption*{\hypertarget{tab-B-3}{}\textbf{Table B-3 Detrended cumulative correlations}}\\
+\caption*{\textbf{Table B-3 Detrended cumulative correlations}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -1968,15 +1865,16 @@ Spearman raw / detrended
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-4}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
-\caption*{\hypertarget{tab-B-4}{}\textbf{Table B-4 Detrended oxygen and emission increments}}\\
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1428571428}}@{}}
+\caption*{\textbf{Table B-4 Detrended oxygen and emission increments}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2046,9 +1944,9 @@ Table note: Nonoverlapping increments of oxygen consumption and cumulative emiss
 
 Block bootstrap circularly samples blocks of paired linear-trend residuals for each heat, adds them to fitted trends at fixed time positions, and refits the detrending terms after each resample. Each setting uses 1,000 replicates with predefined block lengths of 30, 60, and 120 s, primarily 60 s. A 95\% percentile interval is reported only when the record spans at least eight equivalent block lengths. Intervals are conditional on fitted trends and approximate residual stationarity; raw cumulative quantities are not directly resampled as stationary series. All ten heats meet the temporal support requirement at 30 s, nine meet it at 60 s with heat 6C02057 excluded, and none meet it at 120 s. Missing intervals are not replaced by intervals obtained through independent time-point sampling.
 
-Complete heat-level Pearson and Spearman correlations, intervals for all block lengths, and alignment sensitivity at valid lag centers are given in the statistical results (supporting materials: \nolinkurl{problem2/research/reference_relations/results/correlations.csv}) and alignment comparison (supporting materials: \nolinkurl{problem2/research/reference_relations/results/aligned_correlations.csv}), respectively. Alignment uses only valid centers identified by the original algorithm, without interpolating across invalid intervals. Selected centers are sparse and overlapping and are not used to infer full-record relationships. The main text retains the four association analyses on the original time axis. The inverse-proportional lag hypothesis lacks support from independent events and is excluded from the final model.
+Complete correlation intervals and alignment sensitivity are retained in the frozen research archive. The supporting tables contain the selected paper results. Alignment uses only valid centers from the original algorithm, without bridging invalid intervals; sparse overlapping centers do not establish full-record relationships. Main-text association analyses retain the original time axis.
 
-The engineering data dictionary, interface checks, and reproduction commands are described in the interface documentation (supporting materials: \texttt{problem2/\allowbreak final/\allowbreak reports/\allowbreak 数据字典与接口说明.md}), handover documentation (supporting materials: \texttt{problem2/\allowbreak final/\allowbreak reports/\allowbreak 数据交接与第三问使用说明.md}), and reproduction instructions (supporting materials: \texttt{problem2/\allowbreak final/\allowbreak reports/\allowbreak 实验配置与复现说明.md}). Complete controlled conditions are given in the signal fidelity validation (supporting materials: \nolinkurl{problem2/research/signal_fidelity/results/REPORT.md}) and weak-form validation (supporting materials: \nolinkurl{problem2/research/weak_integral/results/REPORT.md}).
+The engineering data dictionary, interface checks, complete injection records, and weak-form validation remain in the research archive. The submitted core module and execution instructions are listed in \hyperlink{app-D}{Appendix~D}; the supporting archive contains the selected programs, figures, and tables used in the paper.
 
 \subsection*{B.1 Short-Term Dynamic Retention and Lag-Window Diagnostics}\label{b.1-ux77edux65f6ux52a8ux6001ux4fddux7559ux4e0eux65f6ux6edeux7a97ux53e3ux8bcaux65ad}
 \addcontentsline{toc}{subsection}{B.1 Short-Term Dynamic Retention and Lag-Window Diagnostics}
@@ -2070,7 +1968,7 @@ The engineering data dictionary, interface checks, and reproduction commands are
 \subsection*{B.2 Core Code for Process Differentiation and Integration}\label{b.2-ux5de5ux827aux5faeux79efux5206ux6838ux5fc3ux7a0bux5e8f}
 \addcontentsline{toc}{subsection}{B.2 Core Code for Process Differentiation and Integration}
 
-The following code is identical to \nolinkurl{paper/code/q2_process.py} in the supporting materials. Dependencies and the complete original implementation are described in \hyperlink{app-D}{Appendix~D}. Running the synthetic check directly verifies the core module but neither generates nor replaces the experimental results of this paper.
+The following code is identical to \nolinkurl{paper/code/q2_process.py} in the supporting materials. Dependencies and the selected supporting implementations are described in \hyperlink{app-D}{Appendix~D}. Running the synthetic check directly verifies the core module but neither generates nor replaces the experimental results of this paper.
 
 \begin{lstlisting}[language=Python]
 """Core Q2 signal processing from the frozen implementation."""
@@ -2159,13 +2057,14 @@ if __name__ == '__main__':
 \end{figure}
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-5}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-B-5}{}\textbf{Table B-5 Equal-heat linear and quadratic coefficients}}\\
+\caption*{\textbf{Table B-5 Equal-heat linear and quadratic coefficients}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -2196,6 +2095,7 @@ Oxygen vs CO2 emission & 2 & -566.6 & 1.232e+04 & -2435 \\
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-6}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -2203,7 +2103,7 @@ Oxygen vs CO2 emission & 2 & -566.6 & 1.232e+04 & -2435 \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption*{\hypertarget{tab-B-6}{}\textbf{Table B-6 Heat sizes, oxygen increments and total gas emissions}}\\
+\caption*{\textbf{Table B-6 Heat sizes, oxygen increments and total gas emissions}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2238,13 +2138,14 @@ CO\textsubscript{2} (m\textsuperscript{3})
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-7}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-B-7}{}\textbf{Table B-7 Gas flow by oxygen-progress stage}}\\
+\caption*{\textbf{Table B-7 Gas flow by oxygen-progress stage}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Gas
@@ -2277,13 +2178,14 @@ CO2 & 5 & 12.2 & {[}9.923, 13.660{]} & 2.359 \\
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-B-8}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-B-8}{}\textbf{Table B-8 Trend fits and leave-one-heat-out validation}}\\
+\caption*{\textbf{Table B-8 Trend fits and leave-one-heat-out validation}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
@@ -2313,22 +2215,111 @@ Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
 \end{longtable}
 }
 
+\subsection*{B.4 Definitions for Multiscale and Oxygen-Progress Analysis}
+\addcontentsline{toc}{subsection}{B.4 Definitions for Multiscale and Oxygen-Progress Analysis}
+
+For each heat, Pearson and Spearman correlations between cumulative oxygen consumption and the four off-gas variables quantify linear and monotonic associations, respectively. For cumulative emissions, a constant-emission-rate reference with the same final total is constructed:
+
+\hypertarget{eq-B-1}{}
+\[
+E^{(0)}_{g,h}(t)=\widehat E_{g,h}(T_h)t/T_h
+\tag{B-1}
+\]
+
+Here, \(T_{h}\) is the time of the last record for the heat. This reference quantifies correlation arising from shared accumulation. Linear time trends are then fitted separately to cumulative oxygen consumption and cumulative emissions, and their residuals are correlated to examine associations beyond linear temporal progress.
+
+To analyze changes within the same interval, cumulative oxygen consumption increments are defined over nonoverlapping intervals of ℓ seconds:
+
+\hypertarget{eq-B-2}{}
+\[
+\Delta_\ell\widehat O_h(t)=\widehat O_h(t+\ell)-\widehat O_h(t)
+\tag{B-2}
+\]
+
+The corresponding cumulative emission increment is
+
+\hypertarget{eq-B-3}{}
+\[
+\Delta_\ell\widehat E_{g,h}(t)=\widehat E_{g,h}(t+\ell)-\widehat E_{g,h}(t)
+\tag{B-3}
+\]
+
+The values of ℓ are 0.5, 5, 10, 15, and 20 s, with interval endpoints located by interpolation on the time coordinates. Instantaneous flow rates use endpoint differences over the same intervals. Linear time trends are removed separately from cumulative increments at 10 and 20 s scales, and correlations between oxygen consumption and emission increments are calculated to compare local relationships at different scales.
+
+Paired circular block bootstrap estimates correlation uncertainty. Trend residuals from the two series are resampled in pairs and added back to the trends at their original time positions, followed by renewed detrending. Each setting uses 1,000 resamples and block lengths of 30, 60, and 120 s, with 60 s as the primary setting. Intervals are not calculated for records shorter than eight equivalent block lengths.
+
+Recording durations and total oxygen consumption vary across heats. Normalizing the oxygen consumption increment over the recording period defines oxygen consumption progress for heat h:
+
+The main text defines this quantity in \hyperlink{eq-5-16}{Eq.~(5-16)}.
+
+where \(T_{h}\) is the time of the final record and \(p_{h}(t) \in \lbrack 0,1\rbrack\). Equal oxygen consumption progress means that heats have completed the same fraction of their recorded oxygen supply, placing the ten heats on a common process scale.
+
+Oxygen consumption progress is divided into five equal intervals with boundaries at 0, 0.2, 0.4, 0.6, 0.8, and 1. Corresponding times are determined by interpolation of cumulative oxygen consumption. If an internal boundary coincides with a plateau, its endpoint is used. For progress interval k, the mean off-gas flow rate is calculated as
+
+\hypertarget{eq-B-4}{}
+\[
+\overline C_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{t_{h,k}-t_{h,k-1}}
+\tag{B-4}
+\]
+
+and the emission-to-oxygen volume ratio as
+
+\hypertarget{eq-B-5}{}
+\[
+\eta_{g,h,k}=\frac{\widehat E_{g,h}(t_{h,k})-\widehat E_{g,h}(t_{h,k-1})}{\widehat O_h(t_{h,k})-\widehat O_h(t_{h,k-1})}
+\tag{B-5}
+\]
+
+Here, \(t_{h,k}\) denotes a progress interval boundary time. The two metrics describe emission intensity and emission volume per unit of oxygen consumed, respectively. Interval characteristics are summarized by medians across ten heats, with 95\% confidence intervals obtained from 2,000 whole-heat bootstrap replicates.
+
+Based on progress interval statistics, continuous oxygen consumption--emission trend models are fitted using all sampling nodes. Let \(v = 1,2,3,4\) denote instantaneous CO flow, instantaneous CO\textsubscript{2} flow, cumulative CO emissions, and cumulative CO\textsubscript{2} emissions, respectively. For each response, a linear model is constructed:
+
+\hypertarget{eq-B-6}{}
+\[
+f_{v,1}(p)=c^{(1)}_{v,0}+c^{(1)}_{v,1}p
+\tag{B-6}
+\]
+
+and a quadratic model:
+
+\hypertarget{eq-B-7}{}
+\[
+f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
+\tag{B-7}
+\]
+
+The linear term describes the overall trend with oxygen consumption progress, and the quadratic term captures curvature and stage transitions. Let the response at node i of heat h be \(z_{v,h,i}\). Parameters are estimated using equally heat-weighted least squares:
+
+The main text defines this quantity in \hyperlink{eq-5-17}{Eq.~(5-17)}.
+
+The weight \(\frac{1}{n_{h}}\) ensures equal total contributions of individual heats to the objective, preventing longer records from dominating the fit. The four responses are fitted separately to obtain regression relationships between oxygen consumption progress and off-gas variables, as shown in \hyperlink{fig-B-3}{Figure~B-3}.
+
+The complete illustration is provided in \hyperlink{fig-B-3}{Figure~B-3} of \hyperlink{app-B}{Appendix~B}.
+
+In \hyperlink{fig-B-3}{Figure~B-3}, ochre dashed and blue solid lines represent equally heat-weighted linear and quadratic fits, respectively. The quadratic term captures the initial rise and subsequent decline in instantaneous CO\textsubscript{2} flow. Cumulative CO emissions show pronounced curvature, whereas the two fits for cumulative CO\textsubscript{2} emissions are similar. Total cumulative emissions are determined by \hyperlink{eq-5-15}{Eq.~(5-15)}, and linear and quadratic model coefficients are listed in \hyperlink{tab-B-5}{Table~B-5}. These fits permit locally negative predictions and are used for trend description within the progress domain. They do not replace nonnegative flow reconstruction or numerical integration, nor are they used for real-time prediction requiring future total oxygen consumption.
+
+Detailed results are listed in \hyperlink{tab-B-5}{Table~B-5} of \hyperlink{app-B}{Appendix~B}.
+
+Leave-one-heat-out validation re-estimates parameters on nine heats and evaluates prediction errors on the remaining heat, cycling through all ten heats. Arithmetic means of heat-level MAE and coefficients of determination \(R^{2}\) compare linear and quadratic models and assess their ability to describe cross-heat emission trends. Correlation analysis, progress interval statistics, and cross-heat validation are discussed together in Section 5.2.4.
+
+\clearpage
 \hypertarget{app-C}{}
 \section*{Appendix C. Problem 3: Solution Configurations and Complete Prediction Results}\label{ux9644ux5f55c-ux7b2cux4e09ux95eeux6c42ux89e3ux914dux7f6eux4e0eux5b8cux6574ux9884ux6d4bux7ed3ux679c}
 \addcontentsline{toc}{section}{Appendix C. Problem 3: Solution Configurations and Complete Prediction Results}
 
 \textbf{Computational details.} Standardization of CPU predictors uses a variance floor of 10\textsuperscript{-12}; feature scales below 10\textsuperscript{-6} are set to one, and target scales are square roots of floored variances. Routing independently estimates equally weighted moments of the current state, with a variance floor of 10\textsuperscript{-10} and feature-scale threshold of 10\textsuperscript{-5}. Combination temperatures are 0.3, 1, and 3. States are standardized using equally heat-weighted training moments, with 66-dimensional shape\_bright for spectral-only settings and 73-dimensional fusion for fusion settings. Single-heat expert families are selected by transfer errors within the training set. KMeans uses random\_state=42 and n\_init=20, with single-heat groups merged into the nearest group. Algorithm weights are constrained to be nonnegative and sum to one; SLSQP uses a tolerance of 10\textsuperscript{-10} and at most 100 iterations. OOF improvement must strictly exceed 1\%; otherwise, the compatible global model is used. \nolinkurl{algorithm_equal} follows the same training OOF threshold. Causal weight smoothing is \(w_t=0.2w_t^{raw}+0.8w_{t-1}\). Candidate ties are resolved by the original list order, with global first; Final selects G in a tie. Only blend uses the 99\% state-distance fallback.
 
-Neural candidates such as GRU and MLP use AdamW, a learning rate of 0.001, a batch size of 512, and a maximum of 80 epochs with whole-heat early stopping. Multi-seed checks retain the original configurations. PLS uses the original Phase 2 SIMPLS training folds, with latent variables selected within training heats. Comparisons of full-spectrum F0, band-based F1, PCA F2, and single-/dual-output PLS F3 follow existing protocols. The H60 dimension and selection audit (supporting materials: \nolinkurl{problem3/phase8/tables/review_history_dimensions.csv}) records 33 tasks with 112 dimensions, 24 with 32 dimensions, and three with 64 dimensions across folds, all using 60 frames. The 264-dimensional statistics over the same window using 66-dimensional φ as input should be designated hist60 and distinguished from Phase2\_H60.
+Neural candidates such as GRU and MLP use AdamW, a learning rate of 0.001, a batch size of 512, and a maximum of 80 epochs with whole-heat early stopping. Multi-seed checks retain the original configurations. PLS uses the original Phase 2 SIMPLS training folds, with latent variables selected within training heats. Comparisons of full-spectrum F0, band-based F1, PCA F2, and single-/dual-output PLS F3 follow existing protocols. The frozen H60 dimension and selection audit records 33 tasks with 112 dimensions, 24 with 32 dimensions, and three with 64 dimensions across folds, all using 60 frames. The 264-dimensional statistics over the same window using 66-dimensional φ as input should be designated hist60 and distinguished from Phase2\_H60.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-C-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-C-1}{}\textbf{Table C-1 Per-heat zero-lead RMSE and MAE (m\textsuperscript{3}/s)}}\\
+\caption*{\textbf{Table C-1 Per-heat zero-lead RMSE and MAE (m\textsuperscript{3}/s)}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
 Heat
@@ -2363,8 +2354,9 @@ CO\textsubscript{2} MAE
 The complete corresponding results are already presented in \hyperlink{tab-5-8}{Table~5-8} in the main text and are not repeated here.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-C-2}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\hypertarget{tab-C-2}{}\textbf{Table C-2 Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s)}}\\
+\caption*{\textbf{Table C-2 Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s)}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -2385,7 +2377,7 @@ Final rule & 6.5995 & 2.3240 \\
 \subsection*{C.1 Wavelength Contributions and Off-Gas History Controls}\label{c.1-ux6ce2ux957fux8d21ux732eux548cux5386ux53f2ux70dfux6c14ux63a7ux5236}
 \addcontentsline{toc}{subsection}{C.1 Wavelength Contributions and Off-Gas History Controls}
 
-PLS wavelength VIP describes wavelength contributions to training projections. Median cross-fold rank correlations for CO/CO\textsubscript{2} are 0.8574/0.9250, and the correlation between median curves across gases is 0.2694. Off-gas history controls H0---H3 are retrospective offline diagnostics. Adding process information yields mean paired improvements for CO\textsubscript{2} of 5.37\%/11.66\% at 15/30 s, with nine of ten heats improving at each horizon. Adding spectra further yields −2.04\%/−3.91\%. The diagnostic lacks measurement arrival records and cannot replace real-time Final evaluation. Complete heat-level results and all 60 selection identities are retained in the supporting materials.
+PLS wavelength VIP describes wavelength contributions to training projections. Median cross-fold rank correlations for CO/CO\textsubscript{2} are 0.8574/0.9250, and the correlation between median curves across gases is 0.2694. Off-gas history controls H0---H3 are retrospective offline diagnostics. Adding process information yields mean paired improvements for CO\textsubscript{2} of 5.37\%/11.66\% at 15/30 s, with nine of ten heats improving at each horizon. Adding spectra further yields −2.04\%/−3.91\%. The diagnostic lacks measurement arrival records and cannot replace real-time Final evaluation. The historical-control diagnostics remain in the research archive; all 60 Final selection identities are provided in the supporting materials.
 
 \subsection*{C.2 Cross-Heat Transfer and Expert Combination Diagnostics}\label{c.2-ux8de8ux7089ux8fc1ux79fbux4e0eux4e13ux5bb6ux7ec4ux5408ux8bcaux65ad}
 \addcontentsline{toc}{subsection}{C.2 Cross-Heat Transfer and Expert Combination Diagnostics}
@@ -2410,8 +2402,9 @@ PLS wavelength VIP describes wavelength contributions to training projections. M
 \textbf{Degree of within-domain sharing.} The original wavelength arrays define observable domain d, used to establish a hard-domain mapping \(\hat y=[f_d(x)]_+\) and a partially shared variant \(\hat y=[[f_G(x)]_++\gamma\delta_d(x)]_+\), with \(\gamma\in\{0,0.25,0.5,1\}\). δ is fitted to whole-heat OOF residuals of training heats, and γ and regularization are selected exclusively within training. \hyperlink{tab-C-3}{Table~C-3} fixes hist5 and Ridge: hard-domain mapping reduces mean CO RMSE by 3.14\%, improving eight of ten heats, whereas CO\textsubscript{2} RMSE increases. This reflects gas-dependent trade-offs between shared sample size and within-domain mapping consistency.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-C-3}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\hypertarget{tab-C-3}{}\textbf{Table C-3 Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s)}}\\
+\caption*{\textbf{Table C-3 Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s)}}\\
 \toprule\noalign{}
 Mapping or input & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -2499,8 +2492,9 @@ if __name__ == '__main__':
 \end{figure}
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-C-4}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
-\caption*{\hypertarget{tab-C-4}{}\textbf{Table C-4 Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s)}}\\
+\caption*{\textbf{Table C-4 Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s)}}\\
 \toprule\noalign{}
 Configuration & CO & CO\textsubscript{2} \\
 \midrule\noalign{}
@@ -2517,13 +2511,14 @@ Process LightGBM without differences & 5.7717 & 1.9575 \\
 }
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-C-5}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption*{\hypertarget{tab-C-5}{}\textbf{Table C-5 Paired context-selection gains over compatible global models at zero lead}}\\
+\caption*{\textbf{Table C-5 Paired context-selection gains over compatible global models at zero lead}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Input
@@ -2549,17 +2544,50 @@ Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
 \end{longtable}
 }
 
+\subsection*{C.6 Candidate Objectives and Training Settings}
+\addcontentsline{toc}{subsection}{C.6 Candidate Objectives and Training Settings}
+
+Two encodings of historical information are used. Regression and tree models receive 264-dimensional historical statistics, while a unidirectional GRU receives 20 frames of 66-dimensional features. GRU inputs are standardized within the training fold and clipped to {[}−10,10{]}. The 32-dimensional hidden state is updated chronologically from a zero initial state for each window. The final state passes through a 32-unit GELU hidden layer and a linear output layer, yielding six outputs for two gases and three horizons. This allows comparison of historical statistics and recurrent sequence modeling.
+
+Ridge regression establishes a regularized linear mapping. Let the training heat set be \(\mathcal{H}\), containing \(K\) heats, with \(m_{h}\) valid samples in heat \(h\). For a fixed gas and prediction horizon, the parameters satisfy
+
+\hypertarget{eq-C-2}{}
+\[
+\widehat\beta=\arg\min_\beta\left\{\sum_{h\in\mathcal H}\frac1{Km_h}\sum_i[\widetilde C^{\mathrm{obs}}_{g,h}(t_i+\tau_p)-\beta^{\mathsf T}\widetilde{\mathbf x}_h(t_i)]^2+\alpha\|\beta\|_2^2\right\}
+\tag{C-2}
+\]
+
+Sample weights sum to \(\frac{1}{K}\) for each heat, giving heats of different record lengths equal training weights. The regularization term constrains coefficients of correlated features, with \(\alpha \in \{ 0.001,0.1,10\}\). Standardized variables are centered using training-heat weights, so the intercept is zero, and parameters are obtained from \((X^{\mathsf T}WX+\alpha I)\widehat\beta=X^{\mathsf T}W\widetilde C\). Feature and target means, variances, and PCA/PLS projections must be re-estimated within each training fold.
+
+Boosted trees are further used to learn nonlinear interactions between spectral and process variables. The prediction mapping is
+
+\hypertarget{eq-C-3}{}
+\[
+F_{g,\tau_p}(\widetilde{\mathbf x})=F_{0,g,\tau_p}+\nu\sum_{r=1}^M T_{r,g,\tau_p}(\widetilde{\mathbf x})
+\tag{C-3}
+\]
+
+where \(T_{r}\) is regression tree \(r\) and \(\nu\) is the learning rate. Each boosting round optimizes squared loss relative to the current model, progressively correcting prediction errors. The XGBoost fusion predictor uses 140 trees, tree depth 3, learning rate 0.05, and L2 regularization parameter 10.
+
+ExtraTrees receives 271-dimensional historical fusion inputs and averages the outputs of 120 randomized regression trees. Tree depth is 12, with a minimum of 20 samples per leaf. LightGBM uses process-only or current fusion inputs, with 160 trees, 15 leaves, a learning rate of 0.04, a minimum of 80 samples per leaf, and L2 regularization parameter 10.
+
+The process MLP and FFT-MLP both have hidden layers of widths 64, 32, and 32 with GELU activation. They receive seven-dimensional process vectors and 33-dimensional frequency-domain vectors, respectively, to compare the nonlinear predictive value of oxygen supply state and spectral shape.
+
+Neural networks are trained by mean squared error over six standardized targets, using the same equal heat-weighting principle. AdamW is used with a learning rate of 0.001, weight decay of 0.0001, and batch size of 512. Training is limited to 80 epochs, with early stopping based on inner held-out heat errors. Candidate comparison, epoch selection, and cross-heat combination are addressed jointly in the next section.
+
+\clearpage
 \hypertarget{app-D}{}
 \section*{Appendix D. Supporting Materials File List}\label{ux9644ux5f55d-ux652fux6491ux6750ux6599ux6587ux4ef6ux6e05ux5355}
 \addcontentsline{toc}{section}{Appendix D. Supporting Materials File List}
 
-The principal files in the supporting materials archive \nolinkurl{supporting_materials.zip} and their purposes are listed in Table D-1.
+The principal files in the supporting materials archive \nolinkurl{supporting_materials.zip} and their purposes are listed in \hyperlink{tab-D-1}{Table~D-1}.
 
 {\def\LTcaptype{table} % do not increment counter
+\hypertarget{tab-D-1}{}
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption*{\hypertarget{tab-D-1}{}\textbf{Table D-1 Supporting files and contents}}\\
+\caption*{\textbf{Table D-1 Supporting files and contents}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Path
