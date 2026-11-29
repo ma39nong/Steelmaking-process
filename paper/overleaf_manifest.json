@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "fff702ca6cbd0feb3435536138bca9d41edd3c1aa93b6d9b2c0d1b89d42be92f",
+  "sha256": "701420b225fb8d195a958b9c375829c57061e13d06988f01e217c842ab48eb89",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,8 +13,17 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 57,
-  "pdf_sha256": "c85d902599fa7b377c09dc8af8f4e18a3096da2538f5f3c0f3a552953aebc034",
-  "source_sha256": "22c5874d51530b55bf1ecf3c9711f3ec120dcfb0dedb2aafb4ce0dbaec044350",
+  "pdf_sha256": "2054f50e31b5343c2fce7ee34a4d58dc628b91b122af5ee6f749c1799410ab5e",
+  "source_sha256": "05e9114635e9846862f0262710ac18d4fb8f7bfeb2810d4d83a5401c70d6dc2c",
+  "hidden_link_borders": true,
+  "bold_figure_captions": 24,
+  "caption_number_separator": "space, no period",
+  "ai_tool_citation": {
+    "number": 2,
+    "prose_occurrences": 3,
+    "model_identifier_source": "User-provided GPT6.2-sol",
+    "role": "Writing organization and wording only"
+  },
   "source_verified_exact": true,
   "main_page_budget": {
     "from": "Introduction",
@@ -35,14 +44,5 @@
     "all_15_references_linked": true,
     "compiled_superscript_checked": true,
     "bibliography_numbering": "normal baseline [1]-[15]"
-  },
-  "hidden_link_borders": true,
-  "bold_figure_captions": 24,
-  "caption_number_separator": "space, no period",
-  "ai_tool_citation": {
-    "number": 2,
-    "prose_occurrences": 3,
-    "model_identifier_source": "User-provided GPT6.2-sol",
-    "role": "Writing organization and wording only"
   }
 }
