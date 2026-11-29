@@ -59,7 +59,7 @@ def main():
         bibliography_item=re.match(r'^\[(\d+)\] ',line)
         if bibliography_item:
             line=r'\hypertarget{ref-'+bibliography_item[1]+'}{}'+line
-        elif not in_code and not in_display and not line.startswith(('#','|','![','*Figure','**Table')):
+        elif not in_code and not in_display and not line.startswith(('#','|','![','**Figure','**Table')):
             parts=re.split(r'(\$[^$]*\$)',line)
             line=''.join(part if i%2 else link_prose(part) for i,part in enumerate(parts))
         lines.append(line)
@@ -68,7 +68,7 @@ def main():
     latex=latex.replace(r'\def\LTcaptype{none}',r'\def\LTcaptype{table}')
     latex=latex.replace(r'\begin{longtable}',r'\small\setlength{\tabcolsep}{3pt}\begin{longtable}')
     latex=re.sub(r'\\passthrough\{\\lstinline!(.*?)!\}',lambda m:(r'\texttt{'+m[1].replace('/', r'/\allowbreak ').replace(r'\_',r'\_\allowbreak ')+'}') if any(ord(c)>127 for c in m[1]) else r'\nolinkurl{'+m[1].replace(r'\_', '_')+'}',latex)
-    latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\emph\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[!htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small '+m[2]+'\n'+r'\end{figure}',latex)
+    latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\textbf\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[!htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small \textbf{'+m[2]+'}'+'\n'+r'\end{figure}',latex)
     latex=latex.replace(r'supplement\_v1/results/svd\_conventions.csv',r'\nolinkurl{supplement_v1/results/svd_conventions.csv}')
     latex=latex.replace(r'\section*{参考文献}',r'\clearpage\section*{参考文献}').replace(r'\section*{附录A ',r'\clearpage\section*{附录A ')
     # Put the editable title inside longtable's header so it cannot be orphaned.

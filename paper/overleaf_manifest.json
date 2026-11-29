@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "35045af5e2203a3dcc47fae7b7d726e4c3db46f2b5f679677c927c7f22476c29",
+  "sha256": "2c2a5dcba1743c34e18c7496e5d624a0030821379ae43c9676e1990e220ac38d",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -13,8 +13,8 @@
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
   "pdf_pages": 57,
-  "pdf_sha256": "0255f07ded84803535066af3146029cfce4681af8df0bccae96213bef0a04eee",
-  "source_sha256": "63ba94364f8795616754a296002b702092dd0b1075b3f7e3e50be7c00ef7ba9a",
+  "pdf_sha256": "078298427d5cdb65cea00e129fbd27e1054e4d8d47c5dfb210ba0fb79644fd8e",
+  "source_sha256": "d73408a61a3c2f57eb2f3429b07cbdea409d5269ce1168322d6b0571a850574a",
   "source_verified_exact": true,
   "main_page_budget": {
     "from": "Introduction",
@@ -36,5 +36,6 @@
     "compiled_superscript_checked": true,
     "bibliography_numbering": "normal baseline [1]-[14]"
   },
-  "hidden_link_borders": true
+  "hidden_link_borders": true,
+  "bold_figure_captions": 24
 }
