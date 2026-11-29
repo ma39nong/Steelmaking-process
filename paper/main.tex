@@ -710,9 +710,7 @@ Oxygen vs CO2 emission & 0.992--0.999 & 1.000--1.000 & 0.997--1.000 \\
 
 CO瞬时流量与累计氧耗的Pearson系数为0.537---0.930，CO\textsubscript{2}为−0.199---0.249。五个等耗氧区间中，CO平均流量在第三区间升至高位，CO\textsubscript{2}在第二区间达到峰值后回落，与\hyperlink{fig-B-3}{图B-3}的趋势一致。
 
-五个阶段的统计量及不确定性如下。
-
-逐项结果列于\hyperlink{app-B}{附录B}的\hyperlink{tab-B-7}{表B-7}。
+五个等耗氧阶段的统计量及不确定性见\hyperlink{app-B}{附录B}的\hyperlink{tab-B-7}{表B-7}。
 
 2000次整炉Bootstrap得到五个区间平均流量的炉间中位数及95\%区间。按第一至第五区间排列，CO为2.11（1.52---2.93）、21.70（16.73---27.04）、42.61（40.89---47.04）、43.33（39.72---45.52）、42.86（37.97---44.98）m\textsuperscript{3}/s。
 
@@ -1060,15 +1058,11 @@ Final training-selected policy & 6.5995 & 2.3240 \\
 
 为检验历史信息的作用，在固定模型下比较单帧输入与历史输入。加入光谱历史后，CO的RMSE由12.9164降至11.0436 m\textsuperscript{3}/s，CO\textsubscript{2}由4.3350降至4.0089 m\textsuperscript{3}/s，降幅分别为14.5\%、7.5\%。历史信息能够补充光谱的变化趋势，提高预测精度。
 
-固定家族的输入消融结果如下。
-
-逐项结果列于\hyperlink{app-C}{附录C}的\hyperlink{tab-C-4}{表C-4}。
+为区分输入特征与模型选择的影响，各组对照保持模型类型不变，仅改变输入特征；完整结果见\hyperlink{app-C}{附录C}的\hyperlink{tab-C-4}{表C-4}。
 
 工艺特征消融采用固定LightGBM。删除氧耗差分后，CO、CO\textsubscript{2}的RMSE分别由6.2150、2.1097降至5.7717、1.9575 m\textsuperscript{3}/s。该组试验中，保留时间与累计耗氧的五维工艺特征取得了更低误差。该固定LightGBM对照与\hyperlink{tab-5-7}{表5-7}的纯工艺内选策略采用不同选择规则，不能互相替代。固定hist5-Ridge时，添加工艺可使CO\textsubscript{2}逐炉配对改善26.84\%，而以工艺Ridge为基线再加入光谱，CO\textsubscript{2}仅改善4.12\%，区间跨零。光谱贡献因基线强度而变化，详细域条件和历史控制见\hyperlink{app-C}{附录C}。
 
-进一步检验模型组合的效果。以各输入条件下的兼容全局模型为基准，计算逐炉误差改善率，并采用2000次整炉配对Bootstrap计算区间，结果见\hyperlink{tab-C-5}{表C-5}。
-
-逐项结果列于\hyperlink{app-C}{附录C}的\hyperlink{tab-C-5}{表C-5}。
+进一步检验模型组合的效果。以各输入条件下的兼容全局模型为基准，计算逐炉误差改善率，并采用2000次整炉配对Bootstrap计算区间，完整结果见\hyperlink{app-C}{附录C}的\hyperlink{tab-C-5}{表C-5}。
 
 纯光谱CO的组合效果最为明确。十炉中有7炉误差下降，平均改善4.32\%，区间为{[}0.69\%，8.74\%{]}。融合条件下，CO、CO\textsubscript{2}的平均改善率分别为3.24\%、0.89\%，区间均跨零。由此可见，组合效果随气体和输入条件而变化，不能由一种组合方式统一描述。
 
