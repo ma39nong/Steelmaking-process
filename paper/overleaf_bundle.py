@@ -12,8 +12,8 @@ def main():
     md=(P/'论文正文.md').read_text();files={}
     def picture(match):
         alt,source=match.groups();path=(P/source).resolve()
-        name='figures/'+path.parent.parent.name+'_'+path.stem+'.pdf'
-        if name in files and files[name]!=path.read_bytes():raise ValueError('Asset collision')
+        name='figures/'+('paper_' if path.parent==P/'figures' else path.parent.parent.name+'_')+path.stem+'.pdf'
+        if name in files:raise ValueError('Duplicate figure asset: '+name)
         image=Image.open(path).convert('RGB')
         stream=io.BytesIO();image.save(stream,format='PNG',optimize=True)
         document=fitz.open(stream=stream.getvalue(),filetype='png')
@@ -48,6 +48,16 @@ def main():
     latex=re.sub(r'(\\pandocbounded\{[^\n]+)\n\n\\emph\{(Figure [^\n]+)\}',lambda m:r'\begin{figure}[htbp]\centering'+'\n'+m[1]+'\n'+r'\par\small '+m[2]+'\n'+r'\end{figure}',latex)
     latex=latex.replace(r'supplement\_v1/results/svd\_conventions.csv',r'\nolinkurl{supplement_v1/results/svd_conventions.csv}')
     latex=latex.replace(r'\section*{参考文献}',r'\clearpage\section*{参考文献}').replace(r'\section*{附录A ',r'\clearpage\section*{附录A ')
+    latex=latex.replace(r'{\def\LTcaptype{table}',r'\FloatBarrier'+'\n'+r'{\def\LTcaptype{table}')
+    # Put the editable title inside longtable's header so it cannot be orphaned.
+    latex=re.sub(r'\\textbf\{(Table [^\n]*)\}\n\n(?:\\FloatBarrier\n)?(\{\\def\\LTcaptype\{table\}.*?\\begin\{longtable\}.*?)(\\toprule)',lambda m:r'\FloatBarrier'+'\n'+m[2]+r'\caption*{\textbf{'+m[1]+r'}}\\'+'\n'+m[3],latex,flags=re.S)
+    def notation_widths(match):
+        block=match[0]
+        if 'Symbol\n' in block and 'Definition\n' in block:
+            widths=iter(['0.18','0.64','0.18'])
+            block=re.sub(r'\\real\{[\d.]+\}',lambda m:r'\real{'+next(widths)+'}',block)
+        return block
+    latex=re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}',notation_widths,latex,flags=re.S)
     abstract=md.split('## 摘要',1)[1].split('**关键词：**',1)[0].strip()
     abstract=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris','-t','latex','--wrap=none'],input=abstract,text=True,check=True,capture_output=True).stdout
     title=md.splitlines()[0].removeprefix('# ')
@@ -56,13 +66,14 @@ def main():
 % Genuine template typesetting; no embedded preview PDF.
 \PassOptionsToPackage{no-math}{fontspec}
 \documentclass{apmcmthesis}
-\usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins}
+\usepackage{hyperref,xurl,bookmark,adjustbox,calc,etoolbox,placeins,caption}
 \newcommand{\passthrough}[1]{#1}
 \setmonofont{Times New Roman}
 \setsansfont{Times New Roman}
 \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
 \AtBeginEnvironment{longtable}{\small}
 \pretocmd{\section}{\FloatBarrier}{}{}
+\pretocmd{\subsection}{\FloatBarrier}{}{}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks
 \usepackage{mathspec}
@@ -85,7 +96,7 @@ def main():
 \newpage\tableofcontents\newpage
 \pagestyle{mainmatterstyle}\setcounter{page}{1}
 '''+latex+'\n\\end{document}\n').encode()
-    files['README.md']='# APMCM B 中文工作稿\n\n独立工程，与CCC无关。main.tex为真正可编辑的模板正文，使用XeLaTeX编译。\n正文从manuscript.md导出；apmcmthesis.cls和cfg逐字取自用户模板。\nfigures/包含18幅正文图。英文和数学拉丁字母、数字使用真实Times New Roman；\n特殊数学符号由TeX数学字体提供，中文使用Fandol。字体文件不随包分发。\nFramework与第四章Notation按用户要求暂留待定。\n'.encode()
+    files['README.md']='# APMCM B 中文工作稿\n\n独立工程，与CCC无关。main.tex为真正可编辑的模板正文，使用XeLaTeX编译。\n正文从manuscript.md导出；apmcmthesis.cls和cfg逐字取自用户模板。\nfigures/包含正文及按三问排列的精选附录图。英文和数学拉丁字母、数字使用真实Times New Roman；\n特殊数学符号由TeX数学字体提供，中文使用Fandol。字体文件不随包分发。\nFramework及共用Notation已随三问复审完成；正文按同事Word的5.1—5.3框架组织。\n'.encode()
     (P/'main.tex').write_bytes(files['main.tex'])
     out=P/'APMCM_B_Chinese.zip'
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:

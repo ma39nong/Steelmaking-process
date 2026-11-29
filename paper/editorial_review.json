@@ -1,71 +1,129 @@
 {
-  "conclusion": "采用前三章PDF的组织框架和同事稿的简洁表达，统一中文主稿仍以冻结公式、实验表和原始实现为依据，不整篇覆盖。",
-  "latex_status": {
-    "path": "problem2/final/reports/problem2_section.tex",
-    "kind": "English includable section; not a standalone paper",
-    "contains_complete_chapter_figures_tables": false
-  },
-  "overleaf_status": {
-    "project_name": "APMCM_B_Chinese",
-    "project_url": "https://www.overleaf.com/project/6b0c1f8f1f0f7cdcb5e56a8a",
-    "created_separately": true,
-    "ccc_modified": false,
-    "default_entry": "Audited PDF preview",
-    "editable_export": "Prepared but not yet compiled and visually verified"
-  },
-  "review": [
-    {
-      "item": "Word表5-3",
-      "decision": "保留其对比组织方式",
-      "finding": "已直接核对原始单元格，CO线性/二次MAE分别为8.923/6.204，数值正确。"
-    },
-    {
-      "item": "Word问题一压缩稿",
-      "decision": "采用简洁总述，保留现有完整模型与验证",
-      "finding": "压缩稿省略条件性截顶估计的完整模型及较多稳定性、端到端验证证据；不能据此删除冻结方法的必要定义。"
-    },
-    {
-      "item": "Word问题二图表",
-      "decision": "保留现有十炉六类连续工艺曲线",
-      "finding": "过程流程图与四类关系图不能替代直接回答题目要求的十炉六类曲线。"
-    },
-    {
-      "item": "Word式(5-57)",
-      "decision": "不直接复制，沿用已核验表达",
-      "finding": "外层按验证炉v求和，目标仍写为C_{g,h}^{obs}，与该式的预测列P_{vri}下标不一致；统一符号时应改为同一验证炉下标。"
-    },
-    {
-      "item": "Word GRU与Ridge说明",
-      "decision": "已核对，不能依据纯文本提取认定其错误",
-      "finding": "原始Word数学结构含目标标准化记号，GRU原实现联合六输出；简化文本提取会遗漏数学重音。"
-    },
-    {
-      "item": "PDF第2章单一静态模型判断",
-      "decision": "改为待比较的问题",
-      "finding": "不能在问题分析中预先断言共享模型不足或动态组合更优。现有外层结果中部分全局候选优于Final，须与正文结论一致。"
-    },
-    {
-      "item": "PDF时间轴和实时信息边界",
-      "decision": "补充限定",
-      "finding": "统一采样坐标不等于物理无迟延同步；离线双侧补全不得直接作为实时输入，软件处理时间不等于现场端到端延迟。"
-    },
-    {
-      "item": "模板示例内容",
-      "decision": "不采纳",
-      "finding": "仅参考章节与样式。111占位、排队论示例、示例图、示例结论和参考文献不并入本题。"
-    }
+  "basis": "Colleague DOCX is the primary Q1-Q3 editorial draft; PDF supplies Chapters 1-3; frozen code/results arbitrate scientific correctness.",
+  "base_docx_sha256": "6ad9f4b1081dabee237959d20719ae5635519a43d5f956b77679816684a36afb",
+  "outline": [
+    "### 5.1.1 光谱数据特征分析",
+    "### 5.1.2 基于自适应多证据的异常值处理",
+    "### 5.1.3 基于双线性插值的连续重构",
+    "### 5.1.4 重构结果与模型检验",
+    "### 5.2.1 工艺信号重构与连续工艺量计算",
+    "### 5.2.2 基于耗氧进度的多项式回归模型",
+    "### 5.2.3 基于局部互相关的候选时滞估计模型",
+    "### 5.2.4 计算结果与模型检验",
+    "### 5.3.1 光谱---烟气时序关联分析",
+    "### 5.3.2 光谱特征提取与烟气预测模型",
+    "### 5.3.3 基于工况加权的跨炉次模型组合",
+    "### 5.3.4 十炉次预测结果与模型检验"
   ],
-  "implemented": [
-    "中文第1章引言及Our Work草稿",
-    "中文第2章逐问分析",
-    "中文第3章七项假设与信息边界",
-    "第4章符号说明保留待填",
-    "三问正文顺延第5-7章，图表公式及引用同步",
-    "框架图位置保留，待正文和整体图统一",
-    "新Overleaf工程以原APMCM类和配置直接编译完整中文LaTeX，替换PDF套壳入口并通过字体、公式、图表与版式核验"
+  "formula_changes": {
+    "5-57": "Validation heat v is used in both observed target and OOF prediction; corrected Word target index h.",
+    "5-31,5-32": "Replaced malformed OMML-to-TeX expressions with explicit increment definitions.",
+    "5-47": "Defined first-frame and short-history denominators explicitly.",
+    "5-50": "Preserved standardized input AND standardized target, plus heat-equal weights."
+  },
+  "content_changes": [
+    "Separate common 300-step contamination comparison from released 600/1200-step confirmation.",
+    "Keep suspected clipping separate from ordinary repairs; full constrained model in Appendix A.",
+    "Keep full six process curves and explain offline smoothing vs causal inputs.",
+    "Retain weak-identifiability evidence and avoid fitting unsupported flow-delay laws.",
+    "Explain G, Global Fusion, E and Final, including worse outer-test means.",
+    "Distinguish macro error ratio and heat-paired mean gains.",
+    "Distinguish software replay latency from end-to-end measurement delay."
   ],
-  "pending": [
-    "完成三问正文最终编辑后统一Framework和Our Work",
-    "逐式核对后统一Notations"
-  ]
+  "original_table_ids_preserved": [
+    "5-1",
+    "5-2",
+    "5-3(a)",
+    "5-3(b)",
+    "5-4",
+    "5-5",
+    "6-1",
+    "6-2",
+    "6-3",
+    "6-4",
+    "6-5",
+    "6-6",
+    "7-1",
+    "7-2",
+    "7-3",
+    "7-4",
+    "A-1",
+    "A-2",
+    "A-3",
+    "A-4",
+    "A-5",
+    "A-6",
+    "A-7",
+    "B-1",
+    "B-2",
+    "B-3",
+    "B-4",
+    "B-5",
+    "C-1",
+    "C-2",
+    "C-3",
+    "D-1"
+  ],
+  "table_number_map": {
+    "5-1": "5-1",
+    "5-5": "5-2",
+    "5-3(a)": "5-3",
+    "5-3(b)": "5-4",
+    "5-4": "5-5",
+    "B-2": "5-6",
+    "6-1": "5-7",
+    "6-2": "5-8",
+    "6-3": "5-9",
+    "6-4": "5-10",
+    "6-5": "5-11",
+    "6-6": "5-12",
+    "7-1": "5-13",
+    "7-3": "5-14",
+    "7-2": "5-15",
+    "C-2": "5-16",
+    "A-1": "A-1",
+    "A-2": "A-2",
+    "A-3": "A-3",
+    "A-4": "A-4",
+    "A-5": "A-5",
+    "A-6": "A-6",
+    "A-7": "A-7",
+    "5-2": "A-8",
+    "B-1": "B-1",
+    "B-3": "B-2",
+    "B-4": "B-3",
+    "B-5": "B-4",
+    "C-1": "C-1",
+    "C-3": "C-2",
+    "7-4": "C-3",
+    "D-1": "D-1"
+  },
+  "figure_number_map": {
+    "1": "5-1",
+    "2": "5-2",
+    "3": "5-3",
+    "4": "5-4",
+    "17": "5-5",
+    "5": "5-6",
+    "6": "5-7",
+    "7": "5-8",
+    "8": "5-9",
+    "9": "5-10",
+    "10": "5-11",
+    "11": "5-12",
+    "12": "5-13",
+    "13": "5-14",
+    "14": "5-15",
+    "15": "5-16",
+    "16": "5-17",
+    "A1": "A-1",
+    "A2": "A-2",
+    "B1": "B-1",
+    "B2": "B-2",
+    "C1": "C-1",
+    "C2": "C-2"
+  },
+  "appendix_figures": 6,
+  "word_display_equations": 59,
+  "completed_framework_and_notation": true
 }

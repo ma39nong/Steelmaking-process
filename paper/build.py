@@ -38,6 +38,9 @@ def main():
                 command=['tectonic','-X','compile','main.tex','--keep-logs']
             else:parser.error('No TeX compiler. Compile main.tex with XeLaTeX in Overleaf and use --compiled-pdf <download>')
             subprocess.run(command,cwd=temp,check=True)
+            log=(Path(temp)/'main.log').read_text(errors='replace')
+            if r'Overfull \vbox' in log:raise ValueError('A TeX page is vertically overfull')
+            if 'Missing character:' in log:raise ValueError('TeX reported a missing glyph; inspect the compiler log')
             accept_pdf(Path(temp)/'main.pdf', 'Local XeLaTeX-compatible engine')
         return
     accept_pdf(output,compiler)

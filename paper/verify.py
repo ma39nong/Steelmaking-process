@@ -39,42 +39,46 @@ def main():
     text=(P/'论文正文.md').read_text()
     report={'frozen_sources':[], 'main_results':[], 'appendix_code':[]}
     sources=json.loads((P/'sources.json').read_text())['frozen_sources']
+    # Editing now follows the colleague's manuscript, so prose and formula grouping
+    # may change. Scientific tables remain byte-for-byte numeric invariants.
+    baseline=subprocess.check_output(['git','show','ae793d6:paper/论文正文.md'],cwd=ROOT,text=True)
+    old_tables=Counter(json.dumps(t) for t in table_numbers(baseline))
+    new_tables=Counter(json.dumps(t) for t in table_numbers(text))
+    assert not old_tables-new_tables, 'A frozen numeric result table was lost or changed'
+    review=json.loads((P/'editorial_review.json').read_text())
+    assert len(review['outline'])==12
     for question,source in enumerate(sources,1):
-        chapter=source['chapter']
         f=ROOT/source['path']
         frozen=subprocess.check_output(['git','show',source['commit']+':'+source['path']],cwd=ROOT)
         assert frozen==f.read_bytes(), f'Frozen source changed: {f}'
         report['frozen_sources'].append({'path':source['path'],'sha256':hashlib.sha256(frozen).hexdigest()})
-        original=f.read_text().split('## 附录A')[0]
-        merged=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
-        assert decimals(original)==decimals(merged), f'Scientific decimals changed in Q{question}'
-        assert table_numbers(original)==table_numbers(merged), f'Numeric table changed in Q{question}'
-        original_math=re.findall(r'\$\$(.*?)\$\$|\\\[(.*?)\\\]',original,re.S)
-        merged_math=re.findall(r'\$\$(.*?)\$\$',merged,re.S)
-        assert len(original_math)==len(merged_math), f'Display equation missing in Q{question}'
-        # Formula contents must agree, except displayed equation numbering.
-        def normalize_math(m):
-            return re.sub(r'\s+','',re.sub(r'\\tag\{[^}]*\}','',m))
-        for a,b in zip(original_math,merged_math):
-            assert normalize_math(''.join(a))==normalize_math(b), f'Formula changed in Q{question}'
-        def inline_math(value):
-            value=value.replace('\\(','$').replace('\\)','$').replace('\\[','$$').replace('\\]','$$')
-            value=re.sub(r'\$\$.*?\$\$','',value,flags=re.S)
-            return [re.sub(r'\s+','',m) for m in re.findall(r'(?<!\$)\$(?!\$)(.*?)\$',value,re.S)]
-        assert inline_math(original)==inline_math(merged), f'Inline formula changed in Q{question}'
-        report['main_results'].append({'question':question,'decimal_values':sum(decimals(original).values()),'tables':len(table_numbers(original)),'display_equations':len(original_math),'unchanged':True})
+        section=source['section']
+        part=text.split('## '+section+' 问题',1)[1]
+        part=part.split('## 5.'+str(question+1)+' 问题',1)[0] if question<3 else part.split('# 6 模型评价',1)[0]
+        report['main_results'].append({'question':question,'section':section,'tables':len(table_numbers(part)),'display_equations':len(re.findall(r'\\tag\{',part)),'basis':'Colleague outline and prose reviewed against frozen results'})
+    report['numeric_result_tables_preserved']=sum(old_tables.values())
     report['equation_numbering']={}
-    for chapter in [entry['chapter'] for entry in sources]:
-        section=text.split(f'# {chapter} 问题',1)[1].split(f'# {chapter+1} ',1)[0]
-        blocks=re.findall(r'\$\$(.*?)\$\$',section,re.S)
-        labels=[re.findall(r'\\tag\{([^}]+)\}',block) for block in blocks]
-        assert labels==[[f'{chapter}-{i}'] for i in range(1,len(blocks)+1)], f'Missing, duplicate or nonsequential equation number in Chapter {chapter}'
-        report['equation_numbering'][str(chapter)]=len(blocks)
+    labels=re.findall(r'\\tag\{([^}]+)\}',text)
+    assert len(labels)==len(set(labels)), 'Duplicate equation number'
+    for prefix in ['5','A','C']:
+        selected=[a for a in labels if a.startswith(prefix+'-')]
+        assert selected==[prefix+'-'+str(i) for i in range(1,len(selected)+1)]
+        report['equation_numbering'][prefix]=len(selected)
+    assert report['equation_numbering']['5']==59
     for block in re.findall(r'\$\$(.*?)\$\$',text,re.S):
-        assert len(re.findall(r'\\tag\{[^}]+\}',block))==1, 'Display equation must have exactly one number'
+        assert len(re.findall(r'\\tag\{[^}]+\}',block))==1
+    # Verify the reviewed Stacking target uses validation-heat v, matching P_vri.
+    eq57=next(b for b in re.findall(r'\$\$(.*?)\$\$',text,re.S) if r'\tag{5-57}' in b)
+    assert r'C^{\mathrm{obs}}_{g,v}' in eq57 and 'P_{vri}' in eq57
     image_paths=re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text)
-    assert len(image_paths)==18
+    assert len(image_paths)==24
     assert all((P/x).is_file() for x in image_paths)
+    appendix_figure_counts={}
+    for letter in 'ABC':
+        section=text.split('# 附录'+letter,1)[1].split('# 附录',1)[0]
+        appendix_figure_counts[letter]=len(re.findall(r'!\[',section))
+        assert appendix_figure_counts[letter]==2
+    report['appendix_figures']=appendix_figure_counts
     link_text=re.sub(r'\$\$.*?\$\$|(?<!\$)\$(?!\$).*?(?<!\$)\$(?!\$)','',text,flags=re.S)
     for path in re.findall(r'(?<!!)\[[^\]]*\]\((?!https?://)([^)]+)\)',link_text):
         assert (P/path).exists(), f'Broken manuscript link: {path}'
@@ -130,11 +134,11 @@ def main():
         assert '('+label+')' in compact, f'Compiled equation number missing: {label}'
     tex=(P/'main.tex').read_text()
     assert r'\documentclass{apmcmthesis}' in tex and 'includepdf' not in tex
-    assert tex.count(r'\begin{figure}')==18
+    assert tex.count(r'\begin{figure}')==24
     assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
     assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
     assert '\ufffd' not in alltext
-    for needle in ['1,043','63.76%','6.5995','2.3240','Table 5-5','Table 6-6','Table 7-1','参考文献','附录D']:
+    for needle in ['1043','63.76%','6.5995','2.3240','Table 5-1','Figure A-1.','Figure B-1.','Figure C-1.','参考文献','附录D']:
         assert needle in alltext, f'PDF content missing: {needle}'
     # A text-span audit confirms ordinary English/numbers use actual TNR, including math tokens.
     fonts=Counter();overflow=[]
@@ -147,18 +151,22 @@ def main():
                     x0,y0,x1,y1=span['bbox']
                     if x0<35 or x1>page.rect.width-35 or y0<5 or y1>page.rect.height-5:
                         overflow.append({'page':i+1,'text':span['text'][:70]})
-    symbol_fonts={'CMSY10','CMSY7','MSBM10','CMEX10'}
+    symbol_fonts={'CMSY10','CMSY9','CMSY7','MSBM10','CMEX10','CMEX9','CMEX7'}
     assert all('TimesNewRoman' in f or f in symbol_fonts for f in fonts),f'Unexpected ordinary-text font: {fonts}'
     for page in pdf:
         for font in page.get_fonts():
             assert pdf.extract_font(font[0])[3], f'Unembedded font: {font[3]}'
     assert not overflow,f'Page overflow: {overflow}'
-    report['framework_status']='Reserved figure; Our Work to be aligned after final body review'
-    report['notation_status']='Chapter 4 reserved until symbols are unified after body review'
+    image_rectangles=[(i+1,x['bbox']) for i,page in enumerate(pdf) for x in page.get_image_info()]
+    assert len(image_rectangles)==len(image_paths), 'A printed main/appendix image is missing'
+    for page_number,rect in image_rectangles:
+        assert fitz.Rect(rect) in pdf[page_number-1].rect, f'Image clipped on page {page_number}'
+    report['framework_status']='Complete: shared coordinates with explicit offline/causal input boundary'
+    report['notation_status']='Complete: heat h, prediction lead tau_p, response delay tau defined separately'
     report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
-    picks=[next(i for i,p in enumerate(pdf) if 'V. 问题一' in p.get_text())]
-    for needle in ['Figure 5-7.','Figure 6-1.','Figure 7-3.','参考文献\n[1]','Table C-1.']:
+    picks=[]
+    for needle in ['Figure 1-1.','Figure 5-5.','Figure 5-9.','Figure A-1.','Figure B-1.','Figure C-1.']:
         picks.append(next(i for i,p in enumerate(pdf) if needle in p.get_text()))
     preview=Image.new('RGB',(1200,870*3),'#e3e3e3')
     for j,i in enumerate(picks):

@@ -1,0 +1,89 @@
+{
+  "font_configuration": {
+    "fonts": [
+      {
+        "style": "normal",
+        "weight": "normal",
+        "family": "Times New Roman",
+        "file": "/home/user/.local/share/fonts/msttcore/Times.TTF",
+        "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86"
+      },
+      {
+        "style": "normal",
+        "weight": "bold",
+        "family": "Times New Roman",
+        "file": "/home/user/.local/share/fonts/msttcore/Timesbd.TTF",
+        "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff"
+      },
+      {
+        "style": "italic",
+        "weight": "normal",
+        "family": "Times New Roman",
+        "file": "/home/user/.local/share/fonts/msttcore/Timesi.TTF",
+        "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a"
+      },
+      {
+        "style": "italic",
+        "weight": "bold",
+        "family": "Times New Roman",
+        "file": "/home/user/.local/share/fonts/msttcore/Timesbi.TTF",
+        "sha256": "192e1b0d18e90334e999a99f8c32808d6a2e74b3698b8cd90c943c2249a46549"
+      }
+    ],
+    "special_math_fallback": "STIX explicitly configured; audit figures use plain Latin text and digits",
+    "intended_width_inches": 7.2,
+    "svg_text": "editable; requires installed Times New Roman"
+  },
+  "figures": [
+    {
+      "name": "framework",
+      "sources": [],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCBPUGD+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\nGPKAGE+TimesNewRomanPS-BoldMT        CID TrueType      Identity-H       yes yes yes     22  0\n"
+    },
+    {
+      "name": "q2_workflow",
+      "sources": [],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nEJMLIN+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+    },
+    {
+      "name": "q2_progress_fits",
+      "sources": [
+        {
+          "path": "problem2/final/relationships/pooled_trends.csv",
+          "sha256": "cff2cb78bb9bec779fe0fafd64cb807df2a5017064d3d20df1eb74941b1d3d9a"
+        }
+      ],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nYQNEPF+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+    },
+    {
+      "name": "q2_delay_strata",
+      "sources": [
+        {
+          "path": "problem2/final/delay_audit/accepted_windows.csv",
+          "sha256": "1c59f274631c2e24e6226edb96d2cfac3983bbe046e73b07fd7ad829f0544900"
+        }
+      ],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFBMLCZ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     17  0\n"
+    },
+    {
+      "name": "q3_band_association",
+      "sources": [
+        {
+          "path": "problem3/results/band_zero_lag_summary.csv",
+          "sha256": "d7d9a618beafe179d44aeac1e4f940a11399623c36195b2414a4fa8e46374c83"
+        }
+      ],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBKPDEL+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     19  0\n"
+    },
+    {
+      "name": "q3_history_features",
+      "sources": [],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nHCZBPD+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+    },
+    {
+      "name": "q3_fusion_features",
+      "sources": [],
+      "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nXSSKCE+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n"
+    }
+  ]
+}

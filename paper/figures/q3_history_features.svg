@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="155.772pt" viewBox="0 0 416.16 155.772" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T21:19:42.998608</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 155.772 
+L 416.16 155.772 
+L 416.16 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.84224 81.844416 
+L 134.15616 81.844416 
+Q 138.97728 81.844416 138.97728 80.147952 
+L 138.97728 45.935928 
+Q 138.97728 44.239464 134.15616 44.239464 
+L 16.84224 44.239464 
+Q 12.02112 44.239464 12.02112 45.935928 
+L 12.02112 80.147952 
+Q 12.02112 81.844416 16.84224 81.844416 
+z
+" clip-path="url(#pabfd1d40ba)" style="fill: #f6f8fa; stroke: #276386; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 169.51104 56.397456 
+L 395.30016 56.397456 
+Q 400.12128 56.397456 400.12128 54.700992 
+L 400.12128 24.730128 
+Q 400.12128 23.033664 395.30016 23.033664 
+L 169.51104 23.033664 
+Q 164.68992 23.033664 164.68992 24.730128 
+L 164.68992 54.700992 
+Q 164.68992 56.397456 169.51104 56.397456 
+z
+" clip-path="url(#pabfd1d40ba)" style="fill: #f6f8fa; stroke: #276386; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 169.51104 129.910896 
+L 395.30016 129.910896 
+Q 400.12128 129.910896 400.12128 128.214432 
+L 400.12128 95.416128 
+Q 400.12128 93.719664 395.30016 93.719664 
+L 169.51104 93.719664 
+Q 164.68992 93.719664 164.68992 95.416128 
+L 164.68992 128.214432 
+Q 164.68992 129.910896 169.51104 129.910896 
+z
+" clip-path="url(#pabfd1d40ba)" style="fill: #f6f8fa; stroke: #37795c; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(44.758575 55.658776)">64 relative bands</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(33.216778 65.199655)">+ mean / log brightness</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(37.145138 74.732096)">66 features per frame</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(229.299975 37.098617)">Current + mean + SD + slope</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(221.909428 46.639496)">264-dimensional history statistics</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(225.304116 109.198337)">20 ordered frames x 66 features</text>
+    <text style="font-size: 9px; font-family: 'Times New Roman'; fill: #20272c" transform="translate(217.543022 118.739216)">Unidirectional GRU, hidden size 32</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 137.53267 55.746234 
+Q 151.834111 48.19761 165.344549 41.066496 
+" style="fill: none; stroke: #5c6267; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 161.320602 41.155075 
+L 165.344549 41.066496 
+L 163.001044 44.338802 
+" style="fill: none; stroke: #5c6267; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 136.997121 72.391354 
+Q 151.832763 91.315272 166.11657 109.535286 
+" style="fill: none; stroke: #5c6267; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 165.31206 105.591587 
+L 166.11657 109.535286 
+L 162.478905 107.812674 
+" style="fill: none; stroke: #5c6267; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: middle" x="208.08" y="145.74456" transform="rotate(-0 208.08 145.74456)">Both encodings use current and past observations only.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pabfd1d40ba">
+   <rect x="7.2" y="7.2" width="401.76" height="141.372"/>
+  </clipPath>
+ </defs>
+</svg>

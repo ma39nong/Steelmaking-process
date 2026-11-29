@@ -45,6 +45,12 @@ def main():
         f = ROOT/s
         if f.is_file():
             paths.append(Path(s))
+    # Include every figure actually printed in the paper, including the six appendix figures.
+    for image in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',manuscript):
+        image_path=(P/image).resolve()
+        paths.append(image_path.relative_to(ROOT))
+    paths += [Path('paper/figures.py'),Path('paper/figure_manifest.json')]
+    paths += [f.relative_to(ROOT) for f in sorted((P/'figures').glob('*')) if f.suffix in ('.pdf','.svg')]
     files = {p.as_posix(): (ROOT/p).read_bytes() for p in sorted(set(paths))}
     files['README_SUPPORT.md'] = '''# Supporting materials for APMCM Problem B
 

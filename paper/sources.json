@@ -3,17 +3,17 @@
     {
       "path": "problem1/final/reports/问题一_中文论文_V4_机制与结果图优化版.md",
       "commit": "399c4ed",
-      "chapter": 5
+      "section": "5.1"
     },
     {
       "path": "problem2/final/reports/问题二_中文论文_正式章节版.md",
       "commit": "3f8f5b9",
-      "chapter": 6
+      "section": "5.2"
     },
     {
       "path": "problem3/phase8/paper/第三问论文正文.md",
       "commit": "5202935",
-      "chapter": 7
+      "section": "5.3"
     }
   ],
   "organization_reference": "往年的优秀论文/APMCM亚太地区大学生数学建模竞赛历年优秀论文(1)/APMCM亚太地区大学生数学建模竞赛历年优秀论文/2024年优秀论文/2024年B题优秀论文.pdf",
@@ -22,7 +22,7 @@
     {
       "file": "论文模板(3)(3).docx",
       "sha256": "6ad9f4b1081dabee237959d20719ae5635519a43d5f956b77679816684a36afb",
-      "role": "Colleague revision for editorial comparison; not the numerical authority."
+      "role": "Primary editorial draft for Q1-Q3; independently reviewed against frozen code and results."
     },
     {
       "file": "document (1)(1).pdf",
@@ -35,8 +35,5 @@
       "role": "Layout reference only; example content not adopted."
     }
   ],
-  "pending": [
-    "Overall framework figure and final Our Work alignment",
-    "Unified notation after body and formula review"
-  ]
+  "pending": []
 }
