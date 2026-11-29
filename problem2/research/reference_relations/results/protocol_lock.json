@@ -1,0 +1,42 @@
+{
+  "baseline_commit": "96aaec9",
+  "working_baseline": "80649ff",
+  "seed": 261129,
+  "increment_intervals_s": [
+    0.5,
+    5,
+    10,
+    15,
+    20
+  ],
+  "new_intervals_s": [
+    10,
+    20
+  ],
+  "bootstrap_replicates": 1000,
+  "bootstrap_block_seconds": [
+    30,
+    60,
+    120
+  ],
+  "primary_block_seconds": 60,
+  "minimum_record_blocks": 8,
+  "detrending": "separate least-squares linear time trends, fixed before evaluation",
+  "bootstrap": "paired circular blocks of bivariate linear-trend residuals; add fitted trends back at fixed original times; refit trends in each replicate",
+  "interval_interpretation": "95% percentile intervals conditional on fitted time trends and approximate stationary paired residuals; block sensitivity diagnostic, not causal inference",
+  "alignment": "only algorithm-accepted V2 source centers; no interpolation of delays or expansion to adjacent samples",
+  "lag_sensitivity_offsets_s": [
+    -5,
+    -2.5,
+    0,
+    2.5,
+    5
+  ],
+  "model_candidates": {
+    "M0": "b",
+    "M1": "a*q+b",
+    "M2": "a/q+b"
+  },
+  "model_gate": "confirmed independent source-response identities required before any regression; zero means stop",
+  "automatic_model_replacement": false
+}

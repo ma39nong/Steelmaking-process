@@ -1,0 +1,1012 @@
+[
+  {
+    "heat_id": "6B03205",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1479,
+        "pearson_r": 0.6440828910934179,
+        "spearman_r": 0.5272045191632456,
+        "linear_r2": 0.41484277059925556,
+        "quadratic_r2": 0.8651686563567648
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1479,
+        "pearson_r": 0.11600890985512845,
+        "spearman_r": 0.0795642115652619,
+        "linear_r2": 0.013458067165775467,
+        "quadratic_r2": 0.0745909708990542
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1479,
+        "pearson_r": 0.9795142585462875,
+        "spearman_r": 0.9998666693239177,
+        "linear_r2": 0.9594481826954834,
+        "quadratic_r2": 0.9817270585755851
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1479,
+        "pearson_r": 0.9934228251147991,
+        "spearman_r": 0.9999990495243328,
+        "linear_r2": 0.9868889094590685,
+        "quadratic_r2": 0.9942914369935877
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 2.17,
+        "oxygen_max_m3": 526.2020000000001,
+        "n": 296,
+        "co_m3_s_median": 0.42,
+        "co2_m3_s_median": 5.425000000000001,
+        "co_m3_median": 7.484999999999999,
+        "co2_m3_median": 91.18875
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 526.2020000000001,
+        "oxygen_max_m3": 1221.84,
+        "n": 295,
+        "co_m3_s_median": 21.47,
+        "co2_m3_s_median": 20.89,
+        "co_m3_median": 929.4075,
+        "co2_m3_median": 2729.1424999999995
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1221.84,
+        "oxygen_max_m3": 1933.99,
+        "n": 295,
+        "co_m3_s_median": 58.1,
+        "co2_m3_s_median": 10.05,
+        "co_m3_median": 7683.202500000006,
+        "co2_m3_median": 4906.475000000003
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1933.99,
+        "oxygen_max_m3": 2650.11,
+        "n": 296,
+        "co_m3_s_median": 44.37,
+        "co2_m3_s_median": 13.01,
+        "co_m3_median": 16017.044999999987,
+        "co2_m3_median": 6383.379999999999
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2650.11,
+        "oxygen_max_m3": 3393.5,
+        "n": 297,
+        "co_m3_s_median": 42.3,
+        "co2_m3_s_median": 12.76,
+        "co_m3_median": 22329.482499999933,
+        "co2_m3_median": 8315.284999999994
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1405,
+        "pearson_r": 0.5593174681508358,
+        "spearman_r": 0.44754848317404633,
+        "linear_r2": 0.31283603017866135,
+        "quadratic_r2": 0.8407559865070031
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1405,
+        "pearson_r": -0.15005189312964695,
+        "spearman_r": -0.09777718507323936,
+        "linear_r2": 0.022515570631790882,
+        "quadratic_r2": 0.025912453627842336
+      }
+    }
+  },
+  {
+    "heat_id": "6B03206",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1311,
+        "pearson_r": 0.8819940266730311,
+        "spearman_r": 0.8324691017310577,
+        "linear_r2": 0.7779134630869073,
+        "quadratic_r2": 0.8690903034526096
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1311,
+        "pearson_r": 0.19719594956848474,
+        "spearman_r": 0.032256785227141864,
+        "linear_r2": 0.03888624252621642,
+        "quadratic_r2": 0.4455863956376551
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1311,
+        "pearson_r": 0.957512624957029,
+        "spearman_r": 0.9998262987960718,
+        "linear_r2": 0.9168304269521002,
+        "quadratic_r2": 0.9863088762969915
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1311,
+        "pearson_r": 0.9924522930187794,
+        "spearman_r": 0.9999989188904684,
+        "linear_r2": 0.9849615539182329,
+        "quadratic_r2": 0.9939852180276635
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 2.07,
+        "oxygen_max_m3": 453.24,
+        "n": 262,
+        "co_m3_s_median": 0.31,
+        "co2_m3_s_median": 4.805,
+        "co_m3_median": 3.559999999999999,
+        "co2_m3_median": 80.76125
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 453.24,
+        "oxygen_max_m3": 1063.95,
+        "n": 260,
+        "co_m3_s_median": 2.65,
+        "co2_m3_s_median": 23.04,
+        "co_m3_median": 241.53250000000017,
+        "co2_m3_median": 1921.1350000000007
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1063.95,
+        "oxygen_max_m3": 1788.89,
+        "n": 264,
+        "co_m3_s_median": 33.06,
+        "co2_m3_s_median": 18.725,
+        "co_m3_median": 2295.6062499999994,
+        "co2_m3_median": 4881.931249999994
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1788.89,
+        "oxygen_max_m3": 2559.24,
+        "n": 262,
+        "co_m3_s_median": 46.67,
+        "co2_m3_s_median": 14.42,
+        "co_m3_median": 8439.178529411765,
+        "co2_m3_median": 6850.199999999992
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2559.24,
+        "oxygen_max_m3": 3321.13,
+        "n": 263,
+        "co_m3_s_median": 42.41,
+        "co2_m3_s_median": 13.76,
+        "co_m3_median": 14199.314725063934,
+        "co2_m3_median": 8731.647499999981
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1245,
+        "pearson_r": 0.8114107692844407,
+        "spearman_r": 0.7983077729395823,
+        "linear_r2": 0.6583874365107685,
+        "quadratic_r2": 0.7706740032818622
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1245,
+        "pearson_r": -0.14458605438657085,
+        "spearman_r": -0.14057824634489477,
+        "linear_r2": 0.020905127123076572,
+        "quadratic_r2": 0.2221699243538411
+      }
+    }
+  },
+  {
+    "heat_id": "6B03270",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1413,
+        "pearson_r": 0.9296659346369032,
+        "spearman_r": 0.9173303276497815,
+        "linear_r2": 0.8642787500243067,
+        "quadratic_r2": 0.9226743828736731
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1413,
+        "pearson_r": -0.019609282745487046,
+        "spearman_r": -0.12134837901711804,
+        "linear_r2": 0.00038452396979260506,
+        "quadratic_r2": 0.5556409490253004
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1413,
+        "pearson_r": 0.9671471710921345,
+        "spearman_r": 0.9998472024910848,
+        "linear_r2": 0.9353736505515187,
+        "quadratic_r2": 0.9903852260054026
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1413,
+        "pearson_r": 0.9930726020142728,
+        "spearman_r": 0.9999182202867833,
+        "linear_r2": 0.9861931928713987,
+        "quadratic_r2": 0.9948858460027983
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 2.23,
+        "oxygen_max_m3": 495.5,
+        "n": 282,
+        "co_m3_s_median": 0.75,
+        "co2_m3_s_median": 6.4,
+        "co_m3_median": 10.689999999999998,
+        "co2_m3_median": 97.27499999999998
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 495.5,
+        "oxygen_max_m3": 1160.81,
+        "n": 282,
+        "co_m3_s_median": 12.69,
+        "co2_m3_s_median": 22.69,
+        "co_m3_median": 676.0950000000003,
+        "co2_m3_median": 2494.3650000000016
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1160.81,
+        "oxygen_max_m3": 1840.9860000000008,
+        "n": 284,
+        "co_m3_s_median": 47.394999999999996,
+        "co2_m3_s_median": 16.810000000000002,
+        "co_m3_median": 4712.296249999999,
+        "co2_m3_median": 5371.639999999994
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1840.9860000000008,
+        "oxygen_max_m3": 2515.06,
+        "n": 280,
+        "co_m3_s_median": 48.235,
+        "co2_m3_s_median": 15.64,
+        "co_m3_median": 12075.113749999999,
+        "co2_m3_median": 7499.922499999995
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2515.06,
+        "oxygen_max_m3": 3331.19,
+        "n": 285,
+        "co_m3_s_median": 57.1,
+        "co2_m3_s_median": 9.28,
+        "co_m3_median": 19121.822499999987,
+        "co2_m3_median": 9462.685000000001
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1342,
+        "pearson_r": 0.843404107756947,
+        "spearman_r": 0.7837312101744023,
+        "linear_r2": 0.7113304889812921,
+        "quadratic_r2": 0.8738569869309153
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1342,
+        "pearson_r": -0.3285054949264661,
+        "spearman_r": -0.37109992985128887,
+        "linear_r2": 0.10791586019688237,
+        "quadratic_r2": 0.5091827357932102
+      }
+    }
+  },
+  {
+    "heat_id": "6B03271",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1420,
+        "pearson_r": 0.8713992848299458,
+        "spearman_r": 0.8017001834376395,
+        "linear_r2": 0.7593367136021404,
+        "quadratic_r2": 0.8689522539312123
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1420,
+        "pearson_r": 0.08249128687454596,
+        "spearman_r": -0.0567989692720872,
+        "linear_r2": 0.006804812410218686,
+        "quadratic_r2": 0.33393302601482433
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1420,
+        "pearson_r": 0.9579637056297716,
+        "spearman_r": 0.9998192574308971,
+        "linear_r2": 0.9176944613039238,
+        "quadratic_r2": 0.9857438993331384
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1420,
+        "pearson_r": 0.9916765279280767,
+        "spearman_r": 0.9999852098665604,
+        "linear_r2": 0.9834223360434858,
+        "quadratic_r2": 0.9954250065904131
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 2.28,
+        "oxygen_max_m3": 502.91400000000004,
+        "n": 284,
+        "co_m3_s_median": 0.46,
+        "co2_m3_s_median": 8.5,
+        "co_m3_median": 8.968749999999998,
+        "co2_m3_median": 134.61999999999998
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 502.91400000000004,
+        "oxygen_max_m3": 1175.2920000000001,
+        "n": 284,
+        "co_m3_s_median": 2.87,
+        "co2_m3_s_median": 23.15,
+        "co_m3_median": 245.02500000000012,
+        "co2_m3_median": 2564.909999999999
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1175.2920000000001,
+        "oxygen_max_m3": 1866.36,
+        "n": 283,
+        "co_m3_s_median": 40.97,
+        "co2_m3_s_median": 17.27,
+        "co_m3_median": 2985.587500000003,
+        "co2_m3_median": 5601.48
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1866.36,
+        "oxygen_max_m3": 2614.06,
+        "n": 285,
+        "co_m3_s_median": 45.2,
+        "co2_m3_s_median": 13.52,
+        "co_m3_median": 9462.090000000017,
+        "co2_m3_median": 7663.742500000005
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2614.06,
+        "oxygen_max_m3": 3427.18,
+        "n": 284,
+        "co_m3_s_median": 43.08,
+        "co2_m3_s_median": 13.41,
+        "co_m3_median": 15687.901250000039,
+        "co2_m3_median": 9563.384945652186
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1349,
+        "pearson_r": 0.788904392049591,
+        "spearman_r": 0.7332200800472014,
+        "linear_r2": 0.6223701397951344,
+        "quadratic_r2": 0.804212910776207
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1349,
+        "pearson_r": -0.2879677238673707,
+        "spearman_r": -0.32789427649064656,
+        "linear_r2": 0.08292540998935427,
+        "quadratic_r2": 0.2495355392719848
+      }
+    }
+  },
+  {
+    "heat_id": "6C02057",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 775,
+        "pearson_r": 0.6354664409457393,
+        "spearman_r": 0.47431030648912864,
+        "linear_r2": 0.4038175975682454,
+        "quadratic_r2": 0.8338805440377105
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 775,
+        "pearson_r": -0.13017597389151037,
+        "spearman_r": -0.1740790799178627,
+        "linear_r2": 0.016945784178603263,
+        "quadratic_r2": 0.2535090588744656
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 775,
+        "pearson_r": 0.9845704575080392,
+        "spearman_r": 0.9999629280506919,
+        "linear_r2": 0.9693789857975897,
+        "quadratic_r2": 0.9952361148740551
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 775,
+        "pearson_r": 0.9950334863317415,
+        "spearman_r": 0.9999980278555349,
+        "linear_r2": 0.9900916389214999,
+        "quadratic_r2": 0.9916691873280467
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 3.03,
+        "oxygen_max_m3": 631.63,
+        "n": 154,
+        "co_m3_s_median": 1.585,
+        "co2_m3_s_median": 12.33,
+        "co_m3_median": 20.768749999999997,
+        "co2_m3_median": 178.72250000000003
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 631.63,
+        "oxygen_max_m3": 1382.8980000000001,
+        "n": 156,
+        "co_m3_s_median": 21.33,
+        "co2_m3_s_median": 17.84,
+        "co_m3_median": 862.7749999999997,
+        "co2_m3_median": 1566.3674999999994
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1382.8980000000001,
+        "oxygen_max_m3": 2211.958000000001,
+        "n": 155,
+        "co_m3_s_median": 41.83,
+        "co2_m3_s_median": 12.11,
+        "co_m3_median": 3917.9199999999996,
+        "co2_m3_median": 2569.337499999995
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 2211.958000000001,
+        "oxygen_max_m3": 2827.6020000000003,
+        "n": 155,
+        "co_m3_s_median": 37.21,
+        "co2_m3_s_median": 13.22,
+        "co_m3_median": 7021.009999999997,
+        "co2_m3_median": 3538.0574999999953
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2827.6020000000003,
+        "oxygen_max_m3": 3539.63,
+        "n": 155,
+        "co_m3_s_median": 39.99,
+        "co2_m3_s_median": 11.63,
+        "co_m3_median": 10037.12999999999,
+        "co2_m3_median": 4489.959999999996
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 736,
+        "pearson_r": 0.6126649926292955,
+        "spearman_r": 0.6175074540819048,
+        "linear_r2": 0.37535839319345465,
+        "quadratic_r2": 0.6287579433983386
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 736,
+        "pearson_r": -0.132381937344003,
+        "spearman_r": -0.015233164936219814,
+        "linear_r2": 0.017524977334951508,
+        "quadratic_r2": 0.05321800080841255
+      }
+    }
+  },
+  {
+    "heat_id": "6C02058",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1343,
+        "pearson_r": 0.8840579959977154,
+        "spearman_r": 0.863294044467645,
+        "linear_r2": 0.7815585402874967,
+        "quadratic_r2": 0.9419161440434949
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1343,
+        "pearson_r": 0.03227888855738045,
+        "spearman_r": -0.19799147611126164,
+        "linear_r2": 0.0010419266464998245,
+        "quadratic_r2": 0.31860813733945204
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1343,
+        "pearson_r": 0.9722577798256834,
+        "spearman_r": 0.9998220804926475,
+        "linear_r2": 0.9452851904315664,
+        "quadratic_r2": 0.9953046822508732
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1343,
+        "pearson_r": 0.9963071965413502,
+        "spearman_r": 0.9999988890714145,
+        "linear_r2": 0.9926280298800844,
+        "quadratic_r2": 0.9968630210117188
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 1.3,
+        "oxygen_max_m3": 567.0540000000002,
+        "n": 269,
+        "co_m3_s_median": 0.41,
+        "co2_m3_s_median": 5.73,
+        "co_m3_median": 3.795,
+        "co2_m3_median": 73.27499999999999
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 567.0540000000002,
+        "oxygen_max_m3": 1283.8600000000004,
+        "n": 268,
+        "co_m3_s_median": 18.36,
+        "co2_m3_s_median": 19.99,
+        "co_m3_median": 959.9575,
+        "co2_m3_median": 2383.1125000000006
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1283.8600000000004,
+        "oxygen_max_m3": 1990.21,
+        "n": 268,
+        "co_m3_s_median": 41.09,
+        "co2_m3_s_median": 13.485,
+        "co_m3_median": 5652.672500000004,
+        "co2_m3_median": 4430.557500000004
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1990.21,
+        "oxygen_max_m3": 2684.8960000000006,
+        "n": 269,
+        "co_m3_s_median": 44.18,
+        "co2_m3_s_median": 11.92,
+        "co_m3_median": 11393.317499999996,
+        "co2_m3_median": 6143.280000000004
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2684.8960000000006,
+        "oxygen_max_m3": 3340.44,
+        "n": 269,
+        "co_m3_s_median": 47.29,
+        "co2_m3_s_median": 10.24,
+        "co_m3_median": 17600.677499999998,
+        "co2_m3_median": 7622.797500000018
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1275,
+        "pearson_r": 0.8727115587322578,
+        "spearman_r": 0.8262341204357032,
+        "linear_r2": 0.7616254647448868,
+        "quadratic_r2": 0.88589836995183
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1275,
+        "pearson_r": -0.15355435235465037,
+        "spearman_r": -0.23929157072812493,
+        "linear_r2": 0.02357893912705622,
+        "quadratic_r2": 0.12427721349030119
+      }
+    }
+  },
+  {
+    "heat_id": "6C02059",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1555,
+        "pearson_r": 0.5371179594895781,
+        "spearman_r": 0.528419237240142,
+        "linear_r2": 0.288495702406248,
+        "quadratic_r2": 0.7354159317996714
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1555,
+        "pearson_r": -0.1994192819643429,
+        "spearman_r": -0.3251554228869442,
+        "linear_r2": 0.03976805001917405,
+        "quadratic_r2": 0.6119292095985075
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1555,
+        "pearson_r": 0.9740455668558831,
+        "spearman_r": 0.9998174399499403,
+        "linear_r2": 0.9487647663115985,
+        "quadratic_r2": 0.9898651167044793
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1555,
+        "pearson_r": 0.9963102708694813,
+        "spearman_r": 0.9999991821864589,
+        "linear_r2": 0.9926341558400189,
+        "quadratic_r2": 0.9964236261418742
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 0.0,
+        "oxygen_max_m3": 671.8040000000001,
+        "n": 311,
+        "co_m3_s_median": 0.29,
+        "co2_m3_s_median": 6.95,
+        "co_m3_median": 3.2125,
+        "co2_m3_median": 128.47750000000005
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 671.8040000000001,
+        "oxygen_max_m3": 1446.05,
+        "n": 310,
+        "co_m3_s_median": 18.97,
+        "co2_m3_s_median": 20.67,
+        "co_m3_median": 1027.6250000000007,
+        "co2_m3_median": 3028.384999999997
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1446.05,
+        "oxygen_max_m3": 2211.12,
+        "n": 311,
+        "co_m3_s_median": 40.32,
+        "co2_m3_s_median": 14.79,
+        "co_m3_median": 6749.527499999999,
+        "co2_m3_median": 5513.547499999997
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 2211.12,
+        "oxygen_max_m3": 2974.0580000000004,
+        "n": 312,
+        "co_m3_s_median": 39.05,
+        "co2_m3_s_median": 14.24,
+        "co_m3_median": 12808.676250000026,
+        "co2_m3_median": 7815.766249999987
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2974.0580000000004,
+        "oxygen_max_m3": 3601.3899999999994,
+        "n": 311,
+        "co_m3_s_median": 38.66,
+        "co2_m3_s_median": 10.22,
+        "co_m3_median": 19577.155000000028,
+        "co2_m3_median": 9626.2775
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1477,
+        "pearson_r": 0.5452059420589319,
+        "spearman_r": 0.5399860896126667,
+        "linear_r2": 0.29724951925636767,
+        "quadratic_r2": 0.6920446348475331
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1477,
+        "pearson_r": -0.28150981201943237,
+        "spearman_r": -0.3861415359791808,
+        "linear_r2": 0.07924777426321616,
+        "quadratic_r2": 0.5519258579614721
+      }
+    }
+  },
+  {
+    "heat_id": "6C02060",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1373,
+        "pearson_r": 0.8395787100806043,
+        "spearman_r": 0.725979000347814,
+        "linear_r2": 0.7048924104206112,
+        "quadratic_r2": 0.9316853946337552
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1373,
+        "pearson_r": 0.17331343572892008,
+        "spearman_r": -0.1579521664744894,
+        "linear_r2": 0.030037547004162612,
+        "quadratic_r2": 0.4098188044829536
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1373,
+        "pearson_r": 0.9776658141753721,
+        "spearman_r": 0.9998762578337355,
+        "linear_r2": 0.9558304442071929,
+        "quadratic_r2": 0.9928132451675925
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1373,
+        "pearson_r": 0.9986497167505045,
+        "spearman_r": 0.9999966734571674,
+        "linear_r2": 0.9973012567658626,
+        "quadratic_r2": 0.9979270301309172
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 0.0,
+        "oxygen_max_m3": 564.5360000000002,
+        "n": 275,
+        "co_m3_s_median": 0.72,
+        "co2_m3_s_median": 6.42,
+        "co_m3_median": 9.167499999999999,
+        "co2_m3_median": 69.32249999999998
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 564.5360000000002,
+        "oxygen_max_m3": 1283.0440000000003,
+        "n": 274,
+        "co_m3_s_median": 21.810000000000002,
+        "co2_m3_s_median": 19.560000000000002,
+        "co_m3_median": 1246.3400000000001,
+        "co2_m3_median": 2388.9725000000008
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1283.0440000000003,
+        "oxygen_max_m3": 1959.904000000001,
+        "n": 275,
+        "co_m3_s_median": 44.39,
+        "co2_m3_s_median": 14.24,
+        "co_m3_median": 6600.239999999999,
+        "co2_m3_median": 4487.800000000002
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 1959.904000000001,
+        "oxygen_max_m3": 2635.0480000000007,
+        "n": 274,
+        "co_m3_s_median": 42.78,
+        "co2_m3_s_median": 14.08,
+        "co_m3_median": 12598.709999999988,
+        "co2_m3_median": 6420.525000000009
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2635.0480000000007,
+        "oxygen_max_m3": 3306.63,
+        "n": 275,
+        "co_m3_s_median": 44.63,
+        "co2_m3_s_median": 11.79,
+        "co_m3_median": 18490.204999999994,
+        "co2_m3_median": 8222.21000000001
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1304,
+        "pearson_r": 0.8113798737631948,
+        "spearman_r": 0.7194822329262079,
+        "linear_r2": 0.6583372995479776,
+        "quadratic_r2": 0.8683287568569269
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1304,
+        "pearson_r": 0.024026094450025865,
+        "spearman_r": -0.14843296179925466,
+        "linear_r2": 0.0005772532145216225,
+        "quadratic_r2": 0.25098720759649606
+      }
+    }
+  },
+  {
+    "heat_id": "6C02107",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1459,
+        "pearson_r": 0.8964354124311109,
+        "spearman_r": 0.8629067470866042,
+        "linear_r2": 0.8035964486605361,
+        "quadratic_r2": 0.934487041964854
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1459,
+        "pearson_r": 0.24891147544184875,
+        "spearman_r": -0.15160314909905043,
+        "linear_r2": 0.06195692260663799,
+        "quadratic_r2": 0.5414974957769402
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1459,
+        "pearson_r": 0.9754671288638164,
+        "spearman_r": 0.9999947500283982,
+        "linear_r2": 0.9515361194938174,
+        "quadratic_r2": 0.996446612723519
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1459,
+        "pearson_r": 0.9984044652911975,
+        "spearman_r": 0.9999990495026992,
+        "linear_r2": 0.996811476313402,
+        "quadratic_r2": 0.9974178581491646
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 1.13,
+        "oxygen_max_m3": 585.4700000000001,
+        "n": 292,
+        "co_m3_s_median": 0.74,
+        "co2_m3_s_median": 8.21,
+        "co_m3_median": 17.785000000000004,
+        "co2_m3_median": 153.89749999999998
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 585.4700000000001,
+        "oxygen_max_m3": 1287.6460000000002,
+        "n": 292,
+        "co_m3_s_median": 19.76,
+        "co2_m3_s_median": 20.009999999999998,
+        "co_m3_median": 1346.6249999999993,
+        "co2_m3_median": 2667.8062500000005
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1287.6460000000002,
+        "oxygen_max_m3": 2001.988000000001,
+        "n": 291,
+        "co_m3_s_median": 40.32,
+        "co2_m3_s_median": 17.19,
+        "co_m3_median": 6025.615000000005,
+        "co2_m3_median": 5340.7350000000015
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 2001.988000000001,
+        "oxygen_max_m3": 2724.99,
+        "n": 290,
+        "co_m3_s_median": 40.67,
+        "co2_m3_s_median": 16.33,
+        "co_m3_median": 11632.264999999992,
+        "co2_m3_median": 7836.893124999995
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2724.99,
+        "oxygen_max_m3": 3406.13,
+        "n": 294,
+        "co_m3_s_median": 48.28,
+        "co2_m3_s_median": 13.48,
+        "co_m3_median": 18422.257499999985,
+        "co2_m3_median": 9916.657499999998
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1386,
+        "pearson_r": 0.8795423352270827,
+        "spearman_r": 0.8464981642410261,
+        "linear_r2": 0.7735947194567101,
+        "quadratic_r2": 0.87968943452268
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1386,
+        "pearson_r": 0.06319337894408504,
+        "spearman_r": -0.1728154820183458,
+        "linear_r2": 0.003993403142370622,
+        "quadratic_r2": 0.2900612822910199
+      }
+    }
+  },
+  {
+    "heat_id": "6C02108",
+    "relationships": {
+      "oxygen_vs_co_instantaneous": {
+        "n": 1461,
+        "pearson_r": 0.9056355271595505,
+        "spearman_r": 0.8723785630686728,
+        "linear_r2": 0.8201757080535566,
+        "quadratic_r2": 0.9079697141141352
+      },
+      "oxygen_vs_co2_instantaneous": {
+        "n": 1461,
+        "pearson_r": 0.186647807376609,
+        "spearman_r": -0.17747044965430697,
+        "linear_r2": 0.034837403998495775,
+        "quadratic_r2": 0.5586588247770123
+      },
+      "oxygen_vs_co_cumulative_emission": {
+        "n": 1461,
+        "pearson_r": 0.9657558344440328,
+        "spearman_r": 0.9998483275270812,
+        "linear_r2": 0.9326843317626897,
+        "quadratic_r2": 0.9954172174750917
+      },
+      "oxygen_vs_co2_cumulative_emission": {
+        "n": 1461,
+        "pearson_r": 0.997777401627228,
+        "spearman_r": 0.9999990957284647,
+        "linear_r2": 0.9955597431979825,
+        "quadratic_r2": 0.9956791548191137
+      }
+    },
+    "oxygen_stage_statistics": [
+      {
+        "stage": 1,
+        "oxygen_min_m3": 1.41,
+        "oxygen_max_m3": 654.2,
+        "n": 292,
+        "co_m3_s_median": 0.25,
+        "co2_m3_s_median": 6.65,
+        "co_m3_median": 3.1262500000000006,
+        "co2_m3_median": 118.03250000000003
+      },
+      {
+        "stage": 2,
+        "oxygen_min_m3": 654.2,
+        "oxygen_max_m3": 1396.64,
+        "n": 292,
+        "co_m3_s_median": 14.93,
+        "co2_m3_s_median": 19.59,
+        "co_m3_median": 987.5250000000001,
+        "co2_m3_median": 2571.4225000000015
+      },
+      {
+        "stage": 3,
+        "oxygen_min_m3": 1396.64,
+        "oxygen_max_m3": 2112.86,
+        "n": 292,
+        "co_m3_s_median": 37.57,
+        "co2_m3_s_median": 16.71,
+        "co_m3_median": 5034.199999999998,
+        "co2_m3_median": 5267.467500000003
+      },
+      {
+        "stage": 4,
+        "oxygen_min_m3": 2112.86,
+        "oxygen_max_m3": 2826.45,
+        "n": 292,
+        "co_m3_s_median": 34.51,
+        "co2_m3_s_median": 15.15,
+        "co_m3_median": 10502.044999999986,
+        "co2_m3_median": 7491.5375000000095
+      },
+      {
+        "stage": 5,
+        "oxygen_min_m3": 2826.45,
+        "oxygen_max_m3": 3489.32,
+        "n": 293,
+        "co_m3_s_median": 43.85,
+        "co2_m3_s_median": 12.26,
+        "co_m3_median": 16431.76499999999,
+        "co2_m3_median": 9405.205000000014
+      }
+    ],
+    "unit_oxygen_rate_diagnostics": {
+      "co_per_oxygen_m3_per_m3": {
+        "n": 1387,
+        "pearson_r": 0.8983102223921471,
+        "spearman_r": 0.8726295583211475,
+        "linear_r2": 0.8069612556542285,
+        "quadratic_r2": 0.8724975401211288
+      },
+      "co2_per_oxygen_m3_per_m3": {
+        "n": 1387,
+        "pearson_r": 0.12387213558333733,
+        "spearman_r": -0.12410159985120538,
+        "linear_r2": 0.015344305973976846,
+        "quadratic_r2": 0.4116685416020671
+      }
+    }
+  }
+]

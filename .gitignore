@@ -11,7 +11,18 @@ problem1/data/
 references/fulltext/
 
 problem1/results/validation/superseded_pilot/
-
 tmp/
-
 problem1/results/audit/*_process_audit.csv
+*.py[cod]
+problem2/final/data/*.npz
+problem2/final/results/*.png
+problem2/final/delay_audit/baseline/data/*.npz
+/Data/
+/problem1/
+/problem2/
+/references/
+/tmp/
+/往年的优秀论文/
+problem3/research/cache/
+/problem3/delivery/*.zip
+/problem3/delivery/*.zip.tmp

@@ -1,0 +1,113 @@
+{
+  "review_base_commit": "8c8cea5",
+  "editorial_base_commit": "94cb15f",
+  "final_manuscript_base_commit": "032c3e4",
+  "final_manuscript_sha256": "a7580842d96c8ad69b451e6bb51098b9336f037a065cc8d0f0bb9b14a1c32d62",
+  "main_sections": 4,
+  "main_tables": 6,
+  "supplement_tables": 6,
+  "embedded_core_figures": 6,
+  "table_checks": [
+    {
+      "item": "existing_models_and_main_tables",
+      "pass_check": true,
+      "evidence": "All six main tables and eight displayed model formulas match 94cb15f"
+    },
+    {
+      "item": "authorized_event_evidence_update",
+      "pass_check": true,
+      "evidence": "Only section 6.4 changed relative to 032c3e4; sections 6.1 through 6.3 and all supplement tables preserved"
+    },
+    {
+      "item": "main_table_1",
+      "pass_check": true,
+      "evidence": "10 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "main_table_3",
+      "pass_check": true,
+      "evidence": "4 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "main_table_4",
+      "pass_check": true,
+      "evidence": "10 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "main_table_5",
+      "pass_check": true,
+      "evidence": "8 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "main_table_6",
+      "pass_check": true,
+      "evidence": "6 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "supplement_table_S1",
+      "pass_check": true,
+      "evidence": "12 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "supplement_table_S2",
+      "pass_check": true,
+      "evidence": "8 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "supplement_table_S3",
+      "pass_check": true,
+      "evidence": "10 rows; every displayed cell matches pre-edit source"
+    },
+    {
+      "item": "main_table_2",
+      "pass_check": true,
+      "evidence": "Two metrics recomputed from separate explicitly defined controlled conditions"
+    },
+    {
+      "item": "measurement_chain_delay_recovery",
+      "pass_check": true,
+      "evidence": "1200 matched controlled conditions per entry; accepted and error <=1 s: direct flow 1199, cumulative reconstruction 3"
+    },
+    {
+      "item": "gas_specific_delay_interpretation",
+      "pass_check": true,
+      "evidence": "CO nonmonotone medians; CO2 increasing medians; high-flow CO2 has 5 windows in heat 6C02057, 3 at 36.5 s; checked against existing records"
+    },
+    {
+      "item": "event_level_identifiability",
+      "pass_check": true,
+      "evidence": "959 deduplicated sources, zero isolated candidates, 24 uncertain windows, four descending candidate pairs (3 adapter + 1 direct), zero confirmed pairs; synthetic injection distinguished from physical delay"
+    },
+    {
+      "item": "supplement_table_S4",
+      "pass_check": true,
+      "evidence": "Paired recovery counts, short CI coverage and real-data rejection checked against saved experiment outputs"
+    },
+    {
+      "item": "reference_relations_integration",
+      "pass_check": true,
+      "evidence": "Eight median correlations, 40 S5 rows, 40 S6 rows and 9/10 paired heat ordering independently verified; Bootstrap scope and LaTeX summary synchronized"
+    }
+  ],
+  "preserved_statistical_csvs": [
+    "problem2/final/relationships/pooled_trends.csv",
+    "problem2/final/relationships/interface_checks.csv",
+    "problem2/final/relationships/trend_loho.csv",
+    "problem2/final/relationships/flow_review.csv",
+    "problem2/final/relationships/paper_numeric_verification.csv",
+    "problem2/final/relationships/increment_correlations.csv",
+    "problem2/final/relationships/interface_field_comparison.csv",
+    "problem2/final/relationships/heat_summary.csv",
+    "problem2/final/relationships/trend_parameters.csv",
+    "problem2/final/relationships/q1_interface_identity.csv",
+    "problem2/final/relationships/level_correlations.csv",
+    "problem2/final/relationships/stage_statistics.csv",
+    "problem2/final/relationships/stage_aggregate.csv",
+    "problem2/final/relationships/figure_captions.csv",
+    "problem2/final/relationships/delay_flow_summary.csv"
+  ],
+  "protected_results_unchanged": true,
+  "scientific_status": "No validated physical flow-delay function",
+  "editorial_status": "frozen_after_final_event_review",
+  "note": "Old numeric verification remains valid for unchanged statistical CSVs. New controlled summaries independently checked; no new model selected."
+}

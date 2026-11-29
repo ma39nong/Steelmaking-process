@@ -1,0 +1,41 @@
+{
+  "comparison": "Two initial complete numeric runs had identical CSV hashes. A final complete run using LF CSV line endings matches the LF-normalized initial output. Numerical configuration unchanged.",
+  "comparisons": [
+    {
+      "file": "correlations.csv",
+      "initial_two_runs_sha256": "0a7ecd784a8f17dc2f233572b632878f7ba00c5045a6d99290eb1750dc4b2f09",
+      "final_LF_sha256": "12c20097fb65c1572540bf71a3d2b82852fcba7d9f6b3569572153e7528e806c",
+      "identical_after_line_ending_normalization": true
+    },
+    {
+      "file": "aligned_correlations.csv",
+      "initial_two_runs_sha256": "db4fd15d09eb778b194f737bf80520408d769d5983504ce97f52349db3f4ae8b",
+      "final_LF_sha256": "0c229d3fde6e85e77059e4abad64cfd004e3975d0888e107b1946ab8fac4467f",
+      "identical_after_line_ending_normalization": true
+    },
+    {
+      "file": "historical_increment_replay.csv",
+      "initial_two_runs_sha256": "9829c223d018fda203f57ab485bf575b75ae8ece74250733cfde5964b389d693",
+      "final_LF_sha256": "cc1ff95b12b1f74d5c5e910ebc54ef04db1b241be6f95bf8507ccc52899e13da",
+      "identical_after_line_ending_normalization": true
+    },
+    {
+      "file": "flow_support.csv",
+      "initial_two_runs_sha256": "cdfb292dfc4c6b96bf6726fa6b28156d70bb27c2fb9315025bf4d0b8a21660e1",
+      "final_LF_sha256": "8f28b27775f23668d48594bc05ee55a0dcd484a9e0c9d856df0f787d05882a9d",
+      "identical_after_line_ending_normalization": true
+    },
+    {
+      "file": "accepted_center_audit.csv",
+      "initial_two_runs_sha256": "839d63219deadab71fae47dc77b2c397dd06d4c099eb2ae7efd4b1acde7dcff8",
+      "final_LF_sha256": "0599a60244dfed2833082e477a2b738f49197f2b6bb45c297586ae9bcf49e09e",
+      "identical_after_line_ending_normalization": true
+    },
+    {
+      "file": "cross_heat_summary.csv",
+      "initial_two_runs_sha256": "7bcb1605fe48b108872f8275c6fbe7c5d3eefb14c4559a3869a661e840233d89",
+      "final_LF_sha256": "7697b908c774d9eed07aad99be912a5a1008c2a02bcca185fe0c292ef635dcc6",
+      "identical_after_line_ending_normalization": true
+    }
+  ]
+}

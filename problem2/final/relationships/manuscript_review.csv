@@ -1,0 +1,17 @@
+item,pass_check,evidence
+existing_models_and_main_tables,True,All six main tables and eight displayed model formulas match 94cb15f
+authorized_event_evidence_update,True,Only section 6.4 changed relative to 032c3e4; sections 6.1 through 6.3 and all supplement tables preserved
+main_table_1,True,10 rows; every displayed cell matches pre-edit source
+main_table_3,True,4 rows; every displayed cell matches pre-edit source
+main_table_4,True,10 rows; every displayed cell matches pre-edit source
+main_table_5,True,8 rows; every displayed cell matches pre-edit source
+main_table_6,True,6 rows; every displayed cell matches pre-edit source
+supplement_table_S1,True,12 rows; every displayed cell matches pre-edit source
+supplement_table_S2,True,8 rows; every displayed cell matches pre-edit source
+supplement_table_S3,True,10 rows; every displayed cell matches pre-edit source
+main_table_2,True,Two metrics recomputed from separate explicitly defined controlled conditions
+measurement_chain_delay_recovery,True,"1200 matched controlled conditions per entry; accepted and error <=1 s: direct flow 1199, cumulative reconstruction 3"
+gas_specific_delay_interpretation,True,"CO nonmonotone medians; CO2 increasing medians; high-flow CO2 has 5 windows in heat 6C02057, 3 at 36.5 s; checked against existing records"
+event_level_identifiability,True,"959 deduplicated sources, zero isolated candidates, 24 uncertain windows, four descending candidate pairs (3 adapter + 1 direct), zero confirmed pairs; synthetic injection distinguished from physical delay"
+supplement_table_S4,True,"Paired recovery counts, short CI coverage and real-data rejection checked against saved experiment outputs"
+reference_relations_integration,True,"Eight median correlations, 40 S5 rows, 40 S6 rows and 9/10 paired heat ordering independently verified; Bootstrap scope and LaTeX summary synchronized"
