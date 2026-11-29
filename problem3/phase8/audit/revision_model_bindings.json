@@ -29,8 +29,13 @@
     "q2_label_shift": false
   },
   "E_display_name": "Phase 4 Fusion-Context Selected Candidate",
-  "current_input_edges": [
-    "global prediction",
+  "main_solver_steps": [
+    "nine training heats",
+    "inner G/E comparison",
+    "locked branch and refit",
+    "unseen heat prediction"
+  ],
+  "candidate_routing_input_edges": [
     "expert predictions",
     "state distances"
   ],

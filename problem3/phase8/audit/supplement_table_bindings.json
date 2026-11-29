@@ -138,6 +138,47 @@
     "source": "final/tables/comparison_macro.csv; final/tables/paired_comparisons.csv"
   },
   {
+    "slot": "CONTEXT_TABLE",
+    "headers": [
+      "Policy",
+      "CO",
+      "CO₂"
+    ],
+    "rows": [
+      [
+        "G: global best",
+        "6.5005",
+        "2.3004"
+      ],
+      [
+        "Compatible global",
+        "6.4574",
+        "2.2950"
+      ],
+      [
+        "Grouped context",
+        "7.2045",
+        "2.3402"
+      ],
+      [
+        "Adaptive context",
+        "6.8253",
+        "2.4319"
+      ],
+      [
+        "E: context-selected",
+        "6.3478",
+        "2.2846"
+      ],
+      [
+        "Final rule",
+        "6.5995",
+        "2.3240"
+      ]
+    ],
+    "source": "final/tables/comparison_macro.csv"
+  },
+  {
     "slot": "HISTORY_TABLE",
     "headers": [
       "Gas",

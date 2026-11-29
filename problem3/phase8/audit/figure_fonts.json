@@ -34,47 +34,63 @@
     "intended_width_inches": 7.2,
     "svg_text": "editable; requires installed Times New Roman"
   },
+  "semantic_palette": {
+    "observed": "#222222",
+    "time": "#8A8A8A",
+    "process": "#D55E00",
+    "pure": "#0072B2",
+    "fusion": "#009E73",
+    "domain": "#7B61A8",
+    "final": "#222222",
+    "heat": "#686D73",
+    "grid": "#E3E3E3"
+  },
+  "input_role_colors": {
+    "P": "#D55E00",
+    "F": "#009E73",
+    "E": "#7B61A8"
+  },
   "new_figures": [
     {
       "name": "01_temporal_mapping",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDIXMXS+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCOFLTQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     16  0\nGBQHKN+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     23  0\n",
       "width_inches": 7.2,
-      "height_inches": 5.5,
+      "height_inches": 2.8,
       "dpi": 300
     },
     {
       "name": "02_combination_solver",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFLSRSM+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\nBMYWKI+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     22  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nTBEYKT+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\nFHRFLW+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     22  0\n",
       "width_inches": 7.2,
-      "height_inches": 7.4,
+      "height_inches": 4.3,
       "dpi": 300
     },
     {
       "name": "03_all_heat_co",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBVJMRM+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBOOISH+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
       "width_inches": 7.2,
-      "height_inches": 8.7,
+      "height_inches": 7.55,
       "dpi": 300
     },
     {
       "name": "04_all_heat_co2",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBVJMRM+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBOOISH+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
       "width_inches": 7.2,
-      "height_inches": 8.7,
+      "height_inches": 7.55,
       "dpi": 300
     },
     {
-      "name": "05_combination_comparison",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCGSKHH+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     27  0\n",
+      "name": "05_information_sources",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFRMSCQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     25  0\n",
       "width_inches": 7.2,
-      "height_inches": 3.6,
+      "height_inches": 2.95,
       "dpi": 300
     },
     {
       "name": "A1_spectral_structure",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nWGFXSG+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBOPDBC+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
       "width_inches": 7.2,
-      "height_inches": 5.35,
+      "height_inches": 3.35,
       "dpi": 300
     },
     {
@@ -86,30 +102,30 @@
     },
     {
       "name": "A3_domain_process_pairs",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFPFXYP+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     55  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDXFJNO+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     55  0\n",
       "width_inches": 7.2,
-      "height_inches": 6.15,
+      "height_inches": 5.25,
       "dpi": 300
     },
     {
       "name": "A4_representative_predictions",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nBOUNTP+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nDVETBN+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     15  0\n",
       "width_inches": 7.2,
-      "height_inches": 7.25,
+      "height_inches": 6.8,
       "dpi": 300
     },
     {
       "name": "A5_expert_combinations",
       "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nCIATGQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     43  0\n",
       "width_inches": 7.2,
-      "height_inches": 6.6,
+      "height_inches": 6.2,
       "dpi": 300
     },
     {
       "name": "A6_residual_diagnostics",
-      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nENSUWX+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     35  0\n",
+      "pdf_fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nFDSOYB+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes     35  0\n",
       "width_inches": 7.2,
-      "height_inches": 6.4,
+      "height_inches": 5.7,
       "dpi": 300
     }
   ]

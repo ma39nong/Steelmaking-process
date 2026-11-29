@@ -1,0 +1,21 @@
+heat,gas,tag,chosen,input_role,color
+6B03205,co,P,global:Process_MLP,process only,#D55E00
+6B03206,co,P,global:Process_MLP,process only,#D55E00
+6B03270,co,F,global:XGB_F,optical plus process,#009E73
+6B03271,co,F,global:ET_F,optical plus process,#009E73
+6C02057,co,E,ensemble:blend_0.25,global-local/algorithm expert strategy,#7B61A8
+6C02058,co,F,global:ET_F,optical plus process,#009E73
+6C02059,co,F,global:XGB_F,optical plus process,#009E73
+6C02060,co,P,global:Process_MLP,process only,#D55E00
+6C02107,co,P,global:Process_MLP,process only,#D55E00
+6C02108,co,F,global:XGB_F,optical plus process,#009E73
+6B03205,co2,P,global:L_P,process only,#D55E00
+6B03206,co2,F,global:XGB_F,optical plus process,#009E73
+6B03270,co2,F,global:XGB_F,optical plus process,#009E73
+6B03271,co2,F,global:XGB_F,optical plus process,#009E73
+6C02057,co2,E,ensemble:blend_0.25,global-local/algorithm expert strategy,#7B61A8
+6C02058,co2,F,global:XGB_F,optical plus process,#009E73
+6C02059,co2,F,global:XGB_F,optical plus process,#009E73
+6C02060,co2,P,global:Process_MLP,process only,#D55E00
+6C02107,co2,F,global:XGB_F,optical plus process,#009E73
+6C02108,co2,P,global:L_P,process only,#D55E00

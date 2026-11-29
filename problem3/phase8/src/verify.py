@@ -123,18 +123,20 @@ def run():
         anchors=np.array(context['anchors']);E=np.array(context['errors'])
         D=np.min(np.mean((state[:,None,None,:]-anchors[None,:,:,:])**2,axis=-1),axis=2)
         with np.load(BASE/f'phase4/results/{heat}_fusion_routing.npz') as saved:
-            check(np.allclose(D,saved['distance'],rtol=1e-6,atol=1e-6), 'diagram_distance_formula_matches_saved_routing')
+            check(np.allclose(D,saved['distance'],rtol=1e-6,atol=1e-6), 'candidate_distance_formula_matches_saved_routing')
             for temperature in [.3,1.,3.]:
                 w=softmax(-(D[:,:,None]+E[None,:,:])/temperature,axis=1)
                 delta=float(np.max(np.abs(w-saved['hybrid_'+str(temperature)])))
                 routing_errors.append(delta)
-                check(delta<1e-6, 'diagram_dynamic_weight_formula_matches_saved_routing')
+                check(delta<1e-6, 'candidate_dynamic_weight_formula_matches_saved_routing')
                 check((w>=0).all() and np.allclose(w.sum(1),1), 'expert_simplex_constraints')
     # Diagram wording and dependencies are reviewed alongside the actual source bindings.
     first=(P/'figures/01_temporal_mapping.svg').read_text()
     second=(P/'figures/02_combination_solver.svg').read_text()
-    check(all(v in first for v in ['Phase2_H60','29.5','hist5','hist20','Common support','Input cutoff']), 'temporal_figure_input_identities')
-    check(all(v in second for v in ['Phase 4 Fusion-Context Selected Candidate','State distances','Training reliability','Current weights','Expert predictions','Test evaluation only']), 'solver_figure_information_flow_labels')
+    check(all(v in first for v in ['Spectral history','Process state','Input cutoff','Gas-flow targets']), 'temporal_figure_input_identities')
+    check(not any(v in first for v in ['Phase2_H60','264-D','32 / 64 / 112']), 'temporal_figure_avoids_experiment_parameters')
+    check(all(v in second for v in ['Training heats','Inner LOHO','Lock the path','Predict the unseen heat','Test evaluation only']), 'solver_four_step_flow')
+    check(not any(v in second for v in ['State distances','Current weights','softmax','Expert predictions']), 'candidate_routing_not_the_Final_main_diagram')
     figures = pd.read_csv(P/'tables/figure_registry.csv')
     check(len(figures)==11 and figures.placement.eq('正文').sum()==5, 'figure_registry_roles')
     for row in figures.itertuples():
@@ -162,6 +164,41 @@ def run():
                 check(np.allclose(curve.process_fixed,z['process_lgbm_no_flow'][:,['co','co2'].index(gas)],atol=1e-10), 'fixed_baseline_curve_identity')
             full=pd.read_csv(LOCAL/f'{heat}_{gas}_full.csv')
             check(full.loc[~full.primary_support,'process_fixed'].isna().all(), 'fixed_baseline_support')
+    role_table=pd.read_csv(P/'tables/plot_final_input_roles.csv')
+    identities=pd.read_csv(P/'tables/review_final_strategy_identity.csv').query('horizon_s == 0')
+    raw_choices=pd.read_csv(BASE/'phase5/results/choices.csv').query('task == "final" and horizon_s == 0')
+    feature_configs={**json.loads((BASE/'phase2b/configs/candidates.json').read_text()),
+                     **json.loads((BASE/'phase3/configs/cpu_candidates.json').read_text()),
+                     **json.loads((BASE/'phase3/configs/neural_candidates.json').read_text())}
+    check(len(role_table)==20 and role_table.tag.value_counts().to_dict()=={'F':11,'P':7,'E':2}, 'all_twenty_curve_input_roles')
+    palette=json.loads((P/'audit/figure_fonts.json').read_text())['input_role_colors']
+    for row in role_table.itertuples():
+        original=raw_choices[(raw_choices.outer==row.heat)&(raw_choices.gas==row.gas)].iloc[0]
+        if original.uses_ensemble: expected_role='E'
+        else:
+            cfg=feature_configs[original.chosen.split(':',1)[1]]
+            if cfg['feature'] in ['time','oxygen','time_oxygen','process']:expected_role='P'
+            elif cfg['feature'] in ['fusion','fusion_hist'] or cfg.get('fusion'):expected_role='F'
+            else:raise AssertionError('Unrepresented optical-only Final input role')
+        check(row.tag==expected_role and row.chosen==original.chosen and row.color==palette[row.tag], 'curve_tag_from_original_Final_decision')
+        svg=(P/f'figures/0{3+["co","co2"].index(row.gas)}_all_heat_{row.gas}.svg').read_text()
+        check(f'{row.heat}  [{row.tag}]' in svg, 'curve_panel_identity_label')
+    overview=pd.read_csv(P/'tables/plot_information_sources.csv')
+    expected_keys={'time','pure','process','global_fusion','final'}
+    check(len(overview)==100 and set(overview.candidate)==expected_keys, 'five_information_source_policies_all_heats')
+    for row in overview.itertuples():
+        old=per_heat.query('outer == @row.heat and gas == @row.gas and candidate == @row.candidate and horizon_s == 0 and evaluation_label == "y"').iloc[0]
+        check(np.isclose(row.rmse,old.rmse,rtol=0,atol=1e-12), 'information_source_plot_retains_original_errors')
+    original_macro=pd.read_csv(BASE/'final/tables/comparison_macro.csv')
+    for (gas,key),rows in overview.groupby(['gas','candidate']):
+        value=original_macro.query('gas == @gas and candidate == @key and horizon_s == 0 and evaluation_label == "y"').macro_rmse.iloc[0]
+        check(np.isclose(rows.macro_rmse,value,rtol=0,atol=1e-12).all(), 'information_source_means_match_frozen_macro_table')
+    contexts=pd.read_csv(P/'tables/plot_context_comparison.csv')
+    check(len(contexts)==120 and contexts.groupby(['gas','candidate']).size().eq(10).all(), 'context_comparison_retained_in_appendix')
+    for row in contexts.itertuples():
+        old=per_heat.query('outer == @row.outer and gas == @row.gas and candidate == @row.candidate and horizon_s == 0 and evaluation_label == "y"').iloc[0]
+        check(np.isclose(row.rmse,old.rmse,rtol=0,atol=1e-12), 'appendix_context_errors_unchanged')
+    check(not (P/'figures/05_combination_comparison.png').exists() and not (P/'tables/plot_main_combinations.csv').exists(), 'superseded_main_comparison_removed')
     rapid=pd.read_csv(P/'tables/plot_rapid_intervals.csv')
     for row in rapid.itertuples():
         ref=per_heat.query('outer == @row.heat and gas == @row.gas and candidate == "final" and horizon_s == 0 and evaluation_label == "y"').iloc[0]

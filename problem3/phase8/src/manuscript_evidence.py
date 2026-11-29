@@ -53,6 +53,12 @@ def run():
             v=pairs.query('gas == @gas and horizon_s == @h and candidate == "final" and baseline == "time"').iloc[0]
             rows.append(['CO' if gas=='co' else 'CO₂',str(h),f'{q.loc["time","macro_rmse"]:.4f}',f'{q.loc["final","macro_rmse"]:.4f}',f'{v.mean_paired_gain_percent:.2f}'])
     slot('LEAD_TABLE',['Gas','Lead (s)','Time RMSE','Final RMSE','Paired gain (%)'],rows,'final/tables/comparison_macro.csv; final/tables/paired_comparisons.csv')
+    rows=[]
+    context_names=[('global_best','G: global best'),('fusion_global_compatible','Compatible global'),('fusion_group','Grouped context'),('fusion_adaptive','Adaptive context'),('fusion_ensemble_selected','E: context-selected'),('final','Final rule')]
+    for key,label in context_names:
+        q=macro.query('candidate == @key and horizon_s == 0 and evaluation_label == "y"').set_index('gas')
+        rows.append([label]+[f'{q.loc[gas,"macro_rmse"]:.4f}' for gas in ['co','co2']])
+    slot('CONTEXT_TABLE',['Policy','CO','CO₂'],rows,'final/tables/comparison_macro.csv')
     h=pd.read_csv(SUP/'tables/history_macro.csv');rows=[]
     for gas in ['co','co2']:
         for horizon in [0,15,30]:
@@ -73,7 +79,8 @@ def run():
                   H60_dimensions={str(k):int(v) for k,v in dims.history_feature_dim.value_counts().items()},H60_selections=counts,
                   source_start_index=59,source_end='N-121 inclusive',horizons_s=[0,15,30],q2_label_shift=False),
         E_display_name='Phase 4 Fusion-Context Selected Candidate',
-        current_input_edges=['global prediction','expert predictions','state distances'],
+        main_solver_steps=['nine training heats','inner G/E comparison','locked branch and refit','unseen heat prediction'],
+        candidate_routing_input_edges=['expert predictions','state distances'],
         dynamic_weight_edges=['state distances -> weights','training reliability -> weights','weights -> selected E','expert predictions -> selected E'],
         test_label_edges=['test evaluation only'],
         sources=[dict(path=str((BASE/r).relative_to(ROOT)),sha256=sha(BASE/r)) for r in refs]))
