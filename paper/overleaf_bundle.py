@@ -79,15 +79,15 @@ def main():
     # Pandoc otherwise derives different widths from colon markers alone.
     table_widths={'4-1': ['0.18', '0.64', '0.18'], 'A-9': ['0.1111', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481'], '5-3': ['0.2000', '0.2667', '0.2667', '0.2667'], 'B-5': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-6': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], '5-5': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-7': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-8': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-6': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-5': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'A-4': ['0.2000', '0.2667', '0.2667', '0.2667'], 'A-7': ['0.1304', '0.1739', '0.1739', '0.1739', '0.1739', '0.1739'], 'B-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-2': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], 'B-3': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-4': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'D-1': ['0.5000', '0.5000']}
     def align_table_widths(match):
-        block=match[0];caption=re.search(r'Table ([\w-]+)\.',block)
+        block=match[0];caption=re.search(r'Table ([\w-]+)\s',block)
         if caption and caption[1] in table_widths:
             widths=iter(table_widths[caption[1]])
             block=re.sub(r'\\real\{[\d.]+\}',lambda m:r'\real{'+next(widths)+'}',block)
         return block
     latex=re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}',align_table_widths,latex,flags=re.S)
     # Stable destinations do not depend on figure/table counters or page numbers.
-    latex=re.sub(r'(\\begin\{figure\}\[!htbp\]\\centering)(.*?)(\\end\{figure\})',lambda m:m[1]+'\n'+r'\hypertarget{fig-'+re.search(r'Figure ([1-7ABC]-\d+)\.',m[2])[1]+'}{}'+m[2]+m[3],latex,flags=re.S)
-    latex=re.sub(r'\\caption\*\{\\textbf\{Table ([1-7ABCD]-\d+)\.',lambda m:r'\caption*{\hypertarget{tab-'+m[1]+'}{}'+r'\textbf{Table '+m[1]+'.',latex)
+    latex=re.sub(r'(\\begin\{figure\}\[!htbp\]\\centering)(.*?)(\\end\{figure\})',lambda m:m[1]+'\n'+r'\hypertarget{fig-'+re.search(r'Figure ([1-7ABC]-\d+)\s',m[2])[1]+'}{}'+m[2]+m[3],latex,flags=re.S)
+    latex=re.sub(r'\\caption\*\{\\textbf\{Table ([1-7ABCD]-\d+) ',lambda m:r'\caption*{\hypertarget{tab-'+m[1]+'}{}'+r'\textbf{Table '+m[1]+' ',latex)
     def equation_target(m):
         tag=re.search(r'\\tag\{([^}]+)\}',m[1])
         return (r'\hypertarget{eq-'+tag[1]+'}{}'+'\n' if tag else '')+m[0]

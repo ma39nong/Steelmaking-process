@@ -184,7 +184,7 @@ def main():
     assert re.findall(r'\\tag\{([^}]+)\}',tex)==re.findall(r'\\tag\{([^}]+)\}',text)
     assert 'Team Number:' in pdf[0].get_text() and 'APMCM summary sheet' in pdf[0].get_text()
     assert '\ufffd' not in alltext
-    for needle in ['1043','63.76%','6.5995','2.3240','Table 5-1','Figure A-1.','Figure B-1.','Figure C-1.','参考文献','附录D']:
+    for needle in ['1043','63.76%','6.5995','2.3240','Table 5-1','Figure A-1 ','Figure B-1 ','Figure C-1 ','参考文献','附录D']:
         assert needle in alltext, f'PDF content missing: {needle}'
     # A text-span audit confirms ordinary English/numbers use actual TNR, including math tokens.
     fonts=Counter();overflow=[]
@@ -212,7 +212,7 @@ def main():
     report['pdf']={'pages':len(pdf),'figures':len(image_paths),'references':14,'ascii_span_fonts':dict(fonts),'special_math_fonts':sorted(symbol_fonts),'typesetting':'User-provided APMCM template / XeLaTeX','overflow':overflow}
     # One current preview: six selected full-width pages from the final PDF.
     picks=[]
-    for needle in ['Figure 1-1.','Figure 5-3.','Figure 5-6.','Figure A-1.','Figure B-1.','Figure C-1.']:
+    for needle in ['Figure 1-1 ','Figure 5-3 ','Figure 5-6 ','Figure A-1 ','Figure B-1 ','Figure C-1 ']:
         picks.append(next(i for i,p in enumerate(pdf) if needle in p.get_text()))
     preview=Image.new('RGB',(1200,870*3),'#e3e3e3')
     for j,i in enumerate(picks):
