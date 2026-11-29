@@ -38,13 +38,15 @@ for i,(title,c,ls) in enumerate(labels):
   if j<2:arrow(ax,(x+.152,y),(x+.152,y-.06))
 ax.text(.5,.04,'Offline analysis and causal prediction share coordinates.\nPredictors use only information available by t.',ha='center',fontsize=8.5)
 save(fig,'framework')
-fig,ax=canvas(3.5);box(ax,.18,.85,.64,.11,'Observed cumulative oxygen, CO and CO2 flow',orange)
-for x,l in [(.02,'Hampel: reject isolated outliers'),(.52,'PCHIP: preserve local shape')]:box(ax,x,.62,.46,.12,l,orange)
-arrow(ax,(.5,.85),(.25,.75));arrow(ax,(.5,.85),(.75,.75));arrow(ax,(.48,.68),(.52,.68))
-box(ax,.02,.38,.46,.13,'31-point SG derivative: oxygen flow',orange);box(ax,.52,.38,.46,.13,'Trapezoidal integral: gas emissions',orange)
-arrow(ax,(.75,.62),(.25,.51));arrow(ax,(.75,.62),(.75,.51))
-box(ax,.02,.12,.46,.15,'Oxygen-progress fits\nTrend controls and heat-wise validation',orange);box(ax,.52,.12,.46,.15,'Local cross-correlation\nCoverage, overlap and injection checks',orange)
-arrow(ax,(.25,.38),(.25,.27));arrow(ax,(.75,.38),(.75,.27));save(fig,'q2_workflow')
+# Figure 5-7 is the colleague's original Word image, explicitly retained by the user.
+# The PNG is the canonical source; never regenerate it as a simplified diagram.
+from PIL import Image
+import base64
+original=OUT/'q2_workflow.png';data=original.read_bytes();im=Image.open(original);w,h=im.size
+im.convert('RGB').save(OUT/'q2_workflow.pdf',resolution=180)
+(OUT/'q2_workflow.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><image width="{w}" height="{h}" xlink:href="data:image/png;base64,{base64.b64encode(data).decode()}"/></svg>\n')
+entries.append({'name': 'q2_workflow', 'sources': [], 'origin': 'User-provided colleague DOCX: word/media/image6.png (第二问流程图文字精简版)', 'image_sha256': 'b27604c48dab6223d60393f6cc4ac04cb56f16b314f252b68ff55cf0802273ca', 'rendering': 'Original embedded PNG, preserved byte-for-byte at user request; PDF/SVG are image containers, not redrawn diagrams.'})
+assert hashlib.sha256(data).hexdigest()==entries[-1]['image_sha256']
 src='problem2/final/relationships/pooled_trends.csv';d=pd.read_csv(ROOT/src);p=np.linspace(0,1,250)
 fig,axs=plt.subplots(2,2,figsize=(7.2,4.7),constrained_layout=True)
 for ax,(key,title,unit) in zip(axs.flat,[('co_instantaneous','(a) CO flow','Flow (m$^3$/s)'),('co2_instantaneous','(b) CO$_2$ flow','Flow (m$^3$/s)'),('co_cumulative','(c) CO emission','Volume (m$^3$)'),('co2_cumulative','(d) CO$_2$ emission','Volume (m$^3$)')]):
