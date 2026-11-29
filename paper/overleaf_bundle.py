@@ -52,13 +52,16 @@ def main():
     latex=re.sub(r'\\textbf\{(Table [^\n]*)\}\n\n(?:\\FloatBarrier\n)?(\{\\def\\LTcaptype\{table\}.*?\\begin\{longtable\}.*?)(\\toprule)',lambda m:m[2]+r'\caption*{\textbf{'+m[1]+r'}}\\'+'\n'+m[3],latex,flags=re.S)
     # Close every continued table at the preceding page bottom.
     latex=latex.replace(r'\endhead',r'\endhead'+'\n'+r'\bottomrule\noalign{}'+'\n'+r'\endfoot')
-    def notation_widths(match):
-        block=match[0]
-        if 'Symbol\n' in block and 'Definition\n' in block:
-            widths=iter(['0.18','0.64','0.18'])
+    # Preserve established widths when changing Markdown column alignment.
+    # Pandoc otherwise derives different widths from colon markers alone.
+    table_widths={'4-1': ['0.18', '0.64', '0.18'], '5-1': ['0.1111', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481', '0.1481'], '5-5': ['0.2000', '0.2667', '0.2667', '0.2667'], '5-6': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-7': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], '5-9': ['0.2500', '0.2500', '0.2500', '0.2500'], '5-10': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-11': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], '5-12': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], '5-15': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'A-4': ['0.2000', '0.2667', '0.2667', '0.2667'], 'A-7': ['0.1304', '0.1739', '0.1739', '0.1739', '0.1739', '0.1739'], 'B-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'B-2': ['0.1667', '0.1667', '0.1667', '0.1667', '0.1667', '0.1667'], 'B-3': ['0.2500', '0.2500', '0.2500', '0.2500'], 'B-4': ['0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429', '0.1429'], 'C-1': ['0.2000', '0.2000', '0.2000', '0.2000', '0.2000'], 'D-1': ['0.5000', '0.5000']}
+    def align_table_widths(match):
+        block=match[0];caption=re.search(r'Table ([\w-]+)\.',block)
+        if caption and caption[1] in table_widths:
+            widths=iter(table_widths[caption[1]])
             block=re.sub(r'\\real\{[\d.]+\}',lambda m:r'\real{'+next(widths)+'}',block)
         return block
-    latex=re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}',notation_widths,latex,flags=re.S)
+    latex=re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}',align_table_widths,latex,flags=re.S)
     abstract=md.split('## 摘要',1)[1].split('**关键词：**',1)[0].strip()
     abstract=subprocess.run([pandoc,'-f','markdown+tex_math_dollars+autolink_bare_uris','-t','latex','--wrap=none'],input=abstract,text=True,check=True,capture_output=True).stdout
     title=md.splitlines()[0].removeprefix('# ')

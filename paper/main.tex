@@ -123,16 +123,16 @@
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.64}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.18}}@{}}
 \caption*{\textbf{Table 4-1. Common notation and units.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Symbol
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Definition
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Unit
 \end{minipage} \\
 \midrule\noalign{}
@@ -176,7 +176,7 @@ Unit
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
@@ -185,7 +185,7 @@ Unit
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
 \caption*{\textbf{Table 5-1. Data structure and quality characteristics.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Frames
@@ -438,7 +438,7 @@ D_{ij}=\begin{cases}\widetilde Y_{ij},&(i,j)\in\mathcal A,\\Y_{ij},&(i,j)\notin\
 对十炉次光谱完成异常识别与修复，共修复1043个节点，占全部27,816,683个记录的0.00375\%。其中，797点的强度下调，246点的强度上调。修复集合外的记录保持原值，全部采样帧予以保留。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrr@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrr@{}}
 \caption*{\textbf{Table 5-2. Actual repairs and numerical fallback subsets.}}\\
 \toprule\noalign{}
 Heat & Repaired & Rate (ppm) & Downward & Upward & Fallback subset \\
@@ -744,21 +744,21 @@ f_{v,2}(p)=c^{(2)}_{v,0}+c^{(2)}_{v,1}p+c^{(2)}_{v,2}p^2
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table 5-6. Equal-heat linear and quadratic coefficients.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Degree
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 c\textsubscript{0}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 c\textsubscript{1}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 c\textsubscript{2}
 \end{minipage} \\
 \midrule\noalign{}
@@ -824,25 +824,25 @@ z_i=x_i-x_{i-1}-\operatorname{median}_{j\in\mathcal J_i}(x_j-x_{j-1})
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
 \caption*{\textbf{Table 5-7. Heat sizes, oxygen increments and total gas emissions.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Frames
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Duration (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Oxygen (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO\textsubscript{2} (m\textsuperscript{3})
 \end{minipage} \\
 \midrule\noalign{}
@@ -874,7 +874,7 @@ CO\textsubscript{2}在供氧初期迅速升高，随后回落；CO主要在较�
 两种平滑窗口的受控对照见下表。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
 \caption*{\textbf{Table 5-8. Short-pulse preservation and spurious flow fluctuations.}}\\
 \toprule\noalign{}
 Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
@@ -898,18 +898,18 @@ Derivative & 4-s peak retained (\%) & Spurious variation (\%) \\
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption*{\textbf{Table 5-9. Correlations and constant-emission controls.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Pearson range
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Spearman range
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Constant-emission Pearson
 \end{minipage} \\
 \midrule\noalign{}
@@ -931,22 +931,22 @@ CO瞬时流量与累计氧耗的Pearson系数为0.537---0.930，CO\textsubscript
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table 5-10. Gas flow by oxygen-progress stage.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Oxygen stage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Median flow (m\textsuperscript{3}/s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 95\% heat-bootstrap interval
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Emission / oxygen (m\textsuperscript{3}/m\textsuperscript{3})
 \end{minipage} \\
 \midrule\noalign{}
@@ -984,21 +984,21 @@ CO\textsubscript{2}相应为9.50（8.77---10.26）、19.58（17.86---21.57）、
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table 5-11. Trend fits and leave-one-heat-out validation.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Degree
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 LOHO mean MAE
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 LOHO mean R\textsuperscript{2}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Heats with R\textsuperscript{2} \textgreater{} 0
 \end{minipage} \\
 \midrule\noalign{}
@@ -1024,28 +1024,28 @@ Oxygen vs CO2 emission & 2 & 757.6 & 0.5704 & 9 \\
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
 \caption*{\textbf{Table 5-12. Candidate gas-response delays by oxygen-flow stratum.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Stratum
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Oxygen flow (m\textsuperscript{3}/s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Median delay (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Range (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Accepted windows
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Heats
 \end{minipage} \\
 \midrule\noalign{}
@@ -1320,7 +1320,7 @@ J_{h_0}(a)=\frac19\sum_{v\in\mathcal H_{-h_0}}\frac{\mathrm{RMSE}(a;v\mid\mathca
 各预测策略在相同评价范围内的十炉平均RMSE见表5-13。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
 \caption*{\textbf{Table 5-13. Zero-lead prediction policies on matched support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
@@ -1347,7 +1347,7 @@ Final training-selected policy & 6.5995 & 2.3240 \\
 固定家族的输入消融结果如下。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
 \caption*{\textbf{Table 5-14. Registered fixed-family input ablations at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Configuration & CO & CO\textsubscript{2} \\
@@ -1371,21 +1371,21 @@ Process LightGBM without differences & 5.7717 & 1.9575 \\
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table 5-15. Paired context-selection gains over compatible global models at zero lead.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Input
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Mean gain (\%)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Descriptive 95\% interval (\%)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Improved heats
 \end{minipage} \\
 \midrule\noalign{}
@@ -1408,7 +1408,7 @@ Fusion & CO\textsubscript{2} & 0.89 & {[}-1.58, 3.65{]} & 5/10 \\
 将预测跨度分别设为0、15、30 s，结果见表5-16。各跨度均与对应的时间趋势模型比较，改善率按逐炉结果平均。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lllll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrr@{}}
 \caption*{\textbf{Table 5-16. Forecast leads, errors and paired gains.}}\\
 \toprule\noalign{}
 Gas & Lead (s) & Time RMSE & Final RMSE & Paired gain (\%) \\
@@ -1484,7 +1484,7 @@ CO\textsubscript{2} & 30 & 3.6254 & 2.5645 & 30.81 \\
 正文保留全部核心修复结果与十炉曲面，本附录补充低秩依据、实现参数、连续检验及稳定性结果。各表均继承冻结实验，不重新计算或合并不同协议。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrr@{}}
 \caption*{\textbf{Table A-1. Raw spectral statistics and rank-four energy.}}\\
 \toprule\noalign{}
 Heat & P99 (counts) & E4 (\%) & 1-E4 (\%) \\
@@ -1598,7 +1598,7 @@ Wave 32 channels & 199.33 ± 69.86 & \textbf{190.13 ± 70.77} & 190.28 ± 70.76 
 历史独立局部96×192片段协议，RMSE/counts，均值±炉间SD；随机/时间/波长为不同遮蔽场景。加粗按未舍入均值判最优。Huber在部分场景接近平方损失，正式选择同时考虑污染恢复。全矩阵配对试验另列，不与本表混合。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrrr@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrcrrc@{}}
 \caption*{\textbf{Table A-5. Four high-evidence repair cases.}}\\
 \toprule\noalign{}
 Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fallback \\
@@ -1618,7 +1618,7 @@ Heat & Time (s) & Wave (nm) & Raw -\textgreater{} estimate & Delta & Score & Fal
 强度及差值单位counts；修复值是模型估计。实际双向参考和持续谱线保留反例见supplement\_v1/results/repair\_reliability\_points.csv。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrrrrr@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}crrrrrc@{}}
 \caption*{\textbf{Table A-6. Saved iterations and output stability.}}\\
 \toprule\noalign{}
 Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
@@ -1644,7 +1644,7 @@ Heat & Phi300 & Phi600 & Phi1200 & delta1200 & Phi change (\%) & Fallback \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
 \caption*{\textbf{Table A-7. Released-pipeline confirmation on the same cases.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -1657,7 +1657,7 @@ Overall RMSE
 Unpolluted RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 New peaks
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Stopped
 \end{minipage} \\
 \midrule\noalign{}
@@ -1767,7 +1767,7 @@ V^{(k+1)}&=V^{(k)}+X^{(k+1)}-H^{(k+1)},
 \end{lstlisting}
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrrr@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}llll@{}}
 \caption*{\textbf{Table A-8. Detection and repair parameters.}}\\
 \toprule\noalign{}
 Module & Parameter & Value & Basis \\
@@ -1853,21 +1853,21 @@ if __name__ == '__main__':
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table B-1. Multiscale increment correlations.}}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Interval (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Median Pearson
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Median Spearman
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Pearson range
 \end{minipage} \\
 \midrule\noalign{}
@@ -1895,25 +1895,25 @@ Oxygen vs CO2 emission & 15 & 0.5958 & 0.2179 & -0.184--0.789 \\
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
 \caption*{\textbf{Table B-2. Flow reintegration and window sensitivity.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Repeated increments
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Median increment (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Reintegration RMSE (m\textsuperscript{3})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Total difference (\%)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 21/41 vs 31 RMSE (m\textsuperscript{3}/s)
 \end{minipage} \\
 \midrule\noalign{}
@@ -1937,19 +1937,19 @@ Total difference (\%)
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption*{\textbf{Table B-3. Detrended cumulative correlations.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Relationship
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Pearson raw / detrended
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Spearman raw / detrended
 \end{minipage} \\
 \midrule\noalign{}
@@ -2003,28 +2003,28 @@ Spearman raw / detrended
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
 \caption*{\textbf{Table B-4. Detrended oxygen and emission increments.}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Gas
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Interval (s)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Pearson raw / detrended
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Detrended Spearman
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Pearson conditional 95\% interval
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Spearman conditional 95\% interval
 \end{minipage} \\
 \midrule\noalign{}
@@ -2184,22 +2184,22 @@ GRU、MLP等神经候选采用AdamW、学习率0.001、批量512，最多80轮�
 
 {\def\LTcaptype{table} % do not increment counter
 \small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \caption*{\textbf{Table C-1. Per-heat zero-lead RMSE and MAE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
+\begin{minipage}[b]{\linewidth}\centering
 Heat
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO RMSE
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO MAE
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO\textsubscript{2} RMSE
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 CO\textsubscript{2} MAE
 \end{minipage} \\
 \midrule\noalign{}
@@ -2224,7 +2224,7 @@ CO\textsubscript{2} MAE
 相应完整结果已列于正文表5-16，附录不重复排表。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
 \caption*{\textbf{Table C-2. Global and fusion-context strategies on matched zero-lead support, equal-heat RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Policy & CO & CO\textsubscript{2} \\
@@ -2269,7 +2269,7 @@ PLS波长VIP用于描述训练投影中各波长的贡献，CO/CO\textsubscript{
 \textbf{域内共享程度。} 原始波长数组定义可观测域d，用于建立硬域映射\(\hat y=[f_d(x)]_+\)及部分共享变体\(\hat y=[[f_G(x)]_++\gamma\delta_d(x)]_+\)，\(\gamma\in\{0,0.25,0.5,1\}\)。δ拟合训练炉整炉OOF残差，γ与正则仅在训练内选择。表7-4固定hist5和Ridge：硬域CO平均RMSE下降3.14\%，8/10炉改善，CO\textsubscript{2}则上升，体现共享样本量与域内映射一致性的气体差异。
 
 {\def\LTcaptype{table} % do not increment counter
-\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lll@{}}
+\small\setlength{\tabcolsep}{3pt}\begin{longtable}[]{@{}lrr@{}}
 \caption*{\textbf{Table C-3. Domain mappings and matched-input Ridge controls at zero lead, RMSE (m\textsuperscript{3}/s).}}\\
 \toprule\noalign{}
 Mapping or input & CO & CO\textsubscript{2} \\

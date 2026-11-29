@@ -149,5 +149,10 @@
       "rendering": "Original Word PNG preserved byte-for-byte at user request; PDF/SVG are image containers."
     }
   ],
-  "figure_5_2_reflow": "Place the original figure and panel explanations immediately after Table 5-1, before the interpretation and SVD formulas; verified on printed pages 5–6."
+  "figure_5_2_reflow": "Place the original figure and panel explanations immediately after Table 5-1, before the interpretation and SVD formulas; verified on printed pages 5–6.",
+  "table_alignment": {
+    "policy": "Long labels left; identifiers and categories centered; scalar numeric columns right; ranges and paired statistics centered; preserve all values and precision.",
+    "table_count": 33,
+    "widths": "Preserve the prior established 18 fixed-width table layouts to prevent column-marker changes from altering widths."
+  }
 }
