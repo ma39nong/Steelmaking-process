@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "records": 3240,
+  "direction_pairs": 1620,
+  "prediction_fits": 0,
+  "raw_matrix_reproduced": true,
+  "target_baseline": "nine-other-heat Phase3 policy_time; source baseline separately retained",
+  "input_design_confound": "spectral hist5(264); fusion Ridge/LGBM current+process(73), ExtraTrees hist20+process(271); fusion contrasts compare complete existing designs, not a clean addition-only process ablation"
+}

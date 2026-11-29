@@ -1,0 +1,1927 @@
+[
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4fe2c7e43098ba759fc9da79",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "14ffed84000663f4c03446364c9d614f886ac3b8d630a83f5f01048c118b8983",
+    "prediction_sha256": "6081ef8fea6136c5b6f125a5e02924b1adc4a22322c3fe2cea53f536865b453e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e49618cfaa4adef164539c7a",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "5fe61912fc25408a7d2324f724d94d68b01f5b7f881a10c72c83789a2c918f40",
+    "prediction_sha256": "0b12f8440ef00c306903ef21e35e0314d5655d9772ea0f9539835350db99b1c0"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1f0c28af1ab8d042797a8cd2",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "4c67e7c4ceb8348e1876724025b5cd5f468c53976786294511554e44b02c2cb4",
+    "prediction_sha256": "1b991d7b403bc363221158a3819f72ec10e90fc0075157f22ddf6aff09b34c35"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c1c670299a0c528249f5c157",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "dcc2d4a408e1b5900b2c870cd7c60e298eea93cd0eecc76e7947ee13161b929e",
+    "prediction_sha256": "45c0aa8d15c4c11da23aeb526212c106b5963355396a25365b78cee4c9e1ef46"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4a9b8f44f0f353c3547ae68c",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "1b6646f0e4c212f5ed2851aaa490f7dffd13a6ff285a0221cdbd43ff28b3917d",
+    "prediction_sha256": "c4d6f2723fa9c566b3229b7d27da6c4f3da1ffe9e6c35b1d98184850047269c6"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0e07d402461dca7465d89012",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "4c016917c30a21408a8003b80920743502a04a90be78b77089eb6fc00206789e",
+    "prediction_sha256": "37d614bfdfe004bd47086953980159a635e01ce4dbd6aa80c4f5918be19ceee5"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b5270dd71032f8fd7b66bed5",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "20acda5617147b5e428d924eda1b75e82252e1069ba38e910597d59ce68378d6",
+    "prediction_sha256": "9d34a7648adca1b2890d4251113ed2a73912018c882e7269d82c55d44335eb5d"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/784e1fcbb0794a678f4a80b7",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "f1232d56e281ee03bef7518396ec5defcd1f43362a6824854c88b1cf24c342b9",
+    "prediction_sha256": "3ee38828790b5d1b3addd24ee6d430d6e534191f219b91a921326663a5480933"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3f543bc14aa5218afa6b830a",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "69558d5ec73ea4099d7171dbc4e97bf1571b530e8c3e34c7782d905a969009e6",
+    "prediction_sha256": "dca98332ad4a30102b9d60d05ad1616cf27a295ae3372402b47e530857752ba6"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1400ca01def59968b7ca85d3",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "8c1e423eaa1dc5f6b66e6f621ca59756ab7140cb36337a3b295c9442e56b4f7d",
+    "prediction_sha256": "80457e8e95d14aeee838f583d8b9d86d403c233179d50505322f2d4af40cbdc7"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b122927f77daa58f249e8ec4",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "4ed36a806d6a0ad8b717822f100a5593ebb03500c9101c222f0fd83d0a110743",
+    "prediction_sha256": "95f50895b790384d6d22c4a09f4974ed2ffc5bdb1f70eef745a4a64f722471ff"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/995d3d9c670c8d6d0f63211a",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "72a09cfc7b326ba78f682e91759cc8b080bf6aa44dc0de4c6e778372952e046a",
+    "prediction_sha256": "cc1498533c116dcfdbd620f07641d079c20eafd2d44e8a0a3a452f3ecce33ced"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0c498b4d4dbffc9ecb0051c6",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "8608e523fbfe327fecb06cae814e6fcdea850e6ff4e4489fe710fc375ef957e7",
+    "prediction_sha256": "d76e9a3dde3d7f9376d93aae9e87b622af74e3041dea055774e274043d95dd0c"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d7596b8d913da45b20237cbe",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "edd0633e41096e7542e1622096e01790b4fc0f5658b785f6f74225dd4d6cf039",
+    "prediction_sha256": "21beb2a2a1bb5019d61a3837b7db2c0963c5d98423eaba4c11f4985b32e44de5"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca290ac0ef7b134b390b0cfe",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "5d60cab2a9b1a16c46b4d73756ca80ce4dd9ee1484afdd77661eb37676025e9e",
+    "prediction_sha256": "b4395a37b1e8a6965567485b9cd6496557d4084766a0a9564637599a5ae028ba"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e9b65b69aec726ba50ef6d8c",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "5e40cffad00a8b298ee5a3dd58055e2f07a2683aa68f5e6a55eac7d1277e0df0",
+    "prediction_sha256": "88b84ddb47890096c31a28bedcc757c3958b72047db8130464489af07a251aee"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b76fd588bef41b4c44d93649",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "78b94e3c08a3459a7a466c1bc14fb39c73492f845763014ed8ac2b093541dbd7",
+    "prediction_sha256": "6c7ad324b2f7f37131df82fe6ca18f7c269b5f489edf27a8b15735eb2a95c961"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/93619c783fb7ea3e7351fb4d",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "da6ba8673bdfa58d3cc8bfd54e571913ef3835b78a5012bdb1bfe099861593f2",
+    "prediction_sha256": "fe61ef4f5d00f880abd262aefaeffcb45b4bc0260ab87d1cd8f607bf9eac29ce"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7dd004cdd6bcd5191b74eaff",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "hist5",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "aae3aa96a44c6498ba224095f921731df522e51fed393f56de9d2449c36fef65",
+    "prediction_sha256": "fd00569f79c809b1b15c4d44a637766ef9b80995d8cbb32e10f9ef89d7efc282"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bdfbf26780c71ae698348fdf",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "time",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "633fb1b04d2925c7079ea27bb8e8d0a385a8e98a5853e76978b41c105eb84a87",
+    "prediction_sha256": "6b75999773b536614602ce2dbf1240a33668db1db79799cd9e9cb91c59a4b632"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c87ade06c52ec339596ae4d7",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "9fc0310a1c8bf20676ca21c7fe203be9801eca5927088fd7770dd714808b672b",
+    "prediction_sha256": "2fa32596c29a0a77b3af99c0bdc87be1ee51373db849f57131c43bd0aefcb32d"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fb13d52c4ba95974101e6bbf",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "f2a678cd3ccaf95fcbfd6974b5f71b97809f1202da2b51bd45fba85ce1647500",
+    "prediction_sha256": "6714a04cf65951dedb16aec4110756feeee439cd823512eb0b138604fdd98ca3"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e85dc955c3b5adb5b54171ec",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "6e038a28439fd15477cd6aa877a219ab27a397bf4765044c281f8e6ba0ab19b1",
+    "prediction_sha256": "79042b4e8fccabbb461efeee89794b703591c20104ee01bc2016c16295958b55"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/be75bdab5d5995d030438264",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "29f9215c02c195258fc99608c2ab31d8f72c2a4a4e5413bbdce5323095363b11",
+    "prediction_sha256": "c4415837ef6cc86da5a0054d14a997ebff5a872cc872066e5cf9896dd7cba9dc"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0fc9ece92aca9f8c75837fd1",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "a6b06155c14bb7973893389d7583672e38a4bb9cde36ee619aa0cfa592721817",
+    "prediction_sha256": "de94d74d2a34ff7707c793b92576d5e5273dc470843ed24ea0d093ac4a79a5e5"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e392a96a142a1dba30e911bd",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "1b06cd45c6c659846ae8557db6e5c696f368508fc086ba7a0618e28da05621bb",
+    "prediction_sha256": "8bf3d8b02c4bdd440ad7b2231166b17e265df3ea969b9cfe81d14507f66c29ec"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/63b5883b28db94afb700c9ff",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "407302e6ead985a66dd2f7458178b35e44438bc561f7a91915ae16a3c05c7a8e",
+    "prediction_sha256": "232f5d9dbee20cc113cf238a9d21738bee47d6f01497ade2cc2942472b76458a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/85f499a0e5e56cd9cb58d094",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "c5d4ed9c832082e45d6212979001e04cea94c7e6477902c3e54265d8619533ef",
+    "prediction_sha256": "1168b9d2a81adab292a936fc56f98351c243a4b79c44680c03c4227667ecfb3d"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/41bae1708458cf671438c255",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "0b08d3d678d2f18c515b2055ee20017798d8f23944ea60b1bec7ca365eeb7c91",
+    "prediction_sha256": "5c27350d0528c403a522a9a16d49b0be5f07295a15ff61951bce8586cb5fd842"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/68690a0d48e9694308a31a87",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "f5e0ffff6e4e824c007331bbf909813506944abb6276660d62a8b8061b27723b",
+    "prediction_sha256": "81612eb71fbd90fc5079b8dc4f632150aaf7f41033bf124d300ab03dd604f760"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/359564d323d16e5454925b58",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "4e17a5fa42780d1add088877999b334203b14ee84244e80797784f416a3e3a92",
+    "prediction_sha256": "4ce9423b4eb7f33a43f4a418d326ee4d5175a75f909525c764bfbc5fbfb1b060"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1e02508932c41ee767e12bd4",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "e5dc3a75c49a7f8ca1ae627ab78bdd17846f3376f96243be24fe660c6d9c2bc2",
+    "prediction_sha256": "3a0f12da215e9e0908501ffeb7ae06a15f7d833fc5734385e3c52994e34503fa"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6352d8f0368ebffe5c33ea4a",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "82ded83cb472417d0aaeb3de4c9b8f9673a72523b2a96bc6c0fb747a233c649c",
+    "prediction_sha256": "7ac7e0bcd939b1501626cb8b7eefe2535aa0276462e40f1695de432435301784"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/adcf6ba3d4133662e57ba5c3",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "2cdce45a2792009b80cf246c92f4809e575a891b6d9e231df49a995523f42e58",
+    "prediction_sha256": "f578f73a638284b556f7421d7b1d90f9de6fb8de159eb9670a67138dc1dd585e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/60c52d8fb41430a1bb2dab4c",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "4ea6a7b4f35c484d4904e6e34bee824b739f967a49fc78fefc896ee4edcef7fd",
+    "prediction_sha256": "ab41cb46fec5f2066df906b7069956e9968dba5cdc62b733e4c2d1db270fa509"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/0f0a3351789786a4a44800c5",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "275f8f9e448a8b0dd9504993437b6745a724bf5d5d61b3aa97569f8080bcb10e",
+    "prediction_sha256": "1ec7a2cdec1523c8fe736141f7ebbd616e84b2b438a9b6a00650368caa70cfc6"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b747e2ae8332b32e1eb3ad1d",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "33424f75daa2195cb55b18a9284a9df0d11541c82d104d9a04f33265beb1c53d",
+    "prediction_sha256": "8570367f02fa57455725a35944c473676223050ce484776f028f0c0198222fd3"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9aa4962ee251df8d19111142",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "762ad02090af58489471b0eea49a240048c778bae8d4d1d7440883be3bc7e4d5",
+    "prediction_sha256": "8bef5b955f0985321b6ddec97225f2ed94a1d7ad7f125d0eaccd86b174c25b5a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2022065197b01de5f4d5e7ba",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "967f15ab22ca39d26247c85a4c39c72365e2cd5a0f97b3fa52d2b9a2f48175a8",
+    "prediction_sha256": "d2cae946829ffe3f895be17e7503a115626d151a8aa80f5f29d5a50760dffb08"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/eb3c0faa4a9241bc82711c7f",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "hist5"
+    },
+    "checkpoint_sha256": "50cb17186cb034f12c4418e7e2f00c9c37644b61260adb77f81a2af54c84f22c",
+    "prediction_sha256": "121fb048b1c6676a0b76a84df0712e0661df81749a5872de38455443f95ee08b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/72de34e3a946b7c90d10a6a5",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "fa3d1477232b26f88c327275d2bb8c51f39c47bb8ccca624a2341d41cdc3b17e",
+    "prediction_sha256": "5c6d2b00926c93b5e0f0bc68b870279f98c5d4c6cb06b200b5268618246917a3"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a7a7fe9169db6b2e242d860b",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "374758b9e6f98d4fefdbf1cf2dc11b44657dfe5e3e32c63f351c33a5edf68b7a",
+    "prediction_sha256": "d8c271637ab6bf151d1a2d9b03c8d3e6490a1f9f262b6601aa388546cf19ae12"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3cd5844e7e32e7df8f997498",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "b5df4d27fe1f1905916d180b359d01b43fac68a8fa1e7b09916a78d7e1f101a1",
+    "prediction_sha256": "49745900a4ecee0a42bf099403a21e8728a5f87f2af1aa8579cafcba76aeb71b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/450092677f4437adb58f589f",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "635afcfd7d068f57254dc8ae1f6cf132ef8b7402892c86e85686907e583c5d26",
+    "prediction_sha256": "1804fa1ba4c7d023867f64f95a7ddddfaa1a40b2e7ed5206663a92c8c218616a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ee8191cf3954208d0e0623ad",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "3affe27eaeb54fb96eb83c9ca8733ab853e621b972cb149bc4379d55f3f05e61",
+    "prediction_sha256": "ea4f0079f17171022bd7f4af810060cd86dcb6be47888d99b236660174002e7f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/19c624a56dc4c15ee9dc8d38",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "f8b1dcf2d68bd274840608af31f94fe4ee7f3d87e7996a4ff922bcb1ff284048",
+    "prediction_sha256": "ae7b11bf9eec23e9ad3985230e8c4472998717ebd50ef0c27fd8a0c3fc351050"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3b1972fb8fa6a665b7fa4b09",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "536950de0660a0b205f1482a25169ec5b01def0ac4a1db014ddf219caa0edca7",
+    "prediction_sha256": "21f7aeb6182d8261963bf5f18edd76443369d9248cd25fab4205ce0f8200ac2c"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/03bfc25496198ae8ccf90d84",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "9f8e883987dd3a3c6146a004f44fbd8d5a5841ec7abf45ca85ec7e9a2debd1a3",
+    "prediction_sha256": "d24a86f1208ac5d69659927b43d0ecbedeb048902e2f4494f7122c8fc872398f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c061d15585de97d7f7f8d57e",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "5d51244807627b63e1714440242156013d6a291132dfeb8c7b5b3bd8fffe11e5",
+    "prediction_sha256": "7d4b616a5ad3327e468d623edf057f8106b4800bd4d1cf230a3425ad9e53fff2"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/985dd2d88381caad7e02bd73",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "ridge",
+      "feature": "fusion",
+      "alpha": 0.1
+    },
+    "checkpoint_sha256": "aa1063f3ff761e741529547719bfc4e9fdd90284a79319fa242f0bcde0812a78",
+    "prediction_sha256": "14e3f243a30d23394f8090d4fe181cf8add9ae5fb66851862047aca4f6711c8c"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/bc7a7a3b4adf71789beae754",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "174badbb3fc489baa8dedcd5c1fc88ac54f3ee6d00b4a9bef0590c0ea69a3e8d",
+    "prediction_sha256": "44b0127f99279910bb34f3c87c9d7033aa6250e58bab2596b030e268c418aaa0"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/eaaf0aec6afaf129bbf08548",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "d62c48311902b294f67d08dd02f254348f2b3eadff38e3b51437fb21e1130426",
+    "prediction_sha256": "befedcf92ac344e2b9bc65f56137e4266c6ae51a375e0c6f3e6632b5f6cc7c7a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6e02b6d7f9ca0d7b83e97737",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "f884acd0896fb7c48a5a7effac64fb4a9ae78884554a4a8af0f86d9c333ca21c",
+    "prediction_sha256": "d42472f4f222a0e39d79d9f3109bd6f075f6c24d3c26d71da417512630012508"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a32172f6e9b7157e7ec845eb",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "1c858a9d8d233199ec18ccc14356c275fe74ffd665cd79ae925566c4b91f36ce",
+    "prediction_sha256": "e5772523837543d3ce9216cf817aa8a186b5251cc8073815cd71f47eaca71cca"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a49b85d97ecf8f7df9d1c413",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "77547b7a7d484b92ec03d4a0976108b572bf069f58dbfc77c458a66cbaee708b",
+    "prediction_sha256": "ffc5db175be70ccab8ece9a69d87e792c505f8503e02d36941636e546cf68849"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/866d5326ace50a78dd675f8c",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "0e19c67389a1a1983a98fb10f8614e1fe2b97ed738aafc6b8ca2a4d0aa2fecda",
+    "prediction_sha256": "3dbcd52fcf85c360c6b9649fd38867536933d2c3d1062025e7d6b9619ac07903"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3e7ef38422a8451d443ead36",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "5db6532e2ca6b4fd46a3b548c2d9c66018e1737e59c6ad626b5e4a5090721fce",
+    "prediction_sha256": "aca37d15c4f4695acf4ec400145f75291369f6053d7e773930cce29c82de67a0"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b7937c83b5aa179766768b20",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "41d891ee600db6263f0c6693cc076e0951a112ed2222dced4594cb37f6577fc1",
+    "prediction_sha256": "209ec96f2cf721de19f342758795d0e45a2ed4caa12e674704a63ace133c4efe"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1bb10746aca45dea05eb09ab",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "bae2608377ed4fd3fcc77b1275ada895efb59a6d1c07ffc286e848c7710e7c3e",
+    "prediction_sha256": "2dcddb398d45eee006c7b9b76df8d4980dc76fdd8d8b13c13b60f137909ac563"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b79bc4e945918409155f9c91",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "extra",
+      "feature": "fusion_hist"
+    },
+    "checkpoint_sha256": "11e99e55aae65b330d58991a9426d2f534ac77db04f902e0f53ea771e410ec42",
+    "prediction_sha256": "db999390c49d8e825cb81adaaa69c70f3b66354183090ff7b7107db880c74754"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9f2e8eecc898d7c0706ac4a1",
+    "train": [
+      "6B03205"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "9f450c9d9d0722a9c443e640ab6ab859876502dac64de44de01df4490adf4afd",
+    "prediction_sha256": "d14308d4bf360e114e9b4d2fdd97bcca718bee7d57e962b41b6c9218b29a919b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/321209f2dc890f68bc95c8ea",
+    "train": [
+      "6B03206"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "ebb73fb949c82015507c2aa4ad71c71288218862b5aa0c0a399d8a0a94bf8f0e",
+    "prediction_sha256": "0041df677d8de286ea543217a4bb92b4f7f9330fe9fb0d243945633470345a8a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7023aaf3cf193bba66b89f84",
+    "train": [
+      "6B03270"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "d33e252fa029c64e798c4d00918667a3a676f9515cb36e92535f575e8c38d726",
+    "prediction_sha256": "51bee4a7b1007e368735bb07205e2898397ee792cbdcaf715823c05d86cd376d"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/03b581aa1dbc4853a25494e7",
+    "train": [
+      "6B03271"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "7e0f9bc33ec590df46f53663ceccc44c8e3de2ff6195a414d808d971ee026c34",
+    "prediction_sha256": "c3e3cd9aea935e877fcf80848544daafe7ef35a5bd2d3ca67b066c754b4e4d3f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/32b35a23b7dd36fb068a37c1",
+    "train": [
+      "6C02057"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "333b06ffb3f809d168a97d2daf85f987606021e39581b89b4bd7267aaf6158ad",
+    "prediction_sha256": "18649599e3874daa3e52f337da7709f0d4756a839691671640ceb92d63a57435"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f59c8542d1fc9593c13255ff",
+    "train": [
+      "6C02058"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "c87c8b8e5dc6124400c4d63dfe57c5292abdb0bb0eff2ea5e77046b4bdfdf912",
+    "prediction_sha256": "df72ef119ce0b739a8b14bfba1449d9cb8fecec13b0f514e0334049d57096cb8"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7df245109df76dae90414294",
+    "train": [
+      "6C02059"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "f15a2b74cf393a3867159c36cd3f945bce54b155d451c974c953ecd3b0a9bdd6",
+    "prediction_sha256": "bd333b727f5bb75c2c59c2312603f1d04dc0241d2c3aa73407797dccaa4cbdef"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a29c037c82f922812a396e48",
+    "train": [
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "29e1559254ad1655c97bdf39182ddffb6f6ff1e57d3efd8dc8f2f4a4af41cd76",
+    "prediction_sha256": "ec0a166133b9b7b585663582b5825a53e7ee83030c4ba1ce8ecf20c6743183e9"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4e1bf37906db118b1ddaf139",
+    "train": [
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "a018b2b9093e13070751bf7b1ea31dd522d1928d645de1de437f86e2cebb45a3",
+    "prediction_sha256": "8b47bb8e66eaa2545e6d5aa2117aae32431048f696470fc40476ae19159aea9f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ead28722aca3002bb37ce000",
+    "train": [
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "fusion"
+    },
+    "checkpoint_sha256": "ba610261de4b93c5674d4ab7794c7073a27d24ace04838fd4e520e29596a2324",
+    "prediction_sha256": "fcee44e16c6a6f4fc7ff98048e6d0396761880ea028f7045f3f6e9f667f05a3a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/84d4a2dd53b7682a4747fdb3",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "eb8527c06e90e49ef53b363e3b434741684e63065f5c7a99a7f0c22cfe35ba08",
+    "prediction_sha256": "62050deb04b5d689868f61a819eb18a4a3114fe61be24b21ba9ef2bb0f053c3a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c4b38794f4173db6c8b75b77",
+    "train": [
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "a759a3456bc57804d71d02dfd4bd66a6e42ec2a56aed2ba233b09a6d7d3cdb95",
+    "prediction_sha256": "c543a2cc64a6a442278ed0d800c240bc9b65f355bb6d635de60363e2ae69c2d4"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3f4bc5a4eecaee0c42a9d527",
+    "train": [
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "07adc0bdd7dce8def0b66485d3b74a87b2b7c80eb1de37cffa5d52f952e252da",
+    "prediction_sha256": "a0f7a9147e568a11803a01f3ed9fd474ec6166dadc3f16151db1c88efc971358"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/a0e99bec4df791af268f37c1",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "1c1823e80c9bc1464b09e2a7a412635ce33c15ed22a7abca0f096fb80618865b",
+    "prediction_sha256": "e7663bf5ea6cc043876f000d63369ee85df6a13c81c3a114b7928cc5dac07707"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8293bca6546a4cc9594b1fb5",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "36baa33b712e0ccd1fb57c75b8d9b091efb1afd398e9e6b1e08cbadeff5d2771",
+    "prediction_sha256": "5a22788a415ca2c40139788bb46fb5e7af2edcf6da71b4c8d5bf1639579bbbca"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9f08e85ed2b90381117a440d",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "19620a3da286be07011f31677ab68c8346ca6d0991d35aabdd64d526665256a2",
+    "prediction_sha256": "a776bdcfcb2cd5ae38b938ab2b9bc4c63686b7d2fffc8d8967e65bb328db8fa9"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b0e9fc6b5955fa07339ea3a3",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "df2fc07b8a03836d85c2d49dee9aef3f802857b714b1235fe830885b986014ba",
+    "prediction_sha256": "fc9b71f030e3916ddf0b38ed1998122ae3da6f3cee5c11e76211b97817ce497b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1b5c8519fe52e442685b201a",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "4e9400365a4e6cb04c999315bbaab90623631e53a51703f603a086d645fd0eac",
+    "prediction_sha256": "054743b3caed98cc431f234231516cb7391d06d3809ef61e0c7fa37c69839235"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ab39c6db6476b3f9bed9bc92",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "8523c7b6206065aaeb901ad58e51c1198d1f3df32a51d49f5b087c448c5928ce",
+    "prediction_sha256": "ac311bfef9792206fc1d7232e79fa81dbc2fc054162142544900513c91f80394"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/1612e324710b90880ab61f3f",
+    "train": [
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "72d0f3a30e90b89dc2cde44f9ee4ae343b25425adac80c6bcfc4367650867e15",
+    "prediction_sha256": "1abdde1f7cdf8ae48fcb41fea1891bf92defd587f159333579a233b6545ea44f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/5f768b875b5a51ceb6868ecb",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "2aa1e9a35b4cfa81cf5f7df51d8e2c9a5f107f60671fcce0b999a575c6d00bb6",
+    "prediction_sha256": "66968198fd0bb5b7390402d87f779de8cfa1b7a0d02c25208132f0120745143a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/04bed350d61a36223c6901c1",
+    "train": [
+      "6B03205",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "f66fc6ee6249c985302f682789e20b034e58ed36bcbb2af5e981b6f10c490652",
+    "prediction_sha256": "00671abd4f3439d51c1fba038d5b05b503e64d1b612bc0ef82b1aab2e3f693a4"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3376410e9e09f8d198142849",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "251e03cafdec1b568a10bc50300fde247360555e37958b902d3206df0cd70cba",
+    "prediction_sha256": "f274942f883ba5486201eed9505d9feb0c46182a36b67c92370d4a94c6a0126b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c209ffc81442f93224d815f2",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "b72a3803ace43de6ec373443c50985053dbf798a790e947c68f6d30502780509",
+    "prediction_sha256": "d8039ef2971abc240e3c6699bddabcae86305b1c37f60a223e4056703f39b076"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/68c368142bb248337d147e5b",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "374fd51462dce59737cddf5438bfaf3dfc2b158766c0e23afdb6965c39091f43",
+    "prediction_sha256": "40580a9ef69424e37f0f7ac0b5cab68b56e92858948c091f63f9ebb7d56116de"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/e77cf321e13099da01b82aeb",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "7e32a15bbc8fcfe61045d9deb8f64d3d7748568c4f70035defef893294d1842a",
+    "prediction_sha256": "5701a8762081807855f431816afeeea23523ff0eaad048a3b4fe80de253a1cd2"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c15047266ba6350b6ed9a3b0",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "c3063481f8522873484659e2cf2c8e6b3bd1f93e52561d967020174706ba2546",
+    "prediction_sha256": "b937e1b65bdaab24d63f033eaa33a7006106fe0ebbce6a5b3f20dd66310df753"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3df69b68ecd8c34939e40f30",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "85553f879b2b478589b1b8cfb22e1cbe83033660984fa4ddde852fef643c107d",
+    "prediction_sha256": "84707871c82d4eea6b874af4fd9091eb949f9f177856b4ea4431b9a716a188b5"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fca49658351a408cfc59110f",
+    "train": [
+      "6B03205",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "f43f51ba7172e27698783290ced96cf0b816e646e92014e4e6602199b6e708bd",
+    "prediction_sha256": "3e5d267aefd70fa81a56c1752c3815a891fa614191b5b779dc56ddcb0577d54f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/46d1d4a80348f0afec2604f9",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "668b3ab49f0953ae555715cd2cbff84793a9bff3d48964fd48cf632623974fc5",
+    "prediction_sha256": "b30a3e7ccbb8a706b9703420312964b68b03d12e7802bfcfe7d47678f660e9ac"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/34dce871e2090ee5339fe163",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "9719f769042c26c801574d83a5c50c5fa02054e7fae7d18602eb767f567f3d57",
+    "prediction_sha256": "8d918633da8c5cd2b56c9903f703034ead3b9892abd09ab1724035b052a2f11f"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/113e70ebb9854897492c3962",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "da00b5455299a95ce4fbbbc1861d5bb0b558a151ab16864c37d0d26fb573c748",
+    "prediction_sha256": "4ef79de102612160b975771a6c61f4d478b637870787fc7bd3fa3a0167a861a2"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ca08a3bd266714d8793e022f",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "411856bf801e0443bbcd543268254a04697430a71ec236df61b1737039d0398d",
+    "prediction_sha256": "2c4beeb19514271b624a12a5dbbed94d72428bbc5e201b572291077cd9b40942"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/82136ed318de1c963abf6c56",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "67e5a99f9055ca4ce0606b18dc68d7e7fc8918eda2f2354132bbdb902a163ce0",
+    "prediction_sha256": "135f9032f6d268933aa00f01f7dd47a80fc2d1aeb74db080196eb1f9dc476777"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8e4f1e44abdc2f9be14bb787",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "07a2948974cf08d086d861caa82ffa02f7cf5a630532406096bf3c52220938a0",
+    "prediction_sha256": "dfde140dcfd239210e50afbe09425f633999ca50a225402a2a88d48bbf401b17"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/ce957a77c9988765e81d0ba5",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "26e67f8e85b3d6e216f2fe30c534b5b7a766ec6d01f6303146c77f67b0ba2aba",
+    "prediction_sha256": "96e21a0d582dc5969287d7c9735bcbe075b76a4773fabdf0e9d022b84949ad1b"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/7b7242c7da97ab90143544d4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "cbf7f9e6eeed6a5b98b98bcb2051f96ecb8c2583f9269d57202bece122afd944",
+    "prediction_sha256": "548a279bb0e72135ef4d99cabc5ee58957fcad5788f25113699849c0c154feb2"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f0a219146b5ae5ef62afb976",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "5cf1e07f2bceee5a90829679abf23da3a291cd110e8f6c482c88d89d1079f831",
+    "prediction_sha256": "a746076072be344fa79b5db811a8c4b92702ec1f5e8a4f7e03314645cb752e5e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/113fca3e732dffec6853c7ad",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "ecad7e56466576157d3dc86cd69aeb426483fa1d2f820bfb1ab48158f2cc3422",
+    "prediction_sha256": "8a34617377c7f977c6e256547f8571a6670c7e4a97b16ef4a2d07a2d73349b78"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6f374da9023e0284434d18db",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "8d5d7f3fb927ff75537fc8c172cd0562c35a1cb485d88abe4f3942a73941cbb7",
+    "prediction_sha256": "75fdf8ed7b2a14c5f76252a7ea657ba999d89384143e0a28af6b896e44622b3a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/4743d833cb01f76324b00218",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "67a7674fb30f68a239f8fa3ed036953b272813dcd474eb602b456978c0e74d21",
+    "prediction_sha256": "714c0b97024e65596b8cb670e4a66a9ef1099db5d43a28314b9614a7c4286104"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3697ceb7d910e5c03df73823",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "829855f9977058c049e67cfcb18c66ed5f8885dfd74b2dd8e837a4f3e4c2ee8d",
+    "prediction_sha256": "c1cd02d2a5de1bef6943360d5b628dac8ce4e4084709a701454b3bd7abf1f6b9"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/3cade60aa5c7aa79ab0a9d3a",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "2fcf314eb0395fed29d185cccef68806d595f3d5cad40fabd1dae24d1386832d",
+    "prediction_sha256": "3e418dc7b8a5801c00632a0cc41f21c202ed5db652df1f6b8a79805d80116f50"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/8a8c825cecf0c2ba801fa5b7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "43cc60cc6111ad4f92d8650e01fc2ee4b1b2a75faa7e367f074ca986b74d360d",
+    "prediction_sha256": "a34f8e23efe286076ca838e5aca19afca51fb0f75207ea8dd0303ed94233ecc9"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/39cd9266c22dce431079038b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "f878eae41f2e4ba47c6e5e6f8d98400cb43fa4d6e9fe0dd44d1a3670604e9385",
+    "prediction_sha256": "971682b57fb2959124ef8a3135bde6f31631dd4b4f12b514aa49e72e26fe605e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/39623c0e95831ccf80693637",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "e04e72456bbd46d75f46d4ffb0fe5a2c858dddc11d10081d0edf2afdb7333d3f",
+    "prediction_sha256": "60023adb669debdf0c89793e50652df49e5b449ee485b09a43f60e08f8d834c8"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/121d2eb30895165d506d9ab6",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "a73552c30d3023be515be050431a9351d7088ce16addd49c8f1479235edcdcc7",
+    "prediction_sha256": "fecb20b59d016899c922d539e51a9ffe6fb7627b950be64c4ebd46dc177e9644"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6208991608f9917a1a57bc2c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "5582f1cec19c30b5ff98aa5e475ffda8c9d8e73901d52fbeae11df423c561c4e",
+    "prediction_sha256": "fc2127cd1c7788560f06ff42236061b8fcba37f8251a0b38e8077222e39dbe2a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/d020cc5fe36d44ea7c337d4b",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "b3ea7f867796a1d549cd758fc127917aeb7cd316139bb0bcf5b4dd569f27f239",
+    "prediction_sha256": "d24fcb018c66c16afdff6136e571371c146f1e7e8f16e6f68b0fbaab897b142c"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/88c40557cf184522c252df84",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "617c6a1d8d8baef4e3202d733d05848432df30406222d0e55059cff3b750ef96",
+    "prediction_sha256": "b942a313c0353d708099f291162839c2e915df705ff86cf1b99434c6711d8344"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/788bd5c7c682310818974524",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "da8b00fecc6844dd180761843aee2e79b049f0d478a67632d9b224ca73b87397",
+    "prediction_sha256": "ab79537b14315a3140b1cc5fece4662ea7101bdacb129f7cee6c3cf157fdbda8"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b3724bf1fd630a92076a00e0",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "afe88514e90b67ddddb993c852bbf077a582b31ca1909d0da5f0defb2e4ffb50",
+    "prediction_sha256": "4ee964720804568a8d69513540448059a83e9aaa3e5b823b8d1c78f46cca8b2d"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/450befaaaa2c13fe28b129db",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "c623d86b670d9a7e0e97b93f714af5f75f14ede4c1fa07742494ba03e08105f5",
+    "prediction_sha256": "0a77c1d658a74d19f6eff24d9f13bc8701dcba9cefe09e0dfae01d0b5709e875"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/2ede719ad95e543346c44ffa",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "2ec6f76e112095ae95d4dbab7b2db66d98d71d432865b4163dd8bf7c776a4066",
+    "prediction_sha256": "80d5f956faeed3dac8da1eda42e790a7c419129219ada78ce92aac301ffa8b1e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/9a92e773c8f63389c55ee037",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "3e4f9bbc3d4bdbccce7a77b74b2706f589f16a81c8406348780da96fc0786d68",
+    "prediction_sha256": "6ad95a97a227da2f0caf5bbb719fe7f006d8433e7d9dc31d3a8aaf0e290aef8e"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/46fc0a3b646ba52b465c3b8d",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "832f0b170e626e8b0387470652a0c06441fcfd44a8812cc1a36d508aea682723",
+    "prediction_sha256": "dc669260e75b78b4065704288aa95bf630363c3d6cb2325c0eda909192ea0372"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f84c0b14b5a2f7965cf65f73",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "ff72eca7cd249ddf1b97ec268982d0378f90cd750fecc91dee37701774ff39dd",
+    "prediction_sha256": "17c459594a2db982cf763fb443803a5fcd5638a0a1340504c7009e7b53c4b1bf"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/c9da612ec19cc0d287d47a3c",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "080d1e8c8c8643920069ab553ac6611d6996539502188fd90ab26355e45156b3",
+    "prediction_sha256": "3bb7ec6eecaeafb611759814c425521bc979b91b525b77007bd152a705feca33"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/233734b0262cc784814fb4c4",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "ac479c0aa3b03d549863df140cf46a70a83e0b0f20b3837cee0063f0f0fcf2e1",
+    "prediction_sha256": "c50bb32d94186361b88f77cf638f7113e35fd9cf7bf2d445b675f90310d57514"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/b8d0c85da64a9694b9a74cc7",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "749f65a4eed2dab9bc8e61c8cc9885d53cdc0cb33f265caa01da639ff1be0138",
+    "prediction_sha256": "8983a6f5f0f6c627338704101205d43a89308586d4a923d23d9efdd2f5fd0a5a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/6861eb46495385d5f62f2d86",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "f1f810efd327527ef678a23c3185dddf6ed210dc351ed9e6cde4ead50d8de444",
+    "prediction_sha256": "4a01332af0de0dcc1677aee73343ed395a691c264b6fec4dcc20c974ce8be7ef"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/fee24697a92134461e5cc657",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "cb7b7656efad5c638805c652763f0b537f9b58e2c9e955d7e0585fc18a56c8a3",
+    "prediction_sha256": "df32970dbe08ab360dc376793320b3142ce96b7d3658c918152e6ed5ef961261"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/f82108b594473b3f6fdf1988",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02108"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "5c3d391f49f15e4d573e48ad93909c4d9c4675aff370c8eaeddd273248628fbb",
+    "prediction_sha256": "641766a356cd806b08721467bac2b6d6134dfc5028adc43c0f64164883818395"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/febce811cfb240f7a59abc24",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "2ff143b661170269b58c08c4164441976cd40cf14f1cb41409e9b00a57054c99",
+    "prediction_sha256": "4feeecf6404f6f0667c1a0decc51f0a4efe54ea6adf67974d48dcbd1d80c2d4a"
+  },
+  {
+    "path": "/home/user/APMCM-B/problem3/research/cache/continuous/cpu/cebf3f213c94b0a8158de9c2",
+    "train": [
+      "6B03205",
+      "6B03206",
+      "6B03270",
+      "6B03271",
+      "6C02057",
+      "6C02058",
+      "6C02059",
+      "6C02060",
+      "6C02107"
+    ],
+    "config": {
+      "algorithm": "lgbm",
+      "feature": "process"
+    },
+    "checkpoint_sha256": "43a91212bb83952309215af39d1150392ef8d082dab7e332485c2663a9b29589",
+    "prediction_sha256": "1576f930283150065cb580e5ceb844adadf71dfd624277f439b7b06a251cd8be"
+  }
+]

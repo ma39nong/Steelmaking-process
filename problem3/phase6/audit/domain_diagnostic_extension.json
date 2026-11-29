@@ -1,0 +1,14 @@
+{
+  "exploratory_extension": true,
+  "trigger": "Native-grid pair descriptor and frame-normalized profiles show source-target group structure; inspect rather than assume independent brightness effect",
+  "analyses": [
+    "add source/target native-grid interaction to descriptive log-error decomposition",
+    "residualize other descriptors against source/target/grid",
+    "compare already frozen KMeans groups with native-grid metadata"
+  ],
+  "uses_targets_for_explanation": true,
+  "uses_targets_to_select_predictor": false,
+  "new_prediction_fits": 0,
+  "original_feature_stability_rule_unchanged": true,
+  "interpretation": "acquisition and operation domains are confounded; no elemental or instrument-failure attribution"
+}

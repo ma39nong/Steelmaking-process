@@ -1,0 +1,18 @@
+[
+  {
+    "label": "6B",
+    "representative_heat": "6B03205",
+    "path": "/home/user/APMCM-B/problem3/phase6/results/native_6B_band_weights.csv",
+    "native_wavelength_sha256": "a19f726eeaba2ebf55e0d540eaad16f5c9d80e5a311ab1bfd0b305aad9fb3752",
+    "formula": "W_native = W_common @ current-frame linear interpolation matrix",
+    "before_float32_quantization": true
+  },
+  {
+    "label": "6C",
+    "representative_heat": "6C02057",
+    "path": "/home/user/APMCM-B/problem3/phase6/results/native_6C_band_weights.csv",
+    "native_wavelength_sha256": "bc736e2e3c3d69b97218532400e0814b6230b1f60876f2f701a2e5b891d88f94",
+    "formula": "W_native = W_common @ current-frame linear interpolation matrix",
+    "before_float32_quantization": true
+  }
+]
