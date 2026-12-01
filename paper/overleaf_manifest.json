@@ -1,6 +1,6 @@
 {
   "archive": "APMCM_B_Chinese.zip",
-  "sha256": "fb8fd1df5a0c360d76aa7122825837d3e17578fd70a2158b9924d22d449cfd6e",
+  "sha256": "c7974c0a27f8075e24baf54d8adb151544f7d7f6daacf17b8b6e54598c1610aa",
   "files": 29,
   "figures": 24,
   "default_entry": "main.tex",
@@ -12,38 +12,11 @@
   "ccc_modified": false,
   "compilation": "success",
   "compiled_with": "Overleaf XeLaTeX",
-  "pdf_pages": 57,
-  "pdf_sha256": "5a3e99cdf0216bfef920bfedbe2b26acd32d1d13c739f56006cb0b77de2bf059",
-  "source_sha256": "268b4bb5fc9dd1bef2466405d956851dcbf358c5631ade9ae7d60f9d5cc450a9",
-  "hidden_link_borders": true,
-  "bold_figure_captions": 24,
-  "caption_number_separator": "space, no period",
-  "ai_tool_citation": {
-    "number": 2,
-    "prose_occurrences": 3,
-    "model_identifier_source": "User-provided GPT6.2-sol",
-    "role": "Writing organization and wording only"
-  },
-  "caption_ending_periods": false,
-  "source_verified_exact": true,
-  "main_page_budget": {
-    "from": "Introduction",
-    "through": "References",
-    "pages": 27,
-    "physical_first_page": 4,
-    "physical_last_page": 30
-  },
-  "cross_references": {
-    "internal_links": 226,
-    "named_destinations": 141,
-    "all_targets_resolve": true,
-    "visible_link_borders": false
-  },
-  "citations": {
-    "style": "small superscript brackets",
-    "linked_numbers": 22,
-    "all_15_references_linked": true,
-    "compiled_superscript_checked": true,
-    "bibliography_numbering": "normal baseline [1]-[15]"
-  }
+  "pdf_pages": 58,
+  "pdf_sha256": "c0196b3384c3c8039427ebb5723a1ac49e2a9cf844b05d3ee256105a46badb79",
+  "source_sha256": "5124b06e852536e20b3fc0098ff97c071006c599379f82d3b123d29eea533e09",
+  "support_archive": "supporting_materials.zip",
+  "support_archive_files": 80,
+  "main_pages_including_references": 27,
+  "support_q3_code": "problem3/code/"
 }
